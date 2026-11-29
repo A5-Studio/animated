@@ -3,7 +3,7 @@ import { staticFile } from 'remotion';
 
 export const FPS = 30;
 export const SRC_END = 19.85; // the talking head ends here
-export const CTA_LEN = 5.5; // seconds of "plus / minus?" comment prompt at the end
+export const CTA_LEN = 8; // seconds of "plus / minus?" comment prompt at the end
 export const TOTAL = Math.round((SRC_END + CTA_LEN) * FPS);
 
 // "AI murah" black and white cards + the "Hari Guru" yellow caption highlight.
