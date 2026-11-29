@@ -3,6 +3,7 @@ import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { BODY, C, HEAD } from './theme';
 
 // Cover in the "Hari Guru" layout: red kicker pill, huge two-line headline, face, tilted cards, yellow bottom bar.
+// Everything important sits in the middle 1080x1440 (y 240-1680): the profile grid crops covers to 3:4.
 // Background is the raw frame at 0.6s (skeptical look), zoomed on the face so the baby stays out of frame.
 
 const stroke = { WebkitTextStroke: '22px #000', paintOrder: 'stroke fill' } as const;
@@ -48,12 +49,12 @@ export const Thumbnail: React.FC<ThumbProps> = ({ kicker, line1, line2, bar }) =
   <AbsoluteFill style={{ background: C.ink, overflow: 'hidden' }}>
     <Img
       src={staticFile('thumb-face.jpg')}
-      style={{ position: 'absolute', width: 1080, height: 1920, transformOrigin: '0 0', transform: 'translate(-87px, -569px) scale(1.4)' }}
+      style={{ position: 'absolute', width: 1080, height: 1920, transformOrigin: '0 0', transform: 'translate(-87px, -640px) scale(1.4)' }}
     />
     {/* darken the top so the headline pops */}
     <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.1) 38%, rgba(0,0,0,0) 60%, rgba(0,0,0,.55) 85%, rgba(0,0,0,.9) 100%)' }} />
 
-    <AbsoluteFill style={{ alignItems: 'center', top: 250 }}>
+    <AbsoluteFill style={{ alignItems: 'center', top: 300 }}>
       <div
         style={{
           fontFamily: HEAD, fontSize: 52, color: '#fff', background: '#D7262E', border: `6px solid ${C.ink}`, borderRadius: 16,
@@ -71,7 +72,7 @@ export const Thumbnail: React.FC<ThumbProps> = ({ kicker, line1, line2, bar }) =
     {/* left: the switch card */}
     <div
       style={{
-        position: 'absolute', left: 24, top: 1290, width: 430, background: C.paper, border: `5px solid ${C.ink}`, borderRadius: 26,
+        position: 'absolute', left: 24, top: 1160, width: 430, background: C.paper, border: `5px solid ${C.ink}`, borderRadius: 26,
         padding: '24px 22px 14px', boxShadow: `12px 12px 0 ${C.ink}`, transform: 'rotate(-7deg)',
       }}
     >
@@ -92,7 +93,7 @@ export const Thumbnail: React.FC<ThumbProps> = ({ kicker, line1, line2, bar }) =
     {/* right: the metric card */}
     <div
       style={{
-        position: 'absolute', right: 26, top: 1330, width: 410, background: C.paper, border: `5px solid ${C.ink}`, borderRadius: 26,
+        position: 'absolute', right: 26, top: 1200, width: 410, background: C.paper, border: `5px solid ${C.ink}`, borderRadius: 26,
         padding: '22px 30px 26px', boxShadow: `12px 12px 0 ${C.ink}`, transform: 'rotate(6deg)',
       }}
     >
@@ -100,7 +101,7 @@ export const Thumbnail: React.FC<ThumbProps> = ({ kicker, line1, line2, bar }) =
       <MiniChart />
     </div>
 
-    <AbsoluteFill style={{ alignItems: 'center', top: 1690 }}>
+    <AbsoluteFill style={{ alignItems: 'center', top: 1535 }}>
       <div
         style={{
           fontFamily: HEAD, fontSize: 66, whiteSpace: 'nowrap', background: C.yellow, color: C.ink, border: `7px solid ${C.ink}`, padding: '8px 36px',
