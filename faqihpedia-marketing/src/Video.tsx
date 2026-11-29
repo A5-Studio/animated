@@ -364,8 +364,8 @@ const Outro: React.FC = () => {
           Cara ini <span style={{ color: C.yellow }}>plus</span> &amp; <span style={{ color: C.yellow }}>minus</span>-nya apa?
         </div>
         <div style={{ display: 'flex', gap: 34, width: 900, marginTop: 60 }}>
-          <Column sign="+" label="PLUS" at={SRC_END + 0.45} />
-          <Column sign="−" label="MINUS" at={SRC_END + 0.75} dark />
+          <Column sign="+" label="PLUS" at={0.45} />
+          <Column sign="−" label="MINUS" at={0.75} dark />
         </div>
         <div
           style={{
