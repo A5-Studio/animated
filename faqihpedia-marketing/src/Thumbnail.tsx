@@ -39,7 +39,12 @@ const MiniChart: React.FC = () => {
   );
 };
 
-export const Thumbnail: React.FC = () => (
+export type ThumbProps = { kicker: string; line1: string; line2: string; bar: string };
+
+// Shrink a headline line so it never runs wider than "IKLANNYA?" at 150px.
+const fit = (t: string) => Math.min(150, Math.floor((150 * 9) / Math.max(t.length, 1)));
+
+export const Thumbnail: React.FC<ThumbProps> = ({ kicker, line1, line2, bar }) => (
   <AbsoluteFill style={{ background: C.ink, overflow: 'hidden' }}>
     <Img
       src={staticFile('thumb-face.jpg')}
@@ -55,12 +60,11 @@ export const Thumbnail: React.FC = () => (
           padding: '6px 30px', boxShadow: `10px 10px 0 ${C.ink}`, letterSpacing: -0.5,
         }}
       >
-        TIPS MARKETING
+        {kicker}
       </div>
-      <div style={{ fontFamily: HEAD, fontSize: 150, lineHeight: 0.98, color: '#fff', textAlign: 'center', marginTop: 50, letterSpacing: -4, ...stroke }}>
-        MATIKAN
-        <br />
-        <span style={{ color: C.yellow }}>IKLANNYA?</span>
+      <div style={{ fontFamily: HEAD, lineHeight: 0.98, color: '#fff', textAlign: 'center', marginTop: 50, letterSpacing: -4, ...stroke }}>
+        <div style={{ fontSize: fit(line1) }}>{line1}</div>
+        <div style={{ fontSize: fit(line2), color: C.yellow }}>{line2}</div>
       </div>
     </AbsoluteFill>
 
@@ -103,7 +107,7 @@ export const Thumbnail: React.FC = () => (
           boxShadow: `12px 12px 0 ${C.ink}`, letterSpacing: -2, width: 980, textAlign: 'center',
         }}
       >
-        CARA BODOH YG AMPUH
+        {bar}
       </div>
     </AbsoluteFill>
   </AbsoluteFill>
