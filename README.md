@@ -102,3 +102,11 @@ NODE_PATH=$(npm root -g) node carousel-meta-tags/export.mjs
 ## Slide IG: dua versi navbar Instagram (1080×1350, 1 slide)
 
 `ig-navbar/slides/01.png` shows the two bottom-nav layouts side by side: version 1 where Home opens Reels (second tab = posts feed), and version 2 where Home opens posts (second tab = Reels). Same palette as the carousel. Edit `ig-navbar/index.html`, then run `NODE_PATH=$(npm root -g) node ig-navbar/export.mjs`.
+
+## Carousel IG: Git vs GitHub untuk vibe coder (1080×1350, 5 slide)
+
+`git-vs-github/slides/01.png`–`05.png` explains the difference with a game analogy: Git = save point (on your laptop, works offline, commit = save, revert = load), GitHub = cloud save (push = upload, pull = download; backup, collaboration, deploys). It reuses the carousel-meta-tags style. Edit `git-vs-github/body.html`, then:
+
+```sh
+python3 git-vs-github/build.py && NODE_PATH=$(npm root -g) node git-vs-github/export.mjs
+```

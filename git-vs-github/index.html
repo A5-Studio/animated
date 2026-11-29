@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Git vs GitHub</title>
+<style>
+@font-face { font-family: "Archivo Black"; src: url(fonts/ArchivoBlack.woff2) format("woff2"); }
+@font-face { font-family: "DejaVu Sans Mono"; src: url(fonts/DejaVuSansMono.ttf); }
+@font-face { font-family: "DejaVu Sans Mono"; src: url(fonts/DejaVuSansMono-Bold.ttf); font-weight: 700; }
+@font-face { font-family: "Space Grotesk"; src: url(fonts/SpaceGrotesk.woff2) format("woff2"); font-weight: 300 700; }
+
+/*
+  Palette: one accent only.
+  Warm minimal palette: cream base, ink text, one burnt-orange accent (+ a light orange tint for surfaces).
+  Text on orange is always white and large; small text sits on cream/white/tint (ink, ~15:1+).
+  The only other colour is the link blue inside the UI mocks, because that is what real chat / search UIs look like.
+*/
+:root {
+  --bg: #F6F2E8;
+  --bg2: #FBE1D3;
+  --cream2: #E9E2D0;
+  --acc: #C9461F;
+  --acc-l: #FF9466;
+  --ink: #141414;
+  --white: #FFFFFF;
+  --muted: #55535F;
+  --link: #1846C8;
+  --b: 6px;
+  --head: "Archivo Black", sans-serif;
+  --body: "Space Grotesk", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #222; display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 0; font-family: var(--body); color: var(--ink); }
+
+.slide {
+  width: 1080px; height: 1350px; position: relative; overflow: hidden;
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(20,20,20,.12) 2.5px, transparent 2.6px);
+  background-size: 36px 36px;
+  padding: 150px 80px 130px;
+  display: flex; flex-direction: column;
+}
+.slide.plain { background-image: none; }
+
+/* chrome: top + bottom bars */
+.top { position: absolute; top: 56px; left: 80px; right: 80px; display: flex; justify-content: space-between; align-items: center; }
+.handle { font-family: var(--head); font-size: 30px; }
+.count { font-family: var(--head); font-size: 26px; background: var(--white); border: 5px solid var(--ink); border-radius: 999px; padding: 6px 20px; box-shadow: 5px 5px 0 var(--ink); }
+.bottom { position: absolute; bottom: 56px; left: 80px; right: 80px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 28px; }
+.swipe { font-family: var(--head); font-size: 28px; background: var(--ink); color: var(--white); border-radius: 999px; padding: 12px 28px; display: flex; gap: 14px; align-items: center; }
+
+/* blocks */
+.box { background: var(--white); border: var(--b) solid var(--ink); border-radius: 26px; box-shadow: 12px 12px 0 var(--ink); padding: 30px 36px; }
+.sticker { display: inline-block; font-family: var(--head); text-transform: uppercase; border: 5px solid var(--ink); border-radius: 16px; box-shadow: 7px 7px 0 var(--ink); padding: 10px 24px; font-size: 34px; white-space: nowrap; background: var(--white); }
+.sticker.dark { background: var(--ink); color: var(--white); }
+.mark { background: var(--acc); color: var(--white); border: 4px solid var(--ink); border-radius: 10px; padding: 0 10px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+h1 { font-family: var(--head); font-weight: 400; font-size: 100px; line-height: 1.04; letter-spacing: -1px; text-transform: uppercase; }
+h2 { font-family: var(--head); font-weight: 400; font-size: 84px; line-height: 1.04; text-transform: uppercase; letter-spacing: -1px; }
+.lead { font-size: 40px; line-height: 1.3; font-weight: 500; }
+.small { font-size: 30px; line-height: 1.35; }
+.num { width: 120px; height: 120px; border: var(--b) solid var(--ink); border-radius: 50%; background: var(--acc); color: var(--white); box-shadow: 8px 8px 0 var(--ink); font-family: var(--head); font-size: 58px; display: grid; place-items: center; flex: none; }
+.row { display: flex; gap: 28px; align-items: center; }
+.mono { font-family: "DejaVu Sans Mono", ui-monospace, monospace; }
+.code { background: var(--ink); color: var(--white); border-radius: 18px; padding: 22px 28px; font-size: 25px; line-height: 1.55; font-family: "DejaVu Sans Mono", ui-monospace, monospace; border: var(--b) solid var(--ink); box-shadow: 10px 10px 0 rgba(20,20,20,.3); }
+.code .a { color: #8FD3FF; }
+.code .s { color: var(--acc-l); }
+.tag { position: absolute; font-family: var(--head); font-size: 24px; background: var(--acc); color: var(--white); border: 4px solid var(--ink); border-radius: 12px; padding: 6px 14px; box-shadow: 5px 5px 0 rgba(20,20,20,.35); white-space: nowrap; }
+.tag.light { background: var(--white); color: var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+.tips { display: flex; flex-direction: column; gap: 18px; }
+.tip { display: flex; gap: 20px; align-items: flex-start; font-size: 32px; line-height: 1.3; font-weight: 500; }
+.tip i { flex: none; width: 46px; height: 46px; border: 4px solid var(--ink); border-radius: 12px; background: var(--acc); color: var(--white); display: grid; place-items: center; font-style: normal; font-weight: 700; margin-top: -2px; }
+.tip i.w { background: var(--white); color: var(--ink); }
+
+/* chat mock */
+.chat { background: #F7F6FB; border: var(--b) solid var(--ink); border-radius: 30px; box-shadow: 12px 12px 0 var(--ink); overflow: hidden; }
+.chat-head { background: var(--ink); color: var(--white); padding: 20px 28px; display: flex; gap: 18px; align-items: center; font-weight: 700; font-size: 28px; }
+.ava { width: 52px; height: 52px; border-radius: 50%; background: var(--acc); border: 3px solid var(--white); }
+.chat-body { padding: 26px; display: flex; flex-direction: column; gap: 16px; }
+.bubble { align-self: flex-end; background: var(--bg2); border: 4px solid var(--ink); border-radius: 22px 22px 6px 22px; padding: 16px 20px; font-size: 28px; max-width: 92%; }
+.bubble.in { align-self: flex-start; background: var(--white); border-radius: 22px 22px 22px 6px; }
+.link { color: var(--link); text-decoration: underline; word-break: break-all; }
+.meta-time { font-size: 20px; color: var(--muted); text-align: right; margin-top: 6px; }
+.prev { border: 4px solid var(--ink); border-radius: 16px; overflow: hidden; background: var(--white); margin-bottom: 12px; }
+.prev-body { padding: 14px 18px; border-top: 4px solid var(--ink); }
+.prev-title { font-weight: 700; font-size: 27px; line-height: 1.2; }
+.prev-desc { font-size: 22px; color: #333; line-height: 1.3; margin-top: 6px; }
+.prev-url { font-size: 20px; color: var(--muted); margin-top: 8px; }
+
+/* OG image art */
+.og { aspect-ratio: 1200 / 630; background: var(--ink); position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 0 7%; color: var(--white); }
+.og .og-logo, .og .og-h { position: relative; z-index: 1; }
+.og .og-logo { display: flex; gap: 12px; align-items: center; font-family: var(--head); font-size: 1.1em; }
+.og .og-h { font-family: var(--head); font-size: 2.2em; line-height: 1.02; margin-top: .3em; text-transform: uppercase; }
+.og .og-h span { color: var(--acc-l); }
+.og .blob { position: absolute; right: -12%; top: -22%; width: 42%; aspect-ratio: 1; border-radius: 50%; background: var(--acc); border: 5px solid var(--white); }
+.og .blob2 { position: absolute; right: 8%; bottom: -24%; width: 26%; aspect-ratio: 1; border-radius: 30%; background: var(--bg2); border: 5px solid var(--white); transform: rotate(18deg); }
+
+/* fictional brand logo used in mocks */
+.logo { width: 1em; height: 1em; border-radius: 28%; background: var(--acc); border: .1em solid var(--ink); display: grid; place-items: center; font-family: var(--head); color: var(--white); flex: none; line-height: 1; }
+.logo b { font-size: .62em; font-weight: 400; }
+
+/* browser tabs */
+.browser { border: var(--b) solid var(--ink); border-radius: 26px; overflow: hidden; box-shadow: 12px 12px 0 var(--ink); background: var(--white); }
+.tabs { background: var(--cream2); display: flex; align-items: flex-end; gap: 6px; padding: 18px 18px 0; border-bottom: var(--b) solid var(--ink); }
+.tabx { display: flex; gap: 14px; align-items: center; padding: 16px 20px; font-size: 26px; font-weight: 600; border: 4px solid var(--ink); border-bottom: none; border-radius: 16px 16px 0 0; background: var(--bg2); white-space: nowrap; max-width: 330px; overflow: hidden; }
+.tabx.on { background: var(--white); margin-bottom: -6px; padding-bottom: 22px; }
+.tabx span { overflow: hidden; text-overflow: ellipsis; }
+.blank { width: 30px; height: 30px; flex: none; border: 3px solid var(--muted); border-radius: 50%; position: relative; }
+.blank::before { content: ""; position: absolute; inset: 3px 9px; border: 3px solid var(--muted); border-radius: 50%; }
+.urlbar { margin: 18px; border: 4px solid var(--ink); border-radius: 999px; padding: 12px 24px; font-size: 24px; color: var(--muted); display: flex; gap: 12px; align-items: center; }
+
+/* search result */
+.serp { padding: 32px 36px; }
+.serp-site { display: flex; gap: 16px; align-items: center; }
+.serp-fav { width: 52px; height: 52px; border-radius: 50%; background: #F1F1F1; border: 3px solid #DDD; display: grid; place-items: center; }
+.serp-name { font-size: 26px; font-weight: 600; line-height: 1.2; }
+.serp-url { font-size: 22px; color: var(--muted); }
+.serp-title { color: var(--link); font-size: 38px; font-weight: 600; line-height: 1.2; margin-top: 18px; }
+.serp-desc { font-size: 27px; color: #333; line-height: 1.4; margin-top: 10px; }
+.hl { outline: 5px dashed var(--ink); outline-offset: 8px; border-radius: 6px; }
+
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.label { font-family: var(--head); font-size: 28px; text-transform: uppercase; margin-bottom: 14px; display: flex; gap: 12px; align-items: center; }
+.dot { width: 24px; height: 24px; border-radius: 50%; border: 4px solid var(--ink); background: var(--white); flex: none; }
+.dot.on { background: var(--acc); }
+
+/* cover fan cards */
+.fan { position: absolute; width: 330px; background: var(--white); border: 5px solid var(--ink); border-radius: 26px; padding: 24px 22px 22px; box-shadow: 0 24px 40px rgba(20,20,20,.18); }
+.chip { display: inline-block; background: var(--ink); color: var(--white); font-family: var(--head); font-size: 20px; text-transform: uppercase; border-radius: 999px; padding: 6px 16px; }
+.fan-cap { font-family: var(--head); font-size: 24px; line-height: 1.15; text-transform: uppercase; margin-top: 18px; text-align: left; }
+
+.fan.mini { width: 258px; padding: 18px 16px 18px; }
+.mini-art { height: 170px; margin-top: 16px; border: 4px solid var(--ink); border-radius: 14px; background: var(--bg2); overflow: hidden; }
+
+/* CTA buttons */
+.cta { display: flex; align-items: center; gap: 30px; background: var(--white); border: var(--b) solid var(--ink); border-radius: 28px; box-shadow: 12px 12px 0 var(--ink); padding: 26px 32px; }
+.cta .ic { width: 110px; height: 110px; border-radius: 26px; border: var(--b) solid var(--ink); background: var(--ink); display: grid; place-items: center; flex: none; }
+.cta .t1 { font-family: var(--head); font-size: 46px; text-transform: uppercase; line-height: 1; }
+.cta .t2 { font-size: 29px; font-weight: 500; margin-top: 8px; line-height: 1.25; }
+
+/* ---- git-vs-github extras ---- */
+.big-ic { margin: 26px auto 0; width: 200px; height: 200px; background: var(--bg2); border: 5px solid var(--ink); border-radius: 30px; display: grid; place-items: center; }
+.big-ic svg { width: 130px; height: 130px; }
+.fan-sub { font-size: 26px; font-weight: 600; color: var(--muted); margin-top: 6px; text-align: center; }
+.neq { position: absolute; left: 50%; top: 210px; transform: translateX(-50%); width: 120px; height: 120px; border-radius: 50%; background: var(--acc); color: var(--white); border: 6px solid var(--ink); font-family: var(--head); font-size: 76px; line-height: 104px; text-align: center; z-index: 3; box-shadow: 0 14px 30px rgba(20,20,20,.2); }
+.ic-tile { flex: none; width: 170px; height: 170px; background: var(--bg2); border: 5px solid var(--ink); border-radius: 26px; display: grid; place-items: center; }
+.ic-tile svg { width: 100px; height: 100px; }
+.tl { display: flex; flex-direction: column; gap: 52px; padding: 16px 0; }
+.tl-row { display: flex; gap: 22px; align-items: center; font-size: 38px; font-weight: 600; }
+.inline-tag { font-family: var(--head); font-size: 24px; background: var(--acc); color: var(--white); border-radius: 12px; padding: 6px 14px; margin-left: 4px; white-space: nowrap; }
+.tl-row svg { width: 58px; height: 58px; flex: none; }
+.cmd { display: flex; gap: 18px; align-items: baseline; background: var(--ink); color: var(--white); border-radius: 22px; padding: 22px 28px; }
+.cmd .mono { font-size: 40px; color: var(--acc-l); font-weight: 700; }
+.cmd b { font-family: var(--head); font-weight: 400; font-size: 40px; text-transform: uppercase; }
+.flow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.node { width: 270px; background: var(--white); border: var(--b) solid var(--ink); border-radius: 26px; box-shadow: 10px 10px 0 var(--ink); padding: 22px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.node svg { width: 120px; height: 120px; }
+.node b { font-family: var(--head); font-weight: 400; font-size: 34px; text-transform: uppercase; }
+.node span { font-size: 24px; color: var(--muted); font-weight: 600; }
+.arrows { display: flex; flex-direction: column; gap: 30px; align-items: center; }
+.arr { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.arr .mono { font-size: 30px; font-weight: 700; color: var(--acc); }
+.arr em { font-style: normal; font-size: 22px; color: var(--muted); font-weight: 600; }
+.sum { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.sum-col { background: var(--white); border: var(--b) solid var(--ink); border-radius: 26px; box-shadow: 10px 10px 0 var(--ink); padding: 30px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.sum-ic svg { width: 140px; height: 140px; margin: 16px 0; }
+.sum-col b { font-family: var(--head); font-weight: 400; font-size: 40px; text-transform: uppercase; }
+.sum-col span { font-size: 30px; font-weight: 600; }
+.fact { background: var(--ink); color: var(--white); border-radius: 26px; padding: 34px 40px; font-family: var(--head); font-size: 46px; line-height: 1.2; text-transform: uppercase; }
+.fact u { text-decoration: none; background: var(--acc); padding: 0 10px; border-radius: 8px; }
+.pill { display: flex; gap: 12px; align-items: center; background: var(--white); border: 5px solid var(--ink); border-radius: 999px; box-shadow: 6px 6px 0 var(--ink); padding: 14px 28px; font-family: var(--head); font-size: 32px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<!-- Slides for the Git vs GitHub carousel. build.py wraps this with the shared style from carousel-meta-tags. -->
+
+<!-- icon sprites -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- floppy / save point -->
+    <g id="i-save" fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round"><path d="M10 10 H46 L54 18 V54 H10 Z" fill="#fff"/><rect x="20" y="10" width="22" height="14" fill="#FBE1D3"/><rect x="18" y="34" width="28" height="20" fill="#FBE1D3"/></g>
+    <!-- cloud -->
+    <g id="i-cloud" fill="#fff" stroke="#141414" stroke-width="5" stroke-linejoin="round"><path d="M18 50 H48 a11 11 0 0 0 0-22 a15 15 0 0 0 -28 -4 a12 12 0 0 0 -2 26 Z"/><path d="M32 44 V30 M25 36 L32 29 L39 36" fill="none" stroke="#C9461F" stroke-linecap="round"/></g>
+    <!-- laptop -->
+    <g id="i-laptop" fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round"><rect x="12" y="14" width="40" height="28" rx="4" fill="#fff"/><path d="M6 48 H58 L54 54 H10 Z" fill="#fff"/></g>
+    <g id="i-check"><circle cx="16" cy="16" r="14" fill="#C9461F" stroke="#141414" stroke-width="4"/><path d="M9 16 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-x"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M10 10 L22 22 M22 10 L10 22" stroke="#141414" stroke-width="4" stroke-linecap="round"/></g>
+  </defs>
+</svg>
+
+<!-- ============================================================ 1. COVER -->
+<section class="slide plain" style="align-items:center; text-align:center;">
+  <div class="top">
+    <div class="row" style="gap:14px;"><span class="logo" style="font-size:46px; border-radius:50%;"><b>F</b></span><div style="text-align:left;"><div class="handle" style="font-size:26px;">@faqihpedia</div><div style="font-size:20px; color:var(--muted); font-weight:600;">Catatan buat vibe coder</div></div></div>
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 34V12a5 5 0 0110 0v16l12 3a6 6 0 014 7l-3 14a8 8 0 01-8 6H30a8 8 0 01-6-3l-9-11a5 5 0 017-7z"/><path d="M12 16a14 14 0 0126-6M44 10l-4 4-5-2"/></svg>
+  </div>
+
+  <p style="font-size:34px; font-weight:600; color:var(--muted); margin-top:30px;">Vibe coder wajib tau:</p>
+  <h1 style="font-size:100px; line-height:1.02; margin-top:22px; letter-spacing:-2px; white-space:nowrap;">Git &amp; GitHub</h1>
+  <div style="position:relative; margin-top:14px;">
+    <div style="display:inline-block; background:var(--acc); color:var(--white); font-family:var(--head); font-size:100px; line-height:1; text-transform:uppercase; padding:14px 34px 20px; letter-spacing:-2px;">itu beda.</div>
+    <svg style="position:absolute; right:-74px; bottom:-44px;" width="78" height="82" viewBox="0 0 78 82"><path d="M6 6l64 26-28 9-9 30z" fill="#FBE1D3" stroke="#141414" stroke-width="5" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div style="position:absolute; left:-200px; right:-200px; bottom:-560px; height:900px; border-radius:50%; background:radial-gradient(closest-side, #FFFFFF 62%, #EFE9DB 100%); box-shadow:0 -30px 60px rgba(20,20,20,.08);"></div>
+
+  <div style="position:absolute; left:0; right:0; top:620px; height:620px;">
+    <div class="fan" style="left:70px; top:60px; width:400px; transform:rotate(-7deg);">
+      <div class="chip">Git</div>
+      <div class="big-ic"><svg viewBox="0 0 64 64"><use href="#i-save"/></svg></div>
+      <p class="fan-cap" style="font-size:34px; text-align:center;">Save point</p>
+      <p class="fan-sub">di laptop kamu</p>
+    </div>
+    <div class="fan" style="right:70px; top:60px; width:400px; transform:rotate(7deg);">
+      <div class="chip" style="background:var(--acc);">GitHub</div>
+      <div class="big-ic"><svg viewBox="0 0 64 64"><use href="#i-cloud"/></svg></div>
+      <p class="fan-cap" style="font-size:34px; text-align:center;">Cloud save</p>
+      <p class="fan-sub">di internet</p>
+    </div>
+    <div class="neq">&ne;</div>
+  </div>
+</section>
+
+<!-- ============================================================ 2. THE ANALOGY -->
+<section class="slide">
+  <div class="top"><div class="handle">@faqihpedia</div><div class="count">2/5</div></div>
+
+  <h2>Gampangnya,<br>kayak <span class="mark">main game</span></h2>
+
+  <div style="display:flex; flex-direction:column; gap:34px; margin-top:56px;">
+    <div class="box row" style="gap:34px; padding:34px 36px;">
+      <div class="ic-tile"><svg viewBox="0 0 64 64"><use href="#i-save"/></svg></div>
+      <div>
+        <div class="row" style="gap:14px;"><span class="chip" style="font-size:24px;">Git</span><span style="font-family:var(--head); font-size:42px; text-transform:uppercase;">Save point</span></div>
+        <p class="small" style="margin-top:14px;">Nyimpen progres di laptop kamu. Bisa balik ke titik mana aja.</p>
+      </div>
+    </div>
+    <div class="box row" style="gap:34px; padding:34px 36px;">
+      <div class="ic-tile"><svg viewBox="0 0 64 64"><use href="#i-cloud"/></svg></div>
+      <div>
+        <div class="row" style="gap:14px;"><span class="chip" style="font-size:24px; background:var(--acc);">GitHub</span><span style="font-family:var(--head); font-size:42px; text-transform:uppercase;">Cloud save</span></div>
+        <p class="small" style="margin-top:14px;">Save-an kamu di-upload. Aman walau laptop rusak, bisa dibuka dari mana aja.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="fact" style="margin-top:44px;">Git bisa jalan <u>tanpa</u> GitHub.<br>GitHub <u>butuh</u> Git.</div>
+
+  <div class="bottom"><div>Git alatnya, GitHub tempatnya</div><div class="swipe">Geser <svg width="34" height="24" viewBox="0 0 34 24"><path d="M2 12h28M20 2l10 10-10 10" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+</section>
+
+<!-- ============================================================ 3. GIT -->
+<section class="slide">
+  <div class="top"><div class="handle">@faqihpedia</div><div class="count">3/5</div></div>
+
+  <h2>Git: balik ke<br><span class="mark">checkpoint</span></h2>
+  <p class="lead" style="margin-top:26px;">AI ngerusak kode yang tadinya jalan? Tinggal load save terakhir.</p>
+
+  <div class="box" style="margin-top:44px; padding:36px 40px; position:relative;">
+    <div class="tl">
+      <div class="tl-row"><svg viewBox="0 0 32 32"><use href="#i-check"/></svg><span>Halaman login jadi</span></div>
+      <div class="tl-row"><svg viewBox="0 0 32 32"><use href="#i-check"/></svg><span>Tambah dashboard</span><span class="inline-tag">&larr; balik ke sini</span></div>
+      <div class="tl-row" style="color:var(--muted);"><svg viewBox="0 0 32 32"><use href="#i-x"/></svg><span style="text-decoration:line-through; text-decoration-thickness:3px;">AI ubah 40 file, error semua</span></div>
+    </div>
+    <svg style="position:absolute; right:30px; top:150px;" width="80" height="140" viewBox="0 0 80 140"><path d="M14 126 C76 118 78 40 26 22" fill="none" stroke="#C9461F" stroke-width="6" stroke-linecap="round"/><path d="M42 8 L22 21 L38 38" fill="none" stroke="#C9461F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="vs" style="margin-top:48px;">
+    <div class="cmd"><span class="mono">commit</span><b>= Save</b></div>
+    <div class="cmd"><span class="mono">revert</span><b>= Load</b></div>
+  </div>
+
+  <div class="bottom"><div>Jalan offline, di laptop kamu</div><div class="swipe">Geser <svg width="34" height="24" viewBox="0 0 34 24"><path d="M2 12h28M20 2l10 10-10 10" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+</section>
+
+<!-- ============================================================ 4. GITHUB -->
+<section class="slide">
+  <div class="top"><div class="handle">@faqihpedia</div><div class="count">4/5</div></div>
+
+  <h2>GitHub: save-an<br>kamu <span class="mark">online</span></h2>
+  <p class="lead" style="margin-top:26px;">Save point dari laptop kamu di-upload ke sini.</p>
+
+  <div class="flow" style="margin-top:50px;">
+    <div class="node"><svg viewBox="0 0 64 64"><use href="#i-laptop"/></svg><b>Laptop</b><span>Git</span></div>
+    <div class="arrows">
+      <div class="arr"><span class="mono">push</span><svg width="150" height="26" viewBox="0 0 150 26"><path d="M4 13 H140 M128 3 L142 13 L128 23" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><em>upload</em></div>
+      <div class="arr"><span class="mono">pull</span><svg width="150" height="26" viewBox="0 0 150 26"><path d="M146 13 H10 M22 3 L8 13 L22 23" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><em>download</em></div>
+    </div>
+    <div class="node" style="background:var(--bg2);"><svg viewBox="0 0 64 64"><use href="#i-cloud"/></svg><b>GitHub</b><span>Internet</span></div>
+  </div>
+
+  <p class="small" style="margin-top:50px; font-weight:700;">Yang kamu dapet:</p>
+  <div class="tips" style="margin-top:18px; gap:22px;">
+    <div class="tip"><i>&#10003;</i><span><b>Backup</b>: laptop rusak, kode tetap aman</span></div>
+    <div class="tip"><i>&#10003;</i><span><b>Kerja bareng</b>: temen bisa ikut ngoding</span></div>
+    <div class="tip"><i>&#10003;</i><span><b>Deploy</b>: Vercel &amp; Netlify ambil kode dari sini</span></div>
+  </div>
+
+  <div class="bottom"><div>Mirip: GitLab, Bitbucket</div><div class="swipe">Geser <svg width="34" height="24" viewBox="0 0 34 24"><path d="M2 12h28M20 2l10 10-10 10" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+</section>
+
+<!-- ============================================================ 5. SUMMARY + CTA -->
+<section class="slide">
+  <div class="top"><div class="handle">@faqihpedia</div><div class="count">5/5</div></div>
+
+  <h2><span class="mark">Intinya</span></h2>
+
+  <div class="sum" style="margin-top:56px;">
+    <div class="sum-col">
+      <div class="chip" style="font-size:26px;">Git</div>
+      <div class="sum-ic"><svg viewBox="0 0 64 64"><use href="#i-save"/></svg></div>
+      <b>Save point</b><span>Di laptop</span><span>Jalan offline</span>
+    </div>
+    <div class="sum-col" style="background:var(--bg2);">
+      <div class="chip" style="font-size:26px; background:var(--acc);">GitHub</div>
+      <div class="sum-ic"><svg viewBox="0 0 64 64"><use href="#i-cloud"/></svg></div>
+      <b>Cloud save</b><span>Di internet</span><span>Butuh Git</span>
+    </div>
+  </div>
+
+  <div class="code" style="margin-top:56px; font-size:30px; padding:28px 32px; line-height:1.5; font-family:var(--body);"><span style="color:var(--acc-l); font-weight:700;">Tips:</span> minta AI <span class="mono" style="color:var(--white);">"commit tiap fitur selesai"</span>. Biar selalu ada checkpoint.</div>
+
+  <div class="row" style="gap:18px; margin-top:60px;">
+    <div class="pill"><svg width="34" height="30" viewBox="0 0 62 56"><path d="M31 52S4 36 4 18A13 13 0 0131 11a13 13 0 0127 7c0 18-27 34-27 34z" fill="#C9461F"/></svg>Like</div>
+    <div class="pill"><svg width="26" height="32" viewBox="0 0 46 58"><path d="M4 4h38v50L23 40 4 54z" fill="#C9461F"/></svg>Save</div>
+    <div class="pill"><svg width="34" height="32" viewBox="0 0 62 56"><circle cx="24" cy="16" r="11" fill="#C9461F"/><path d="M4 52c0-12 9-20 20-20s20 8 20 20z" fill="#C9461F"/><path d="M51 18v20M41 28h20" stroke="#C9461F" stroke-width="6" stroke-linecap="round"/></svg>Follow</div>
+  </div>
+
+  <div class="bottom"><div>Kirim ke temen vibe coder kamu</div></div>
+</section>
+
+</body>
+</html>
