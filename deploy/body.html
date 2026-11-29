@@ -1,0 +1,155 @@
+<!-- Slides for "Apa itu deploy" carousel. build.py wraps this with the shared style. -->
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- cooking pot -->
+    <g id="i-pot" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 H54 V44 a10 10 0 0 1 -10 10 H20 a10 10 0 0 1 -10 -10 Z" fill="#fff"/><path d="M4 30 H60"/><path d="M24 22 c-4 -4 4 -8 0 -12 M32 22 c-4 -4 4 -8 0 -12 M40 22 c-4 -4 4 -8 0 -12" stroke="#C9461F"/></g>
+    <!-- shop with awning -->
+    <g id="i-shop" stroke="#141414" stroke-width="5" stroke-linejoin="round"><path d="M12 28 V56 H52 V28" fill="#fff"/><path d="M8 10 H56 L60 26 H4 Z" fill="#C9461F"/><path d="M20 10 L18 26 M32 10 V26 M44 10 L46 26" fill="none"/><rect x="24" y="38" width="16" height="18" fill="#FBE1D3"/></g>
+    <!-- laptop -->
+    <g id="i-laptop" fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round"><rect x="12" y="14" width="40" height="28" rx="4" fill="#fff"/><path d="M6 48 H58 L54 54 H10 Z" fill="#fff"/></g>
+    <!-- globe -->
+    <g id="i-globe" fill="none" stroke="#141414" stroke-width="5"><circle cx="32" cy="32" r="22" fill="#fff"/><ellipse cx="32" cy="32" rx="10" ry="22"/><path d="M10 32 H54 M14 20 H50 M14 44 H50"/></g>
+    <!-- house (sign) -->
+    <g id="i-sign" stroke="#141414" stroke-width="5" stroke-linejoin="round"><rect x="8" y="12" width="48" height="26" rx="5" fill="#fff"/><path d="M20 38 V56 M44 38 V56" fill="none"/><path d="M16 25 H48" stroke="#C9461F"/></g>
+    <!-- github-ish code box -->
+    <g id="i-code" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="48" height="44" rx="8" fill="#fff"/><path d="M24 24 L16 32 L24 40 M40 24 L48 32 L40 40" stroke="#C9461F"/></g>
+  </defs>
+</svg>
+
+<!-- ============================================================ 1. COVER -->
+<section class="slide plain" style="align-items:center; text-align:center;">
+  <div class="top">
+    <div class="row" style="gap:14px;"><span class="logo" style="font-size:46px; border-radius:50%;"><b>F</b></span><div style="text-align:left;"><div class="handle" style="font-size:26px;">@faqihpedia</div><div style="font-size:20px; color:var(--muted); font-weight:600;">Catatan buat vibe coder</div></div></div>
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 34V12a5 5 0 0110 0v16l12 3a6 6 0 014 7l-3 14a8 8 0 01-8 6H30a8 8 0 01-6-3l-9-11a5 5 0 017-7z"/><path d="M12 16a14 14 0 0126-6M44 10l-4 4-5-2"/></svg>
+  </div>
+
+  <p style="font-size:34px; font-weight:600; color:var(--muted); margin-top:30px;">Penjelasan buat orang awam</p>
+  <h1 style="font-size:100px; line-height:1.02; margin-top:22px; letter-spacing:-2px; white-space:nowrap;">Apa sih</h1>
+  <div style="position:relative; margin-top:14px;">
+    <div style="display:inline-block; background:var(--acc); color:var(--white); font-family:var(--head); font-size:100px; line-height:1; text-transform:uppercase; padding:14px 34px 20px; letter-spacing:-2px;">deploy itu?</div>
+    <svg style="position:absolute; right:-74px; bottom:-44px;" width="78" height="82" viewBox="0 0 78 82"><path d="M6 6l64 26-28 9-9 30z" fill="#FBE1D3" stroke="#141414" stroke-width="5" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div style="position:absolute; left:-200px; right:-200px; bottom:-560px; height:900px; border-radius:50%; background:radial-gradient(closest-side, #FFFFFF 62%, #EFE9DB 100%); box-shadow:0 -30px 60px rgba(20,20,20,.08);"></div>
+
+  <div style="position:absolute; left:0; right:0; top:620px; height:620px;">
+    <div class="fan" style="left:70px; top:60px; width:400px; transform:rotate(-7deg);">
+      <div class="chip">Sebelum</div>
+      <div class="big-ic"><svg viewBox="0 0 64 64"><use href="#i-laptop"/></svg></div>
+      <p class="mono" style="font-size:26px; font-weight:700; margin-top:18px;">localhost:3000</p>
+      <p class="fan-sub">cuma kamu yang bisa buka</p>
+    </div>
+    <div class="fan" style="right:70px; top:60px; width:400px; transform:rotate(7deg);">
+      <div class="chip" style="background:var(--acc);">Sesudah</div>
+      <div class="big-ic"><svg viewBox="0 0 64 64"><use href="#i-globe"/></svg></div>
+      <p class="mono" style="font-size:26px; font-weight:700; margin-top:18px;">kopisenja.id</p>
+      <p class="fan-sub">semua orang bisa buka</p>
+    </div>
+    <div class="neq" style="font-size:60px;">&rarr;</div>
+  </div>
+</section>
+
+<!-- ============================================================ 2. ANALOGY -->
+<section class="slide">
+  <div class="top"><div class="handle">@faqihpedia</div><div class="count">2/5</div></div>
+
+  <h2>Gampangnya,<br>kayak <span class="mark">jualan</span></h2>
+
+  <div style="display:flex; flex-direction:column; gap:34px; margin-top:56px;">
+    <div class="box row" style="gap:34px; padding:34px 36px;">
+      <div class="ic-tile"><svg viewBox="0 0 64 64"><use href="#i-pot"/></svg></div>
+      <div>
+        <div style="font-family:var(--head); font-size:42px; text-transform:uppercase;">Masak di dapur</div>
+        <p class="small" style="margin-top:12px;">Web di laptop kamu. Enak, tapi cuma kamu yang bisa nyicip.</p>
+      </div>
+    </div>
+    <div class="box row" style="gap:34px; padding:34px 36px;">
+      <div class="ic-tile"><svg viewBox="0 0 64 64"><use href="#i-shop"/></svg></div>
+      <div>
+        <div style="font-family:var(--head); font-size:42px; text-transform:uppercase;">Buka warung</div>
+        <p class="small" style="margin-top:12px;">Web online. Siapa aja bisa dateng, kapan aja.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="fact" style="margin-top:44px;">Deploy = mindahin web dari <u>laptop</u> ke <u>internet</u>.</div>
+
+  <div class="bottom"><div>Dari dapur ke warung</div><div class="swipe">Geser <svg width="34" height="24" viewBox="0 0 34 24"><path d="M2 12h28M20 2l10 10-10 10" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+</section>
+
+<!-- ============================================================ 3. WHY LOCALHOST DOESN'T WORK -->
+<section class="slide">
+  <div class="top"><div class="handle">@faqihpedia</div><div class="count">3/5</div></div>
+
+  <h2>Kenapa temen<br><span class="mark">gak bisa buka?</span></h2>
+
+  <div class="chat" style="margin-top:56px;">
+    <div class="chat-head"><div class="ava"></div>Temen</div>
+    <div class="chat-body" style="padding:40px 34px; gap:22px;">
+      <div class="bubble" style="font-size:36px;">Cobain web aku dong<div class="link" style="margin-top:6px;">localhost:3000</div><div class="meta-time">21.04</div></div>
+      <div class="bubble in" style="font-size:36px;">kok gak kebuka?</div>
+    </div>
+  </div>
+
+  <div class="tips" style="margin-top:60px; gap:30px;">
+    <div class="tip" style="font-size:36px;"><i class="w">!</i><span><b class="mono" style="font-size:33px;">localhost</b> artinya “laptop ini sendiri”.</span></div>
+    <div class="tip" style="font-size:36px;"><i class="w">!</i><span>Dibuka di HP temen = nyari di HP temen. Ya gak ada.</span></div>
+    <div class="tip" style="font-size:36px;"><i class="w">!</i><span>Laptop kamu mati, web-nya ikut mati.</span></div>
+  </div>
+
+  <div class="bottom"><div>Masakannya masih di dapur kamu</div><div class="swipe">Geser <svg width="34" height="24" viewBox="0 0 34 24"><path d="M2 12h28M20 2l10 10-10 10" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+</section>
+
+<!-- ============================================================ 4. WHAT YOU NEED -->
+<section class="slide">
+  <div class="top"><div class="handle">@faqihpedia</div><div class="count">4/5</div></div>
+
+  <h2>Buka warung<br>butuh <span class="mark">3 hal</span></h2>
+
+  <div style="display:flex; flex-direction:column; gap:26px; margin-top:50px;">
+    <div class="need">
+      <div class="ic-tile sm"><svg viewBox="0 0 64 64"><use href="#i-code"/></svg></div>
+      <div><div class="need-t">Kode <span>= masakannya</span></div><p>Biasanya disimpen di GitHub</p></div>
+    </div>
+    <div class="need">
+      <div class="ic-tile sm"><svg viewBox="0 0 64 64"><use href="#i-shop"/></svg></div>
+      <div><div class="need-t">Hosting <span>= sewa tempat</span></div><p>Contoh: Vercel, Netlify. Ada yang gratis</p></div>
+    </div>
+    <div class="need">
+      <div class="ic-tile sm"><svg viewBox="0 0 64 64"><use href="#i-sign"/></svg></div>
+      <div><div class="need-t">Domain <span>= papan nama</span></div><p>Alamat yang gampang diingat: <b class="mono" style="font-size:26px;">kopisenja.id</b></p></div>
+    </div>
+  </div>
+
+  <div class="small" style="margin-top:40px; font-weight:600;">Belum punya domain? Hosting kasih alamat gratis, misal <b class="mono" style="font-size:27px;">kopisenja.vercel.app</b></div>
+
+  <div class="bottom"><div>Tinggal pilih tempatnya</div><div class="swipe">Geser <svg width="34" height="24" viewBox="0 0 34 24"><path d="M2 12h28M20 2l10 10-10 10" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+</section>
+
+<!-- ============================================================ 5. SUMMARY + CTA -->
+<section class="slide">
+  <div class="top"><div class="handle">@faqihpedia</div><div class="count">5/5</div></div>
+
+  <h2><span class="mark">Intinya</span></h2>
+
+  <div class="fact" style="margin-top:46px; font-size:54px; line-height:1.15;">Deploy = bikin web kamu bisa dibuka <u>siapa aja</u>, <u>kapan aja</u>.</div>
+
+  <div class="flow" style="margin-top:56px;">
+    <div class="node" style="width:250px;"><svg viewBox="0 0 64 64"><use href="#i-laptop"/></svg><b>Laptop</b><span>dapur</span></div>
+    <svg width="90" height="26" viewBox="0 0 90 26"><path d="M4 13 H80 M68 3 L82 13 L68 23" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="node" style="width:250px;"><svg viewBox="0 0 64 64"><use href="#i-shop"/></svg><b>Hosting</b><span>warung</span></div>
+    <svg width="90" height="26" viewBox="0 0 90 26"><path d="M4 13 H80 M68 3 L82 13 L68 23" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="node" style="width:250px; background:var(--bg2);"><svg viewBox="0 0 64 64"><use href="#i-globe"/></svg><b>Online</b><span>pembeli dateng</span></div>
+  </div>
+
+  <div class="code" style="margin-top:56px; font-size:30px; line-height:1.5; padding:28px 32px; font-family:var(--body);"><span style="color:var(--acc-l); font-weight:700;">Tips:</span> minta AI <span class="mono" style="color:var(--white);">"bantu deploy web ini ke Vercel"</span>, lalu ikutin langkahnya.</div>
+
+  <div class="row" style="gap:18px; margin-top:50px;">
+    <div class="pill"><svg width="34" height="30" viewBox="0 0 62 56"><path d="M31 52S4 36 4 18A13 13 0 0131 11a13 13 0 0127 7c0 18-27 34-27 34z" fill="#C9461F"/></svg>Like</div>
+    <div class="pill"><svg width="26" height="32" viewBox="0 0 46 58"><path d="M4 4h38v50L23 40 4 54z" fill="#C9461F"/></svg>Save</div>
+    <div class="pill"><svg width="34" height="32" viewBox="0 0 62 56"><circle cx="24" cy="16" r="11" fill="#C9461F"/><path d="M4 52c0-12 9-20 20-20s20 8 20 20z" fill="#C9461F"/><path d="M51 18v20M41 28h20" stroke="#C9461F" stroke-width="6" stroke-linecap="round"/></svg>Follow</div>
+  </div>
+
+  <div class="bottom"><div>Kirim ke temen yang baru mulai ngoding</div></div>
+</section>

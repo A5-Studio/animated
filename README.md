@@ -110,3 +110,11 @@ NODE_PATH=$(npm root -g) node carousel-meta-tags/export.mjs
 ```sh
 python3 git-vs-github/build.py && NODE_PATH=$(npm root -g) node git-vs-github/export.mjs
 ```
+
+## Carousel IG: apa itu deploy, buat orang awam (1080×1350, 5 slide)
+
+`deploy/slides/01.png`–`05.png` explains deploying with a food-stall analogy: web on your laptop = cooking in your own kitchen, deploy = opening a stall; code = the food (usually on GitHub), hosting = renting the spot (Vercel, Netlify), domain = the signboard. Slide 3 shows why a `localhost` link doesn't open for a friend. Same build as git-vs-github:
+
+```sh
+python3 deploy/build.py && NODE_PATH=$(npm root -g) node deploy/export.mjs
+```
