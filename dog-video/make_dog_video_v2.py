@@ -1,9 +1,11 @@
 """Puppy video with the same Excel-like UI as the mouse video (pip_excel_vertical),
 fitted inside the Shorts/Reels/TikTok safe area. Colors are shown as hex codes.
-usage: python3 make_dog_video_v2.py [out.mp4] [--preview DIR]"""
+usage: python3 make_dog_video_v2.py [--subject dog|cat] [out.mp4] [--preview DIR]"""
 import os, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFont
-from dog_art import draw, PALETTE, N
+from subjects import pick
+SUBJ = pick(); ART = SUBJ["mod"]
+draw, PALETTE, N = ART.draw, ART.PALETTE, ART.N
 from make_dog_video import schedule, make_audio, col, INTRO, OUTRO_S, FPS, W, H, SAFE
 
 F = "/usr/share/fonts/truetype/dejavu/"
@@ -30,7 +32,7 @@ def base_ui():
     # title bar
     d.rectangle([X0, Y_TITLE, X1, Y_TABS], fill=GREEN)
     d.text((X0 + 18, Y_TITLE + 22), "AutoSave  ●", font=font(18), fill="white", anchor="lm")
-    d.text(((X0 + X1) // 2, Y_TITLE + 22), "puppy.xlsx - Excel", font=font(22, True), fill="white", anchor="mm")
+    d.text(((X0 + X1) // 2, Y_TITLE + 22), SUBJ["file"] + " - Excel", font=font(22, True), fill="white", anchor="mm")
     d.text((X1 - 18, Y_TITLE + 22), "—  ☐  ✕", font=font(20), fill="white", anchor="rm")
     # ribbon tabs
     d.rectangle([X0, Y_TABS, X1, Y_RIB], fill=DKGREEN)
@@ -86,7 +88,7 @@ def base_ui():
     d.text((X0 + 18, Y_SHEETS + 17), "◀  ▶", font=font(16), fill=(120, 120, 120), anchor="lm")
     d.rectangle([X0 + 90, Y_SHEETS, X0 + 200, Y_STATUS - 2], fill="white")
     d.line([X0 + 90, Y_STATUS - 3, X0 + 200, Y_STATUS - 3], fill=GREEN, width=3)
-    d.text((X0 + 145, Y_SHEETS + 16), "Puppy", font=font(17, True), fill=GREEN, anchor="mm")
+    d.text((X0 + 145, Y_SHEETS + 16), SUBJ["tab"], font=font(17, True), fill=GREEN, anchor="mm")
     d.text((X0 + 226, Y_SHEETS + 16), "Sheet2    ⊕", font=font(16), fill=(90, 90, 90), anchor="lm")
     d.rectangle([X0, Y_STATUS, X1, Y_CAP], fill=(243, 243, 243))
     return im
@@ -119,7 +121,7 @@ def overlay(img, n, finished, k):
     pct = shown / (N * N)
     d.rounded_rectangle([X0 + 60, Y_CAP + 20, X1 - 60, Y_CAP + 46], 13, fill=(55, 60, 66))
     d.rounded_rectangle([X0 + 60, Y_CAP + 20, X0 + 60 + max(26, int((X1 - X0 - 120) * pct)), Y_CAP + 46], 13, fill=(76, 190, 120))
-    d.text((W // 2, Y_CAP + 84), "Meet the puppy!" if finished else f"{int(pct * 100)}%  ·  cell {name}",
+    d.text((W // 2, Y_CAP + 84), SUBJ["meet"] if finished else f"{int(pct * 100)}%  ·  cell {name}",
            font=font(40, True), fill="white", anchor="mm")
     d.text((W // 2, Y_CAP + 124), "Made with 32 × 32 Excel cells", font=font(24), fill=(170, 220, 190), anchor="mm")
 
@@ -133,7 +135,7 @@ def render(out_video, preview_dir=None):
         ff.stdin.write(f.tobytes())
         if preview_dir and tag: f.save(os.path.join(preview_dir, tag))
     for t in range(INTRO):
-        f = canvas.copy(); overlay(f, 0, False, 0); emit(f, "v2_p0_intro.png" if t == 10 else None)
+        f = canvas.copy(); overlay(f, 0, False, 0); emit(f, SUBJ["prefix"] + "v2_p0_intro.png" if t == 10 else None)
     done = 0
     for t, n in enumerate(sched):
         while done < n:
@@ -141,16 +143,16 @@ def render(out_video, preview_dir=None):
             cd.rectangle([x0 + 1, y0 + 1, x1 - 1, y1 - 1], fill=rgb[img[r][c]]); done += 1
         r, c = divmod(done - 1, N)
         f = canvas.copy(); overlay(f, done, False, img[r][c])
-        emit(f, {60: "v2_p1_row1.png", len(sched) * 2 // 3: "v2_p2_mid.png"}.get(t))
+        emit(f, {60: SUBJ["prefix"] + "v2_p1_row1.png", len(sched) * 2 // 3: SUBJ["prefix"] + "v2_p2_mid.png"}.get(t))
     for t in range(OUTRO_S * FPS):
         s = t / FPS
-        g = draw(any(a <= s < a + 0.15 for a in (1.0, 1.4, 3.2)), not (2.0 <= s < 2.6))
+        g = SUBJ["outro"](ART, s, any(a <= s < a + 0.15 for a in (1.0, 1.4, 3.2)))
         f = ui.copy(); d = ImageDraw.Draw(f)
         for r in range(N):
             for c in range(N):
                 x0, y0, x1, y1 = box(c, r); d.rectangle([x0 + 1, y0 + 1, x1 - 1, y1 - 1], fill=rgb[g[r][c]])
         overlay(f, N * N, True, g[N - 1][N - 1])
-        emit(f, "v2_p3_done.png" if t == 10 else None)
+        emit(f, SUBJ["prefix"] + "v2_p3_done.png" if t == 10 else None)
     ff.stdin.close(); ff.wait()
     return sched
 
@@ -158,9 +160,10 @@ if __name__ == "__main__":
     args = sys.argv[1:]; prev = None
     if "--preview" in args:
         i = args.index("--preview"); prev = args[i + 1]; del args[i:i + 2]; os.makedirs(prev, exist_ok=True)
-    out = args[0] if args else "puppy_excel_vertical.mp4"
+    out = args[0] if args else os.path.join(SUBJ["out_dir"], SUBJ["video"])
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     tmp = tempfile.mkdtemp()
     sched = render(os.path.join(tmp, "v.mp4"), prev)
-    make_audio(sched, os.path.join(tmp, "a.wav"))
+    make_audio(sched, os.path.join(tmp, "a.wav"), SUBJ["sound"])
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(tmp, "v.mp4"), "-i", os.path.join(tmp, "a.wav"),
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)

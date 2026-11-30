@@ -1,7 +1,10 @@
 """Thumbnails for the puppy video: 1280x720 (YouTube) and 1080x1920 (Shorts cover,
 text kept inside the safe area). Uses the channel's logo C colors."""
 from PIL import Image, ImageDraw, ImageFont
-from dog_art import draw, PALETTE, N
+import os
+from subjects import pick
+SUBJ = pick(); ART = SUBJ["mod"]
+draw, PALETTE, N = ART.draw, ART.PALETTE, ART.N
 from make_dog_video import col
 
 F = "/usr/share/fonts/truetype/dejavu/"
@@ -24,10 +27,11 @@ def sheet_card(im, x0, y0, cell):
     d.rounded_rectangle([x0 - 8, y0 - 8, x0 + w + 8, y0 + h + 8], 22, fill="white")
     d.rounded_rectangle([x0 - 8, y0 - 8, x0 + w + 8, y0 + top], 22, fill=GREEN)
     d.rectangle([x0 - 8, y0 + top - 14, x0 + w + 8, y0 + top], fill=GREEN)
-    d.text((x0 + w // 2, y0 + top // 2 - 4), "puppy.xlsx", font=font(int(cell * 1.05)), fill="white", anchor="mm")
+    d.text((x0 + w // 2, y0 + top // 2 - 4), SUBJ["file"], font=font(int(cell * 1.05)), fill="white", anchor="mm")
     fy = y0 + top
-    d.text((x0 + 10, fy + fx // 2), "AF32", font=font(int(cell * 0.85), False), fill="black", anchor="lm")
-    d.text((x0 + rh + cell * 4, fy + fx // 2), '=FILL("#F28B9B")', font=font(int(cell * 0.85), False), fill="black", anchor="lm")
+    sc, sr = SUBJ["sel"]; sel_hex = "#" + PALETTE[g[sr][sc]]
+    d.text((x0 + 10, fy + fx // 2), f"{col(sc)}{sr + 1}", font=font(int(cell * 0.85), False), fill="black", anchor="lm")
+    d.text((x0 + rh + cell * 4, fy + fx // 2), f'=FILL("{sel_hex}")', font=font(int(cell * 0.85), False), fill="black", anchor="lm")
     d.line([x0, fy + fx - 1, x0 + w, fy + fx - 1], fill=(218, 220, 224), width=2)
     gy, gx = fy + fx + hdr, x0 + rh
     d.rectangle([x0, fy + fx, x0 + w, gy], fill=(243, 243, 243)); d.rectangle([x0, gy, gx, gy + N * cell], fill=(243, 243, 243))
@@ -42,7 +46,7 @@ def sheet_card(im, x0, y0, cell):
         d.line([gx + i * cell, gy, gx + i * cell, gy + N * cell], fill=(170, 200, 225), width=1)
         d.line([gx, gy + i * cell, gx + N * cell, gy + i * cell], fill=(170, 200, 225), width=1)
     # active cell on the tongue with fill handle
-    sx, sy = gx + 16 * cell, gy + 26 * cell
+    sx, sy = gx + sc * cell, gy + sr * cell
     d.rectangle([sx - 3, sy - 3, sx + cell + 3, sy + cell + 3], outline=GREEN, width=max(3, cell // 5))
     d.rectangle([sx + cell - 3, sy + cell - 3, sx + cell + 7, sy + cell + 7], fill=GREEN, outline="white", width=2)
     return w, h
@@ -61,27 +65,29 @@ def landscape():
     sheet_card(im, 60, 56, 17)
     tx = 720
     pill(d, tx, 70, "EXCEL AN ART", 30, DARK, YEL)
-    outlined(d, (tx - 4, 220), "PIXEL", font(118), DARK)
-    outlined(d, (tx - 4, 340), "PUPPY", font(118), RED)
+    w1, w2 = SUBJ["title"].split()
+    outlined(d, (tx - 4, 220), w1, font(118), DARK)
+    outlined(d, (tx - 4, 340), w2, font(118), RED)
     outlined(d, (tx, 445), "made in Excel", font(52), DARK, 6)
     pill(d, tx, 510, "1,024 cells", 44, TEAL, "white")
     pill(d, tx, 600, "6 colors", 36, "white", DARK)
-    im.save("thumbnail_youtube_1280x720.png")
+    im.save(os.path.join(SUBJ["out_dir"], SUBJ["prefix"] + "thumbnail_youtube_1280x720.png"))
 
 def portrait():
     im, d = background(1080, 1920)
     SAFE = (60, 240, 960, 1480)
     pill(d, 540, 262, "EXCEL AN ART", 34, DARK, YEL, anchor="c")
     size = 118
-    while font(size).getlength("PIXEL PUPPY") + 20 > SAFE[2] - SAFE[0] - 20: size -= 2
-    outlined(d, (540, 410), "PIXEL PUPPY", font(size), RED, 10, "mm")
+    while font(size).getlength(SUBJ["title"]) + 20 > SAFE[2] - SAFE[0] - 20: size -= 2
+    outlined(d, (540, 410), SUBJ["title"], font(size), RED, 10, "mm")
     outlined(d, (540, 510), "made in Excel", font(62), DARK, 7, "mm")
     cell = 20; w = int(cell * 1.7) + N * cell
     _, h = sheet_card(im, (1080 - w) // 2, 590, cell)
     assert 590 + h + 8 < 1380, 590 + h
     pill(d, 540, 1392, "1,024 cells · 6 colors", 44, TEAL, "white", anchor="c")
-    im.save("thumbnail_shorts_1080x1920.png")
+    im.save(os.path.join(SUBJ["out_dir"], SUBJ["prefix"] + "thumbnail_shorts_1080x1920.png"))
     return SAFE
 
 if __name__ == "__main__":
+    os.makedirs(SUBJ["out_dir"], exist_ok=True)
     landscape(); portrait()

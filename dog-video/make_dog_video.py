@@ -164,7 +164,7 @@ def tone(freq, length, vol, kind="sine", decay=6.0):
     return w * np.exp(-decay * t) * np.minimum(1, t * 400) * vol
 def hz(n): return 440 * 2 ** ((n - 69) / 12)
 
-def make_audio(sched, out_wav):
+def make_audio(sched, out_wav, sound="woof"):
     total = (INTRO + len(sched) + OUTRO_S * FPS) / FPS
     out = np.zeros(int(SR * total) + SR)
     def add(sig, at):
@@ -193,8 +193,15 @@ def make_audio(sched, out_wav):
         add(tone(hz(n), 0.6, 0.12, "tri", 4), fill_end + k * 0.1)
     for n in (60, 64, 67, 72):
         add(tone(hz(n), 3.0, 0.05, "sine", 1.0), fill_end + 0.45)
-    for k, at in enumerate((1.6, 1.85)):             # two little "woof" blips
-        add(tone(hz(57 - k * 2), 0.18, 0.12, "square", 12), fill_end + at)
+    if sound == "woof":
+        for k, at in enumerate((1.6, 1.85)):         # two little "woof" blips
+            add(tone(hz(57 - k * 2), 0.18, 0.12, "square", 12), fill_end + at)
+    else:                                            # synthesized "meow": rising then falling glide
+        t = np.arange(int(SR * 0.45)) / SR
+        f = 520 + 380 * np.sin(np.pi * t / 0.45) ** 1.5 - 120 * (t / 0.45)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        env = np.sin(np.pi * t / 0.45) ** 0.7
+        add((np.sin(ph) + 0.3 * np.sin(2 * ph)) * env * 0.12, fill_end + 1.7)
     out = out[:int(SR * total)]
     out = out / np.abs(out).max() * 0.85
     pcm = (np.stack([out, out], 1) * 32767).astype(np.int16)
