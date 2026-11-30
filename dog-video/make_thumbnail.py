@@ -10,6 +10,7 @@ from make_dog_video import col
 F = "/usr/share/fonts/truetype/dejavu/"
 def font(sz, bold=True): return ImageFont.truetype(F + ("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"), sz)
 YEL, YEL_LINE, RED, TEAL, DARK, GREEN = (244, 211, 94), (232, 198, 80), (231, 76, 92), (42, 157, 143), (40, 34, 20), (33, 115, 70)
+NCOLORS = len({v for row in draw() for v in row})   # colors actually used in the picture
 rgb = {k: tuple(int(v[i:i + 2], 16) for i in (0, 2, 4)) for k, v in PALETTE.items()}
 
 def background(w, h):
@@ -66,11 +67,13 @@ def landscape():
     tx = 720
     pill(d, tx, 70, "EXCEL AN ART", 30, DARK, YEL)
     w1, w2 = SUBJ["title"].split()
-    outlined(d, (tx - 4, 220), w1, font(118), DARK)
-    outlined(d, (tx - 4, 340), w2, font(118), RED)
+    size = 118
+    while max(font(size).getlength(w) for w in (w1, w2)) > 1280 - 40 - tx: size -= 4
+    outlined(d, (tx - 4, 220), w1, font(size), DARK)
+    outlined(d, (tx - 4, 340), w2, font(size), RED)
     outlined(d, (tx, 445), "made in Excel", font(52), DARK, 6)
     pill(d, tx, 510, "1,024 cells", 44, TEAL, "white")
-    pill(d, tx, 600, "6 colors", 36, "white", DARK)
+    pill(d, tx, 600, f"{NCOLORS} colors", 36, "white", DARK)
     im.save(os.path.join(SUBJ["out_dir"], SUBJ["prefix"] + "thumbnail_youtube_1280x720.png"))
 
 def portrait():
@@ -84,7 +87,7 @@ def portrait():
     cell = 20; w = int(cell * 1.7) + N * cell
     _, h = sheet_card(im, (1080 - w) // 2, 590, cell)
     assert 590 + h + 8 < 1380, 590 + h
-    pill(d, 540, 1392, "1,024 cells · 6 colors", 44, TEAL, "white", anchor="c")
+    pill(d, 540, 1392, f"1,024 cells · {NCOLORS} colors", 44, TEAL, "white", anchor="c")
     im.save(os.path.join(SUBJ["out_dir"], SUBJ["prefix"] + "thumbnail_shorts_1080x1920.png"))
     return SAFE
 

@@ -193,15 +193,23 @@ def make_audio(sched, out_wav, sound="woof"):
         add(tone(hz(n), 0.6, 0.12, "tri", 4), fill_end + k * 0.1)
     for n in (60, 64, 67, 72):
         add(tone(hz(n), 3.0, 0.05, "sine", 1.0), fill_end + 0.45)
-    if sound == "woof":
-        for k, at in enumerate((1.6, 1.85)):         # two little "woof" blips
-            add(tone(hz(57 - k * 2), 0.18, 0.12, "square", 12), fill_end + at)
-    else:                                            # synthesized "meow": rising then falling glide
-        t = np.arange(int(SR * 0.45)) / SR
-        f = 520 + 380 * np.sin(np.pi * t / 0.45) ** 1.5 - 120 * (t / 0.45)
+    end = fill_end + 1.7
+    def glide(f0, f1, f2, length, vol, harm=0.3, at=end):
+        t = np.arange(int(SR * length)) / SR; u = t / length
+        f = f0 + (f1 - f0) * np.sin(np.pi * np.minimum(u, .5)) + (f2 - f1) * np.maximum(0, u - .5) * 2
         ph = 2 * np.pi * np.cumsum(f) / SR
-        env = np.sin(np.pi * t / 0.45) ** 0.7
-        add((np.sin(ph) + 0.3 * np.sin(2 * ph)) * env * 0.12, fill_end + 1.7)
+        add((np.sin(ph) + harm * np.sin(2 * ph) + harm / 2 * np.sin(3 * ph)) * np.sin(np.pi * u) ** .7 * vol, at)
+    if sound == "woof":                              # two little "woof" blips
+        for k, at in enumerate((1.6, 1.85)):
+            add(tone(hz(57 - k * 2), 0.18, 0.12, "square", 12), fill_end + at)
+    elif sound == "meow":                            # rising then falling glide
+        glide(520, 900, 400, 0.45, 0.12)
+    elif sound == "squeak":                          # panda: three soft high chirps
+        for k in range(3): glide(1100, 1500, 1200, 0.09, 0.08, 0.1, end + k * 0.14)
+    elif sound == "yip":                             # fox: two quick yips
+        for k in range(2): glide(700, 1300, 900, 0.12, 0.11, 0.4, end + k * 0.2)
+    elif sound == "trumpet":                         # elephant: brassy rising toot
+        glide(220, 520, 440, 0.7, 0.10, 0.9)
     out = out[:int(SR * total)]
     out = out / np.abs(out).max() * 0.85
     pcm = (np.stack([out, out], 1) * 32767).astype(np.int16)
