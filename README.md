@@ -109,9 +109,9 @@ npm run render -- --browser-executable=<chrome-headless-shell>
 npx remotion still Thumbnail cover.png --browser-executable=<chrome-headless-shell>
 ```
 
-## AI (An Info) · Harness itu apa? (Remotion, Reels 1080×1920, 41.8s, cloned VO)
+## AI (An Info) · Harness itu apa? (Remotion, Reels 1080×1920, 50.9s, self-recorded VO)
 
-`harness-explained/harness-explained.mp4` (41.8 s) explains an AI "harness" for beginners, drawn only (no footage), in the AI (An Info) style, with a cloned-voice VO. It is built from `claude-code-mode`, and everything, captions included, stays inside the safe box x 120–960, y 250–1250. The analogy: the model is the brain, the harness is the body around it.
+`harness-explained/harness-explained.mp4` (v3, 50.9 s) explains an AI "harness" for beginners, drawn only (no footage), in the AI (An Info) style, with a self-recorded VO. `harness-explained-v2-omnivoice.mp4` (41.8 s) is the earlier version with the cloned voice. It is built from `claude-code-mode`, and everything, captions included, stays inside the safe box x 120–960, y 250–1250. The analogy: the model is the brain, the harness is the body around it.
 
 | Scene | VO line(s) |
 |---|---|
@@ -122,7 +122,9 @@ npx remotion still Thumbnail cover.png --browser-executable=<chrome-headless-she
 | example: Claude Code = model + harness | e1 |
 | recap + comment CTA ("Istilah AI apa yang masih bikin bingung?") | o1 |
 
-**VO.** OmniVoice (`k2-fsa/OmniVoice`, `pip install omnivoice`, CPU, about 1 minute per sentence) cloning a 4.8-second reference of Faqihpedia #27 (13.15–17.95 s). `scripts/vo_lines.json` has the reference, the 11 lines and the picked seed for each. Every sentence is generated separately at 0.9× speed, two or three takes each, and the take whose Whisper transcript matches the script best wins. Lessons: lines that start with a vowel lose their first syllable ("Empat" → "Pat", "Istilah" → "Silah"), so those lines start with a consonant ("Terakhir, izin", "Kalau kalian, istilah…"); "harness" can stay in English; "Claude Code" is spelled "Klood Kood". `scripts/build_vo.py` joins the takes, normalizes to -14 LUFS and writes `src/timing.ts` (part spans + Whisper word times). Scene cuts, the four harness parts and the captions all come from that file, so a new VO re-times the video by itself. Captions show the script's spelling via the `FIX` table in `src/scenes.tsx`.
+**VO (v3).** 17 self-recorded clips from Drive, read from `script.md`; some lines were recorded as two clips, which `build_vo.py` joins with `+` (for example `b2=b17.m4a+b18.m4a`). Every clip is cleaned the same way so the two recording sessions match: 80 Hz high-pass, light FFT denoise, levelled to -16 LUFS, 1.07× speed (`atempo`, pitch unchanged). Silence at the edges is cut, and pauses inside a clip longer than 0.25 s are shortened to 0.15 s; that took the raw 67.8 s down to 50.9 s. Captions use the script's spelling from `scripts/script_lines.json`, aligned word by word to Whisper's timestamps, because Whisper mishears some words in the real voice ("Gambangnya", "cloud code").
+
+**VO (v2, cloned).** OmniVoice (`k2-fsa/OmniVoice`, `pip install omnivoice`, CPU, about 1 minute per sentence) cloning a 4.8-second reference of Faqihpedia #27 (13.15–17.95 s). `scripts/vo_lines.json` has the reference, the 11 lines and the picked seed for each. Every sentence is generated separately at 0.9× speed, two or three takes each, and the take whose Whisper transcript matches the script best wins. Lessons: lines that start with a vowel lose their first syllable ("Empat" → "Pat", "Istilah" → "Silah"), so those lines start with a consonant ("Terakhir, izin", "Kalau kalian, istilah…"); "harness" can stay in English; "Claude Code" is spelled "Klood Kood". `scripts/build_vo.py` joins the takes, normalizes to -14 LUFS and writes `src/timing.ts` (part spans + Whisper word times). Scene cuts, the four harness parts and the captions all come from that file, so a new VO re-times the video by itself. Captions show the script's spelling via the `FIX` table in `src/scenes.tsx`.
 
 ```sh
 cd harness-explained

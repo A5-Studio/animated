@@ -1,0 +1,13 @@
+{
+  "h1": "Kalian sering denger kata harness? AI harness, agent harness. Itu apaan sih?",
+  "b1": "Gampangnya gini, model AI itu kayak otak.",
+  "b2": "Pinter, bisa jawab apa aja, tapi gak bisa gerak. Cuma bisa ngasih saran.",
+  "n1": "Nah, harness itu badannya. Program yang membungkus modelnya, biar bisa beneran kerja.",
+  "i0": "Isinya ada empat.",
+  "i1": "Satu, alat. Buat baca file, jalanin perintah, sampai cari di web.",
+  "i2": "Dua, putaran kerja. Dikerjain, dicek, diulang sampai beres.",
+  "i3": "Tiga, memori. Biar inget isi obrolan kalian.",
+  "i4": "Terakhir, izin. Dia nanya dulu sebelum ngelakuin hal yang berisiko.",
+  "e1": "Contohnya Claude Code. Otaknya model Claude, badannya ya harness-nya.",
+  "o1": "Kalau kalian, istilah AI apa yang masih bikin bingung? Jawab di komentar ya!"
+}
