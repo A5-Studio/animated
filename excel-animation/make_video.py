@@ -107,19 +107,20 @@ def cell_box(c, r):
     return [x, y, x + CELL, y + CELL]
 
 def count_at(t, total_frames):
-    """Cells filled after frame t: slow start (1/frame), then speeding up."""
-    slow = 40
+    """Cells filled after frame t: slow start (1/frame), then speeding up.
+    Longer videos color the whole first row (64 cells) one at a time."""
+    slow = 64 if total_frames >= 20 * FPS else 40
     if t < slow:
         return t + 1
     u = (t - slow) / (total_frames - slow)
     return min(N * N, slow + 1 + round((N * N - slow - 1) * (u ** 1.35)))
 
-def main(out):
+def main(out, fill_seconds=15):
     ui = base_ui()
     target = draw(0)
     canvas = ui.copy()
     cd = ImageDraw.Draw(canvas)
-    FILL_FRAMES = 15 * FPS
+    FILL_FRAMES = fill_seconds * FPS
     HOLD = 4 * FPS
     status_y = GB + 14 + 46 + 20
     ffm = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -188,4 +189,6 @@ def main(out):
     ffm.stdin.close(); ffm.wait()
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "pip_excel_vertical.mp4")
+    # usage: python3 make_video.py [out.mp4] [fill_seconds]
+    main(sys.argv[1] if len(sys.argv) > 1 else "pip_excel_vertical.mp4",
+         int(sys.argv[2]) if len(sys.argv) > 2 else 15)

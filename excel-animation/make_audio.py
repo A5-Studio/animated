@@ -1,13 +1,15 @@
 """Synthesize an original soundtrack for pip_excel_vertical.mp4:
 a light chiptune loop + a click for each frame where cells get colored,
-plus a success chime when Pip is finished. Writes a 20 s stereo WAV."""
+plus a success chime when Pip is finished. Writes a stereo WAV.
+usage: python3 make_audio.py [out.wav] [fill_seconds]   (video = 1 + fill + 4 s)"""
 import sys, wave
 import numpy as np
 from make_video import count_at, FPS
 
 SR = 44100
-DUR = 20.0
-INTRO, FILL = FPS, 15 * FPS
+FILL_S = int(sys.argv[2]) if len(sys.argv) > 2 else 15
+DUR = 1 + FILL_S + 4.0
+INTRO, FILL = FPS, FILL_S * FPS
 out = np.zeros(int(SR * DUR))
 
 def note_hz(n):  # MIDI -> Hz
@@ -60,7 +62,7 @@ for f in range(FILL):
     if n > prev:
         at = (INTRO + f) / FPS
         prog = n / 4096
-        vol = 0.22 if f < 40 else 0.09            # louder single clicks at the start
+        vol = 0.22 if n <= 64 and f < 64 else 0.09            # louder single clicks at the start
         click = tone(1400 + 1400 * prog, 0.025, vol, "sine", 160)
         noise = np.random.default_rng(f).uniform(-1, 1, len(click)) * np.exp(-np.arange(len(click)) / SR * 300) * vol * 0.5
         add(click + noise, at)
