@@ -63,6 +63,8 @@ AI = [
     ("D2", "desainer", "Kayaknya limitnya habis, Mas.", 68.57, 70.73),
 ]
 LEAD, TAIL = 0.15, 0.25  # silence before / after an AI line inside the pause
+AI_GAIN_DB = 6.0  # AI voices sit this much above the user's mic
+LUFS = -12.5  # gain target; lands at about -14 LUFS after the limiter (Reels/TikTok)
 
 # Emoji reactions: (line id, word that triggers it, emoji, who)
 REACT = [
@@ -176,15 +178,21 @@ def build_audio(src):
     cues = []
     for lid, who, text, g0, g1 in AI:
         v = load(ROOT / "public/voices" / f"{lid}.wav")
-        v = v / rms(v) * target * 0.95
+        v = v / rms(v) * target * 10 ** (AI_GAIN_DB / 20)
         s = to_out(g0) + LEAD
         i = int(s * SR)
         out[i:i + len(v)] += v
         cues.append({"id": lid, "who": who, "text": text, "s": round(s, 3), "e": round(s + len(v) / SR, 3)})
-    peak = np.abs(out).max()
-    if peak > 0.97:
-        out *= 0.97 / peak
-    sf.write(str(ROOT / "public/voice.wav"), out, SR, subtype="PCM_16")
+    raw = ROOT / "public/_mix.wav"
+    sf.write(str(raw), out / max(1.0, np.abs(out).max()), SR, subtype="FLOAT")
+    # one static gain to the target loudness (keeps the AI/user balance), then a peak limiter
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(raw), "-af", "ebur128", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    measured = float(log[log.rindex("I:"):].split()[1])
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af",
+                    f"volume={LUFS - measured:.2f}dB,alimiter=limit=0.89:attack=2:release=60:level=disabled",
+                    "-ar", str(SR), "-c:a", "pcm_s16le", str(ROOT / "public/voice.wav")], check=True)
+    raw.unlink()
     return cues
 
 
@@ -215,6 +223,7 @@ def reactions(cues):
 
 if __name__ == "__main__":
     src = sys.argv[1]
+    audio_only = "--audio-only" in sys.argv
     cues = build_audio(src)
     user = [{"who": "kamu", "text": t, "s": round(to_out(a), 3), "e": round(to_out(b), 3)} for a, b, t in USER]
     tl = {
@@ -227,4 +236,5 @@ if __name__ == "__main__":
     }
     (ROOT / "src/timeline.json").write_text(json.dumps(tl, indent=1, ensure_ascii=False))
     print("regions", regions, "clip end", OUT_END)
-    build_video(src)
+    if not audio_only:
+        build_video(src)
