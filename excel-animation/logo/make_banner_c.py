@@ -3,7 +3,7 @@ in the 1546x423 center safe area that shows on every device.
 usage: python3 make_banner_c.py ["Channel Name"]"""
 import sys, random
 from PIL import Image, ImageDraw, ImageFont
-from make_logo import TEAL, YEL, BG, PIP, COL, FONT
+from make_logo import TEAL, YEL, FONT
 
 W, H = 2560, 1440
 SX0, SY0, SX1, SY1 = (W - 1546) // 2, (H - 423) // 2, (W + 1546) // 2, (H + 423) // 2
@@ -37,7 +37,7 @@ def main(title=None):
     rnd = random.Random(11)
     for _ in range(150):
         x, y = rnd.randrange(W // g) * g, rnd.randrange(H // g) * g
-        if SX0 - 60 < x < SX1 + 380 and SY0 - 60 < y < SY1 + 60: continue
+        if SX0 - 60 < x < SX1 + 60 and SY0 - 60 < y < SY1 + 60: continue
         c = rnd.choice([RED, TEAL, "white", (232, 198, 80), (232, 198, 80)])
         d.rectangle([x + 2, y + 2, x + g - 1, y + g - 1], fill=c)
 
@@ -55,13 +55,6 @@ def main(title=None):
     d.text((tx, H // 2 + 100), "Spreadsheet pixel art  ·  new videos weekly",
            font=ImageFont.truetype(REG, 38), fill=(90, 72, 20), anchor="lm")
 
-    # Pip just right of the safe area (desktop/TV only)
-    pc = 16; px, py = SX1 + 100, (H - 14 * pc) // 2
-    d.rounded_rectangle([px - 24, py - 24, px + 16 * pc + 24, py + 14 * pc + 24], 20, fill="white")
-    for r, row in enumerate(PIP):
-        for c, ch in enumerate(row):
-            if ch != ".":
-                d.rectangle([px + c * pc, py + r * pc, px + (c + 1) * pc - 1, py + (r + 1) * pc - 1], fill=COL[ch])
     return im
 
 if __name__ == "__main__":
