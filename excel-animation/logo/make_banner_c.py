@@ -47,12 +47,14 @@ def main(title=None):
 
     tx = cx + tile + 90
     head = title or "Pixel art, one cell at a time"
-    size = 72
+    size = 96 if title else 72
     while ImageFont.truetype(FONT, size).getlength(head) > SX1 - tx - 20: size -= 2
     d.text((tx, H // 2 - 90), head, font=ImageFont.truetype(FONT, size), fill=DARK, anchor="lm")
     d.rounded_rectangle([tx, H // 2 - 26, tx + 280, H // 2 + 40], 12, fill=TEAL)
     d.text((tx + 140, H // 2 + 7), "= FILL( )", font=ImageFont.truetype(FONT, 38), fill="white", anchor="mm")
-    d.text((tx, H // 2 + 100), "Spreadsheet pixel art  ·  new videos weekly",
+    sub = ("Pixel art, one cell at a time  ·  new videos weekly" if title
+           else "Spreadsheet pixel art  ·  new videos weekly")
+    d.text((tx, H // 2 + 100), sub,
            font=ImageFont.truetype(REG, 38), fill=(90, 72, 20), anchor="lm")
 
     return im
