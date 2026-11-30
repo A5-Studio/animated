@@ -61,7 +61,7 @@ const rise = (f: number, a: number, d = 12) => {
 
 /* ------------------------------ icons ------------------------------ */
 type Icon = React.FC<{ size?: number; color?: string }>;
-const Brain: Icon = ({ size = 80, color = '#fff' }) => (
+export const Brain: Icon = ({ size = 80, color = '#fff' }) => (
   <svg width={size} height={size} viewBox="0 0 48 48" fill="none" stroke={color} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
     <path d="M18 8a6 6 0 0 0-6 6 6 6 0 0 0-4 10 6 6 0 0 0 3 9 6 6 0 0 0 7 7V8z" />
     <path d="M30 8a6 6 0 0 1 6 6 6 6 0 0 1 4 10 6 6 0 0 1-3 9 6 6 0 0 1-7 7V8z" />
