@@ -1,0 +1,242 @@
+{
+ "fps": 30,
+ "clipEnd": 82.33,
+ "user": [
+  {
+   "who": "kamu",
+   "text": "Oke, kita mulai ya weekly meeting-nya.",
+   "s": 2.8,
+   "e": 5.08
+  },
+  {
+   "who": "kamu",
+   "text": "Dari sosmed dulu, gimana sentimen minggu lalu?",
+   "s": 5.89,
+   "e": 8.24
+  },
+  {
+   "who": "kamu",
+   "text": "Gak usah dibaca dong emojinya.",
+   "s": 11.646,
+   "e": 13.076
+  },
+  {
+   "who": "kamu",
+   "text": "Tadi gimana bisa 100%?",
+   "s": 15.026,
+   "e": 16.926
+  },
+  {
+   "who": "kamu",
+   "text": "Hah? Kok gitu caranya?",
+   "s": 19.296,
+   "e": 20.716
+  },
+  {
+   "who": "kamu",
+   "text": "Yaudah, nanti kita ngobrol dulu.",
+   "s": 21.656,
+   "e": 24.226
+  },
+  {
+   "who": "kamu",
+   "text": "Kita lanjut ke copywriter. Kita mau ada campaign,",
+   "s": 25.056,
+   "e": 27.606
+  },
+  {
+   "who": "kamu",
+   "text": "kamu udah siap belum copy-nya?",
+   "s": 28.496,
+   "e": 30.596
+  },
+  {
+   "who": "kamu",
+   "text": "Oke, 50 ya. Yang pertama gimana contohnya?",
+   "s": 32.814,
+   "e": 35.424
+  },
+  {
+   "who": "kamu",
+   "text": "Oke, kalau yang kedua?",
+   "s": 38.168,
+   "e": 39.798
+  },
+  {
+   "who": "kamu",
+   "text": "Hah? Kok mirip?",
+   "s": 42.466,
+   "e": 43.996
+  },
+  {
+   "who": "kamu",
+   "text": "Bikinnya yang beda-beda dong. Jangan-jangan 50 sama semua itu.",
+   "s": 44.926,
+   "e": 48.026
+  },
+  {
+   "who": "kamu",
+   "text": "Kamu bikin itu lagi dulu. Kita lanjut ke desainer lah.",
+   "s": 49.016,
+   "e": 52.216
+  },
+  {
+   "who": "kamu",
+   "text": "Gimana desain buat KV campaign kita?",
+   "s": 53.666,
+   "e": 56.326
+  },
+  {
+   "who": "kamu",
+   "text": "Hah? Kok makanan lubang-lubang? Kita kan brand sepatu.",
+   "s": 60.27,
+   "e": 64.13
+  },
+  {
+   "who": "kamu",
+   "text": "Gimana sih kamu?",
+   "s": 65.25,
+   "e": 66.04
+  },
+  {
+   "who": "kamu",
+   "text": "Oke, lanjut ke performance marketing. Silakan, gimana ROAS minggu lalu?",
+   "s": 67.47,
+   "e": 73.38
+  },
+  {
+   "who": "kamu",
+   "text": "Halo?",
+   "s": 74.49,
+   "e": 74.96
+  },
+  {
+   "who": "kamu",
+   "text": "Apa?",
+   "s": 76.89,
+   "e": 77.26
+  },
+  {
+   "who": "kamu",
+   "text": "Hah?",
+   "s": 78.39,
+   "e": 78.77
+  }
+ ],
+ "ai": [
+  {
+   "id": "S1",
+   "who": "sosmed",
+   "text": "Seratus persen positif, Mas! Emoji api. Emoji hati.",
+   "s": 8.39,
+   "e": 11.396
+  },
+  {
+   "id": "S2",
+   "who": "sosmed",
+   "text": "Siap, Mas. Emoji hormat.",
+   "s": 13.226,
+   "e": 14.776
+  },
+  {
+   "id": "S3",
+   "who": "sosmed",
+   "text": "Komen yang negatif udah saya hapus, Mas.",
+   "s": 17.076,
+   "e": 18.816
+  },
+  {
+   "id": "C1",
+   "who": "copywriter",
+   "text": "Udah dong, Mas! Ada lima puluh.",
+   "s": 30.746,
+   "e": 32.564
+  },
+  {
+   "id": "C2",
+   "who": "copywriter",
+   "text": "Bukan sekadar sepatu, tapi sebuah perjalanan.",
+   "s": 35.574,
+   "e": 37.918
+  },
+  {
+   "id": "C3",
+   "who": "copywriter",
+   "text": "Bukan sekadar perjalanan, tapi sebuah sepatu.",
+   "s": 39.948,
+   "e": 42.216
+  },
+  {
+   "id": "D1",
+   "who": "desainer",
+   "text": "Udah dong, Mas! Saya udah siapin banyak gambar makanan lubang-lubang.",
+   "s": 56.476,
+   "e": 60.02
+  },
+  {
+   "id": "D2",
+   "who": "desainer",
+   "text": "Kayaknya limitnya habis, Mas.",
+   "s": 74.88,
+   "e": 76.32
+  }
+ ],
+ "reactions": [
+  {
+   "who": "sosmed",
+   "emoji": "🔥",
+   "t": 10.453
+  },
+  {
+   "who": "sosmed",
+   "emoji": "❤️",
+   "t": 10.97
+  },
+  {
+   "who": "sosmed",
+   "emoji": "🫡",
+   "t": 14.466
+  },
+  {
+   "who": "sosmed",
+   "emoji": "🗑️",
+   "t": 18.256
+  },
+  {
+   "who": "desainer",
+   "emoji": "🍩",
+   "t": 59.336
+  },
+  {
+   "who": "desainer",
+   "emoji": "🧀",
+   "t": 59.586
+  }
+ ],
+ "stretched": [
+  {
+   "s": 8.26,
+   "e": 11.626
+  },
+  {
+   "s": 13.096,
+   "e": 15.006
+  },
+  {
+   "s": 30.616,
+   "e": 32.794
+  },
+  {
+   "s": 35.444,
+   "e": 38.148
+  },
+  {
+   "s": 39.818,
+   "e": 42.446
+  },
+  {
+   "s": 56.346,
+   "e": 60.25
+  }
+ ]
+}

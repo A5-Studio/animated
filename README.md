@@ -88,3 +88,24 @@ npm install
 cp <original clip>.mp4 public/source.mp4    # not committed; trimmed to 0–73.5s is enough
 npm run render -- --browser-executable=<chrome-headless-shell>
 ```
+
+## Weekly meeting, tapi tim marketing-mu isinya AI semua (Remotion, Reels 1080×1920, 86s)
+
+`weekly-meeting-ai/weekly-meeting-ai.mp4` is a skit in a video-call UI. You (the talking head) run the weekly meeting, and the four teammates are AI tiles: Claude (Sosmed), Claude (Copywriter), ChatGPT (Desainer) and Claude (Performance, which never answers because its limit is used up).
+
+The AI voices are made with [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) (`pip install omnivoice`). Each role starts from one voice-design line (`public/voices/ref_*.wav`), and the other lines of that role are voice-cloned from it so the voice stays the same:
+
+| Role | OmniVoice design | Lines |
+|---|---|---|
+| Sosmed | female, young adult, high pitch | S1–S3 |
+| Copywriter | female, middle-aged, moderate pitch | C1–C3 |
+| Desainer | male, young adult, very low pitch | D1–D2 |
+
+`scripts/build_source.py` prepares the clip. It converts the iPhone HLG footage to SDR. Where an AI line is longer than the pause the user left, it stretches that pause by playing the "listening" frames back and forth. It also mixes the voices into `public/voice.wav` and writes every cue (captions, active speaker, emoji reactions) to `src/timeline.json`.
+
+```sh
+cd weekly-meeting-ai
+npm install
+python3 scripts/build_source.py <original.MOV>    # writes public/source.mp4 + public/voice.wav (not committed)
+npm run render -- --browser-executable=<chrome-headless-shell>
+```
