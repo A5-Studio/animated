@@ -89,7 +89,7 @@ cp <original clip>.mp4 public/source.mp4    # not committed; trimmed to 0–73.5
 npm run render -- --browser-executable=<chrome-headless-shell>
 ```
 
-## AI (An Info) · Website untuk orang awam (Remotion, Reels 1080×1920, 100.4s)
+## AI (An Info) · Website untuk orang awam (Remotion, Reels 1080×1920, 99.3s)
 
 `aninfo-website/aninfo-website.mp4` explains a website to non-technical viewers with one analogy: a website is a building. It follows the "AI (An Info): Segment Standard" doc and uses the segment's own look from `faqihpedia-askmaps` and `harness-explained`:
 
@@ -108,19 +108,19 @@ npm run render -- --browser-executable=<chrome-headless-shell>
 | Koordinat (lintang/bujur) | IP address |
 | Alamat (Jl. Sudirman No. 1) | Domain |
 
-- **Cut** (`scripts/cut.py`, ranges in `scripts/cuts.json`): 155 s raw → 100.4 s.
+- **Cut** (`scripts/cut.py`, ranges in `scripts/cuts.json`): 155 s raw → 89.8 s of the clip, followed by 9.0 s of closing VO.
   - Pauses of 0.28 s or longer are dropped.
   - Three broken takes of the domain line are dropped, as is "Mungkin penjelasanku segitu…".
-  - The closing uses the **last** outro take, minus its two stumbles ("penjelasan tadi" and the first "Kalau udah jelas,").
+  - The clip stops before its own outro takes. The closing is a separate VO from Drive: "Dengan analogi tadi, apakah kamu makin ngerti konsep website? Coba jawab di komentar ya" (`Jl Kujang No. 5 28.m4a`, without the stray "sebelum" at its end), then "Jangan lupa like dan follow sebelum scroll konten lain" (`Jalan Rawajati Barat III No. 53 7.m4a`). It is turned down to the clip's level. The picture holds still under it, out of sight in the `anim` layout.
   - The iPhone HLG footage is tone-mapped to SDR.
   - About 2 s of room tone after "domain buat website" is kept on purpose for the recap.
-- **Recap:** 87.9–93.6 s is an anim beat, "Ringkasnya", with all five analogies.
-- **Captions:** `scripts/captions.py` (faster-whisper medium on `source.mp4`) makes pills of at most ~22 characters. Its fix list corrects slips and mishearings, e.g. "posad pam" → "pos satpam" and "langitot" → "longitude, latitude".
+- **Recap:** 87.9–93.4 s is an anim beat, "Ringkasnya", with all five analogies.
+- **Captions:** `scripts/captions.py` (faster-whisper medium on `source.mp4`) makes pills of at most ~22 characters. Its fix list corrects slips and mishearings, e.g. "posad pam" → "pos satpam". The two "langitot" words become "longitude" and then "latitude", fixed per word so it holds however Whisper splits them.
 
 | Time | Layout | Scene |
 |---|---|---|
-| 0–4.25 | `split` | hook + AI · An Info mark: "Jelasin website ke orang awam" |
-| 4.25–12.8 | `split` | website = bangunan: rumah, hotel, perkantoran, pos satpam |
+| 0–4.3 | `full` | opening: talking head on the whole screen, AI · An Info mark on top |
+| 4.3–12.8 | `split` | website = bangunan: rumah, hotel, perkantoran, pos satpam |
 | 12.8–24.9 | `split` | bangunan butuh tanah → tanah = server (kode, gambar, dll.) |
 | 24.9–29.4 | `anim` | "Tanahnya siapa yang nyediain?" → Hosting |
 | 29.4–47.2 | `split` | developer perumahan: land split into plots, one server each |
@@ -128,15 +128,15 @@ npm run render -- --browser-executable=<chrome-headless-shell>
 | 49.8–69.5 | `split` | koordinat → IP address, both hard to remember |
 | 69.5–78.7 | `anim` | the IP gets wrapped into a domain: www.tokoku.com |
 | 78.7–87.9 | `split` | domain = alamat (Jl. Sudirman No. 1) |
-| 87.9–93.6 | `anim` | recap of all five analogies |
-| 93.6–end | `split` | "Giliran kamu: makin jelas atau makin bingung?" + comment box |
+| 87.9–93.4 | `anim` | recap of all five analogies (closing VO starts at 89.8) |
+| 93.4–end | `anim` | "Giliran kamu: makin ngerti konsep website?" + comment box, then Like / Follow |
 
 The cover is `aninfo-website/thumbnail/cover.png`. It follows the standard's cover layout: the tag, the serif headline and the analogy card sit inside the safe box (x 120–960, y 285–1250), and the eyes and mouth sit above y 1635.
 
 ```sh
 cd aninfo-website
 npm install
-python3 scripts/cut.py <IMG_5364.MOV> public/source.mp4 scripts/cuts.json      # not committed
+python3 scripts/cut.py <IMG_5364.MOV> public/source.mp4 scripts/cuts.json <Jl Kujang No. 5 28.m4a> <Jalan Rawajati Barat III No. 53 7.m4a>   # not committed
 python3 scripts/captions.py scripts/transcript.json src/captions.ts           # transcript = faster-whisper medium on source.mp4
 npx remotion render AnInfoWebsite main.mp4 --browser-executable=<chrome-headless-shell>
 # then a two-pass loudnorm to -14 LUFS -> aninfo-website.mp4
