@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Easing, OffthreadVideo, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { CAPTIONS } from './captions';
-import { LAYOUT, SCENES, STAGE_H, TOTAL } from './scenes';
+import { LAYOUT, OpeningMark, SCENES, STAGE_H, TOTAL } from './scenes';
 import { Sfx } from './sfx';
 import { C, MORPH, Mode, SANS, s, soft } from './theme';
 import { lin, out } from './ui';
@@ -79,7 +79,7 @@ const Captions: React.FC<{ f: number; g: G }> = ({ f, g }) => {
   const [a, , text] = cur;
   const p = out(f, s(a), s(a) + 4);
   // full = above the head, split = on the seam, anim = under the visual
-  const y = g.full * 330 + g.split * 740 + g.anim * 1250;
+  const y = g.full * 340 + g.split * 740 + g.anim * 1250;
   return (
     <div style={{ position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', transform: 'translateY(-50%)' }}>
       <div
@@ -103,6 +103,7 @@ export const AnInfoWebsite: React.FC = () => {
       <AbsoluteFill style={{ background: `radial-gradient(1200px 900px at 50% 30%, ${C.paper}, ${C.bg})` }} />
       <Stage f={f} />
       <Talking g={g} />
+      <OpeningMark f={f} />
       <Captions f={f} g={g} />
       <Sfx />
     </AbsoluteFill>

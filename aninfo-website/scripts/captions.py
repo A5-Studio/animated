@@ -8,7 +8,7 @@ import json, re, sys
 # misheard names and words -> what was said
 FIX = {
     r'\bposad pam\b': 'pos satpam', r'\bposad\b': 'pos', r'\bpam\b': 'satpam', r'\bsebilang\b': 'sebidang',
-    r'\bLangitot\b': 'Longitude', r'\blangitot\b': 'latitude', r'\bdiafalkan\b': 'dihafalkan',
+    r'\b[Ll]angitot, [Ll]angitot\b': 'longitude, latitude', r'\bdiafalkan\b': 'dihafalkan',
     r'\binternet\b': 'Internet', r'\bprotocol\b': 'Protocol', r'\bkelayanan\b': 'layanan', r'\bmacam-macam\b': 'macam-macam',
     r'\bwww\.tokoku\.com\b': 'www.tokoku.com', r'\bRTRW\b': 'RT/RW', r'\b192\.blablabla\b': '192.bla-bla-bla',
 }
@@ -48,6 +48,8 @@ while i < len(caps) - 1:
         del caps[i]
     else:
         i += 1
+# merged pills get the fix list again ("langitot, langitot" only matches once both words share a pill)
+caps = [[a, b, fix(x)] for a, b, x in caps]
 # hold each pill until the next one starts (no flicker on short gaps)
 for i in range(len(caps) - 1):
     if caps[i + 1][0] - caps[i][1] < 0.35:

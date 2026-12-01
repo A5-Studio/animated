@@ -60,7 +60,7 @@ export const CAPTIONS: [number, number, string][] = [
   [53.14, 53.88, "lintang selatan,"],
   [53.88, 54.54, "bujur timur,"],
   [54.54, 55.18, "bujur barat,"],
-  [56.4, 57.26, "latitude, latitude,"],
+  [56.4, 57.26, "longitude, latitude,"],
   [57.26, 57.94, "itu kan. Nah,"],
   [57.94, 59.18, "itu kan lokasinya"],
   [59.18, 60.2, "susah dihafalkan."],

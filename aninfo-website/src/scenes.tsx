@@ -26,23 +26,19 @@ export const OUT = {
 };
 export const TOTAL = s(OUT.end);
 
+/* 1. Opening: talking head full screen, with the segment mark on top    */
 /* ------------------------------------------------------------------ */
-/* 1. Hook                                                             */
-/* ------------------------------------------------------------------ */
-const Hook: React.FC<{ f: number }> = ({ f }) => (
-  <>
-    <At x={540} y={258} s={0.96 + 0.04 * O(f, 0, 0.3)} o={O(f, 0, 0.3)}>
+export const OPEN_END = 4.3; // "Aku ibaratin website sebagai sebuah bangunan" starts the split
+/** drawn over the full-screen face during the opening */
+export const OpeningMark: React.FC<{ f: number }> = ({ f }) => {
+  const o = O(f, 0, 0.3) * (1 - O(f, OPEN_END - 0.2, OPEN_END + 0.1));
+  if (o <= 0) return null;
+  return (
+    <At x={540} y={262} s={0.96 + 0.04 * o} o={o}>
       <SegmentTag topic="Istilah Web" size={28} />
     </At>
-    <Headline f={f} t={0.1} y={320} size={108} lines={['Jelasin *website', 'ke orang awam']} />
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 590, display: 'flex', justifyContent: 'center', gap: 16, ...rise(f, 3.2) }}>
-      <Pill tone="orange" size={34}>pakai analogi bangunan</Pill>
-    </div>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 680, display: 'flex', justifyContent: 'center', gap: 14, ...rise(f, 3.5) }}>
-      {['server', 'hosting', 'IP', 'domain'].map((t) => <Tag key={t}>{t}</Tag>)}
-    </div>
-  </>
-);
+  );
+};
 
 /* ------------------------------------------------------------------ */
 /* 2. Website = bangunan                                               */
@@ -385,8 +381,7 @@ const Outro: React.FC<{ f: number }> = ({ f }) => {
 };
 
 export const SCENES: Scene[] = [
-  { from: 0, to: 4.25, mode: 'split', C: Hook },
-  { from: 4.25, to: 12.8, mode: 'split', C: Building },
+  { from: 0, to: 12.8, mode: 'split', C: Building },
   { from: 12.8, to: 24.9, mode: 'split', C: Server },
   { from: 24.9, to: 29.4, mode: 'anim', C: HostingTitle },
   { from: 29.4, to: 47.2, mode: 'split', C: Developer },
@@ -398,9 +393,10 @@ export const SCENES: Scene[] = [
   { from: OUT.apakah, to: OUT.end, mode: 'split', C: Outro },
 ];
 
-/** layout per beat; 'full' is the turn ("Terus, rumah kan berdiri di sebuah tanah") and the last line */
+/** layout per beat; 'full' is the opening, the turn ("Terus, rumah kan berdiri di sebuah tanah") and the last line */
 export const LAYOUT: [number, Mode][] = [
-  [0, 'split'],
+  [0, 'full'], // opening: talking head on the whole screen
+  [OPEN_END, 'split'],
   [24.9, 'anim'],
   [29.4, 'split'],
   [47.2, 'full'],
