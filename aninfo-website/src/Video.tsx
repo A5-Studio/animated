@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Easing, OffthreadVideo, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { CAPTIONS } from './captions';
-import { LAYOUT, OpeningMark, SCENES, STAGE_H, TOTAL } from './scenes';
+import { LAYOUT, OUT, OpeningMark, SCENES, STAGE_H, TOTAL } from './scenes';
 import { Sfx } from './sfx';
 import { C, MORPH, Mode, SANS, s, soft } from './theme';
 import { lin, out } from './ui';
@@ -42,7 +42,7 @@ const geomAt = (f: number): G => {
 
 const Talking: React.FC<{ g: G }> = ({ g }) => (
   <div style={{ position: 'absolute', left: g.vx, top: g.vy, width: g.vw, height: g.vh, overflow: 'hidden', background: '#000', borderRadius: g.r, boxShadow: g.r > 1 ? soft : 'none' }}>
-    <OffthreadVideo src={staticFile('source.mp4')} style={{ position: 'absolute', left: 0, top: -g.sy * g.k, width: 1080 * g.k, height: 1920 * g.k }} />
+    <OffthreadVideo src={staticFile('source.mp4')} volume={(fr) => (fr >= s(OUT.vo) ? 0.79 : 1)} style={{ position: 'absolute', left: 0, top: -g.sy * g.k, width: 1080 * g.k, height: 1920 * g.k }} />
   </div>
 );
 

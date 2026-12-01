@@ -8,7 +8,7 @@ import json, re, sys
 # misheard names and words -> what was said
 FIX = {
     r'\bposad pam\b': 'pos satpam', r'\bposad\b': 'pos', r'\bpam\b': 'satpam', r'\bsebilang\b': 'sebidang',
-    r'\b[Ll]angitot, [Ll]angitot\b': 'longitude, latitude', r'\bdiafalkan\b': 'dihafalkan',
+    r'\bdiafalkan\b': 'dihafalkan',
     r'\binternet\b': 'Internet', r'\bprotocol\b': 'Protocol', r'\bkelayanan\b': 'layanan', r'\bmacam-macam\b': 'macam-macam',
     r'\bwww\.tokoku\.com\b': 'www.tokoku.com', r'\bRTRW\b': 'RT/RW', r'\b192\.blablabla\b': '192.bla-bla-bla',
 }
@@ -28,6 +28,12 @@ for seg in d:
             words[-1] = {**words[-1], 'w': words[-1]['w'] + w['w'].strip(), 'e': w['e']}
         else:
             words.append(dict(w))
+# "langitot, langitot" (however Whisper spells or splits it) was "longitude, latitude"
+n = 0
+for w in words:
+    if re.match(r'\s*[Ll]angit', w['w']):
+        w['w'] = re.sub(r'[Ll]angit\w*', 'longitude' if n == 0 else 'latitude', w['w'])
+        n += 1
 caps, cur = [], []
 for i, w in enumerate(words):
     cur.append(w)

@@ -16,13 +16,13 @@ export type Scene = { from: number; to: number; mode: 'split' | 'anim'; C: React
 
 /* outro (last take) word times, from scripts/transcript.json */
 export const OUT = {
-  start: 90.36, // "Kalau kamu yang baru tahu konsep website dengan analogi tadi,"
-  apakah: 93.6, // "apakah makin jelas atau makin bingung?" (the comment card comes in here)
-  jelas: 94.56,
-  bingung: 95.34,
-  komentar: 96.0, // "Coba jawab di komentar."
-  tinggalin: 97.7, // "Kalau udah jelas, boleh tinggalin komen sebelum scroll konten lain."
-  end: 100.4,
+  vo: 89.81, // the closing VO (recorded separately) starts here; the face is off screen from the recap on
+  apakah: 93.4, // after "Dengan analogi tadi, apakah kamu makin ngerti konsep website?": the recap gives way to the comment card
+  ngerti: 92.14,
+  komentar: 94.06, // "Coba jawab di komentar ya."
+  like: 96.14, // "Jangan lupa like dan follow sebelum scroll konten lain."
+  follow: 96.94,
+  end: 99.3,
 };
 export const TOTAL = s(OUT.end);
 
@@ -362,20 +362,26 @@ const Outro: React.FC<{ f: number }> = ({ f }) => {
   const prompt = O(f, OUT.komentar, OUT.komentar + 0.3);
   return (
     <>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 250, display: 'flex', justifyContent: 'center', gap: 14, ...rise(f, OUT.apakah + 0.1) }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 300, display: 'flex', justifyContent: 'center', gap: 14, ...rise(f, OUT.apakah + 0.1) }}>
         {RECAP.map(([a]) => <Tag key={a}>{a}</Tag>)}
       </div>
-      <Card style={{ left: 140, top: 340, width: 800, height: 430, ...rise(f, OUT.apakah + 0.2) }}>
-        <div style={{ position: 'absolute', left: 44, top: 36, fontFamily: SANS, fontWeight: 700, fontSize: 24, letterSpacing: 1.5, color: C.blue }}>GILIRAN KAMU</div>
-        <div style={{ position: 'absolute', left: 44, right: 44, top: 82, fontFamily: SERIF, fontWeight: 500, fontSize: 74, lineHeight: 1.04, letterSpacing: -2 }}>
-          Makin <span style={{ color: f >= s(OUT.jelas) ? C.green : C.ink }}>jelas</span> atau makin{' '}
-          <span style={{ color: f >= s(OUT.bingung) ? C.red : C.ink }}>bingung?</span>
+      <Card style={{ left: 110, top: 400, width: 860, height: 470, ...rise(f, OUT.apakah + 0.2) }}>
+        <div style={{ position: 'absolute', left: 48, top: 40, fontFamily: SANS, fontWeight: 700, fontSize: 26, letterSpacing: 1.5, color: C.blue }}>GILIRAN KAMU</div>
+        <div style={{ position: 'absolute', left: 48, right: 48, top: 92, fontFamily: SERIF, fontWeight: 500, fontSize: 84, lineHeight: 1.02, letterSpacing: -2.5 }}>
+          Makin <span style={{ color: f >= s(OUT.ngerti) ? C.blue : C.ink }}>ngerti</span> konsep website?
         </div>
-        <div style={{ position: 'absolute', left: 44, right: 44, top: 290, height: 84, borderRadius: 60, background: C.tag, display: 'flex', alignItems: 'center', padding: '0 14px 0 30px', opacity: prompt }}>
-          <span style={{ flex: 1, fontSize: 34, color: C.sub, fontWeight: 500 }}>Jawab di komentar…</span>
-          <div style={{ width: 60, height: 60, borderRadius: 60, background: C.blue, display: 'grid', placeItems: 'center', color: '#fff', fontSize: 34, fontWeight: 700 }}>↑</div>
+        <div style={{ position: 'absolute', left: 48, right: 48, top: 340, height: 90, borderRadius: 60, background: C.tag, display: 'flex', alignItems: 'center', padding: '0 14px 0 32px', opacity: prompt }}>
+          <span style={{ flex: 1, fontSize: 36, color: C.sub, fontWeight: 500 }}>Jawab di komentar…</span>
+          <div style={{ width: 64, height: 64, borderRadius: 64, background: C.blue, display: 'grid', placeItems: 'center', color: '#fff', fontSize: 36, fontWeight: 700 }}>↑</div>
         </div>
       </Card>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 960, display: 'flex', justifyContent: 'center', gap: 22 }}>
+        <div style={rise(f, OUT.like)}><Pill tone="white" size={40}>♥ Like</Pill></div>
+        <div style={rise(f, OUT.follow)}><Pill tone="blue" size={40}>+ Follow</Pill></div>
+      </div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1080, textAlign: 'center', fontFamily: SANS, fontSize: 32, color: C.sub, fontWeight: 500, ...rise(f, OUT.follow + 0.3) }}>
+        sebelum scroll konten lain
+      </div>
     </>
   );
 };
@@ -390,10 +396,10 @@ export const SCENES: Scene[] = [
   { from: 69.5, to: 78.7, mode: 'anim', C: DomainWrap },
   { from: 78.7, to: RECAP_AT - 0.1, mode: 'split', C: Address },
   { from: RECAP_AT - 0.1, to: OUT.apakah, mode: 'anim', C: Recap },
-  { from: OUT.apakah, to: OUT.end, mode: 'split', C: Outro },
+  { from: OUT.apakah, to: OUT.end, mode: 'anim', C: Outro },
 ];
 
-/** layout per beat; 'full' is the opening, the turn ("Terus, rumah kan berdiri di sebuah tanah") and the last line */
+/** layout per beat; 'full' is the opening and the turn ("Terus, rumah kan berdiri di sebuah tanah"); anim from the recap to the end (closing VO, no picture) */
 export const LAYOUT: [number, Mode][] = [
   [0, 'full'], // opening: talking head on the whole screen
   [OPEN_END, 'split'],
@@ -404,5 +410,4 @@ export const LAYOUT: [number, Mode][] = [
   [69.5, 'anim'],
   [78.7, 'split'],
   [RECAP_AT - 0.1, 'anim'],
-  [OUT.apakah, 'split'],
 ];

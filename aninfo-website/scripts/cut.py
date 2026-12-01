@@ -56,36 +56,46 @@ ranges = [(round(a, 3), round(b, 3)) for a, b in ranges if b - a > 0.05]
 ENC = ['-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-r', '30', '-pix_fmt', 'yuv420p',
        '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2']
 
-# 1) tone-map iPhone HLG -> SDR at output size (ffmpeg auto-rotates the portrait clip)
-TMP = OUT + '.sdr.mov'
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-vf',
-                'scale=1080:1920,zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,'
-                'zscale=t=bt709:m=bt709:r=tv,format=yuv420p', '-map', '0:v:0', '-map', '0:a:0',
-                '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-c:a', 'pcm_s16le', TMP], check=True)
-# 2) keep only the speech ranges
 MAIN = OUT + '.main.mp4'
-expr = '+'.join(f'between(t,{a},{b})' for a, b in ranges)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', TMP,
-                '-vf', f"select='{expr}',setpts=N/FRAME_RATE/TB",
-                '-af', f"aselect='{expr}',asetpts=N/SR/TB", *ENC, MAIN], check=True)
-os.remove(TMP)
+if not (os.environ.get('REUSE_MAIN') and os.path.exists(MAIN)):  # REUSE_MAIN=1 skips the slow steps 1-2
+    # 1) tone-map iPhone HLG -> SDR at output size (ffmpeg auto-rotates the portrait clip)
+    TMP = OUT + '.sdr.mov'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-vf',
+                    'scale=1080:1920,zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,'
+                    'zscale=t=bt709:m=bt709:r=tv,format=yuv420p', '-map', '0:v:0', '-map', '0:a:0',
+                    '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-c:a', 'pcm_s16le', TMP], check=True)
+    # 2) keep only the speech ranges
+    expr = '+'.join(f'between(t,{a},{b})' for a, b in ranges)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', TMP,
+                    '-vf', f"select='{expr}',setpts=N/FRAME_RATE/TB",
+                    '-af', f"aselect='{expr}',asetpts=N/SR/TB", *ENC, MAIN], check=True)
+    os.remove(TMP)
 main_dur = sum(b - a for a, b in ranges)
 
 if VO1 and VO2:
     # 3) the closing: VO pieces with short gaps, under the clip's last frame held still
-    parts, inputs = [], []
-    for i, ((f, a, b), gap) in enumerate(zip(VO_PIECES, VO_GAP)):
-        inputs += ['-i', f]
-        d = int(gap * 1000)
-        parts.append(f'[{i + 1}:a]atrim={a}:{b},asetpts=N/SR/TB,aresample=48000,pan=stereo|c0=c0|c1=c0,'
-                     f'highpass=f=80,volume={VO_GAIN_DB}dB,adelay={d}|{d},afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse[v{i}]')
     vo_dur = sum(b - a + g for (_, a, b), g in zip(VO_PIECES, VO_GAP))
-    fc = ';'.join(parts) + ';' + ''.join(f'[v{i}]' for i in range(len(VO_PIECES))) + f'concat=n={len(VO_PIECES)}:v=0:a=1[vo];' \
-         f'[0:a]apad=pad_dur={vo_dur + 0.5}[ma];' \
-         f'[vo]adelay={int(main_dur * 1000)}|{int(main_dur * 1000)}[vod];[ma][vod]amix=inputs=2:duration=first:normalize=0[a];' \
+    # 3a) build the VO track on its own first (one filter graph per piece is more robust than one big graph)
+    pieces = []
+    for i, ((f, a, b), gap) in enumerate(zip(VO_PIECES, VO_GAP)):
+        w = f'{OUT}.vo{i}.wav'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-af',
+                        f'atrim={a}:{b},asetpts=N/SR/TB,aresample=48000,pan=stereo|c0=c0|c1=c0,highpass=f=80,volume={VO_GAIN_DB}dB,'
+                        f'afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse,adelay={int(gap * 1000)}|{int(gap * 1000)}',
+                        '-c:a', 'pcm_s16le', w], check=True)
+        pieces.append(w)
+    VO = OUT + '.vo.wav'
+    lst = OUT + '.vo.txt'
+    open(lst, 'w').write(''.join(f"file '{os.path.abspath(w)}'\n" for w in pieces))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', VO], check=True)
+    # 3b) clip audio + VO after it; the picture holds the clip's last frame
+    ms = int(main_dur * 1000)
+    fc = f'[0:a]apad=pad_dur={vo_dur + 0.5}[ma];[1:a]adelay={ms}|{ms}[vod];[ma][vod]amix=inputs=2:duration=first:normalize=0[a];' \
          f'[0:v]tpad=stop_mode=clone:stop_duration={vo_dur + 0.5}[v]'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', MAIN, *inputs, '-filter_complex', fc,
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', MAIN, '-i', VO, '-filter_complex', fc,
                     '-map', '[v]', '-map', '[a]', *ENC, '-t', f'{main_dur + vo_dur + 0.5:.3f}', '-movflags', '+faststart', OUT], check=True)
+    for w in pieces + [VO, lst]:
+        os.remove(w)
     os.remove(MAIN)
     print(f'closing VO starts at {main_dur:.2f}s, {vo_dur:.2f}s long')
 else:

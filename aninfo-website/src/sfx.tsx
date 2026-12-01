@@ -39,7 +39,7 @@ const CUES: [number, Kind][] = [
   [s(86.2), 'pop'], // domain = alamat
   ...RECAP.map((_, i) => [s(RECAP_AT + 0.4 + i * RECAP_STEP), 'pop'] as [number, Kind]),
   [s(RECAP_AT + 0.4 + RECAP.length * RECAP_STEP), 'ding'],
-  ...[OUT.jelas, OUT.bingung, OUT.komentar].map((t) => [s(t), 'pop'] as [number, Kind]),
+  ...[OUT.ngerti, OUT.komentar, OUT.like, OUT.follow].map((t) => [s(t), 'pop'] as [number, Kind]),
 ];
 
 export const Sfx: React.FC = () => (
