@@ -18,8 +18,12 @@ KEEP = [
     (93.78, 114.06, True),   # clean take: "Makanya website agar mudah diakses ... domain buat website."
     (114.06, 116.10, False), # room tone kept on purpose: the recap of all analogies starts here
     # 117.0-122.6: "Mungkin penjelasanku segitu..." trails off, dropped
-    (125.82, 135.62, True),  # first outro take (clean): "Kalau kamu yang baru tahu ... ditanyakan juga."
-    # 138.6-152.6: second outro take stumbles ("penjelasan tadi analogi tadi", "kalau udah jelas" x2), dropped
+    # 125.9-135.5: first outro take, dropped (the last take is used, as asked)
+    (138.50, 141.60, True),  # last outro take: "Kalau kamu yang baru tahu konsep website dengan"
+    # 141.60-142.38: "penjelasan tadi" (stumble), dropped
+    (142.38, 146.30, True),  # "analogi tadi apakah makin jelas atau makin bingung, coba jawab di komentar."
+    # 147.0-148.6: first "Kalau udah jelas," (repeated), dropped
+    (149.10, 152.75, True),  # "kalau udah jelas, boleh tinggalin komen sebelum scroll konten lain."
 ]
 MIN_GAP, PAD = 0.28, 0.10
 

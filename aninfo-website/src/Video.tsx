@@ -1,30 +1,30 @@
 import React from 'react';
 import { AbsoluteFill, Easing, OffthreadVideo, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { CAPTIONS } from './captions';
-import { LAYOUT, SCENES, STAGE_H } from './scenes';
+import { LAYOUT, SCENES, STAGE_H, TOTAL } from './scenes';
 import { Sfx } from './sfx';
-import { BODY, BORDER, C, MORPH, Mode, TOTAL, s, shadow } from './theme';
+import { C, MORPH, Mode, SANS, s, soft } from './theme';
 import { lin, out } from './ui';
 
 /* ------------------------------------------------------------------ */
-/* layout engine (from faqihpedia-askmaps / aninfo-claude-shannon)     */
+/* layout engine (faqihpedia-askmaps / aninfo-claude-shannon)          */
 /* ------------------------------------------------------------------ */
-type G = { vx: number; vy: number; vw: number; vh: number; k: number; sy: number; r: number; b: number; full: number; split: number; anim: number };
+type G = { vx: number; vy: number; vw: number; vh: number; k: number; sy: number; r: number; full: number; split: number; anim: number };
 
 /*
  * Platform UI (TikTok, Reels, Shorts) covers the bottom ~660 px and ~120 px on the right,
  * so everything that matters sits above y ~1260.
  * In source.mp4 (1080x1920) the hair starts near y 440, the mouth is near y 1080, the chin near 1240.
- * split: head + shoulders (rows 380-1520) in a bordered card at 0.53x, y 770-1374, mouth at ~y 1141.
+ * split: head + shoulders (rows 380-1520) as a rounded card at 0.53x, y 770-1374, mouth at ~y 1141.
  * full: 1.05x shifted up 60 rows, mouth at ~y 1071; the caption sits above the head.
  */
 const K = 0.53;
 const CARD = { w: Math.round(1080 * K), h: 604, y: 770, sy: 380 };
 const FULL_K = 1.05;
 const GEOM: Record<Mode, G> = {
-  full: { vx: -(1080 * FULL_K - 1080) / 2, vy: 0, vw: 1080 * FULL_K, vh: 1920, k: FULL_K, sy: 60, r: 0, b: 0, full: 1, split: 0, anim: 0 },
-  split: { vx: (1080 - CARD.w) / 2, vy: CARD.y, vw: CARD.w, vh: CARD.h, k: K, sy: CARD.sy, r: 30, b: BORDER, full: 0, split: 1, anim: 0 },
-  anim: { vx: (1080 - CARD.w) / 2, vy: 1920 + 60, vw: CARD.w, vh: CARD.h, k: K, sy: CARD.sy, r: 30, b: BORDER, full: 0, split: 0, anim: 1 },
+  full: { vx: -(1080 * FULL_K - 1080) / 2, vy: 0, vw: 1080 * FULL_K, vh: 1920, k: FULL_K, sy: 60, r: 0, full: 1, split: 0, anim: 0 },
+  split: { vx: (1080 - CARD.w) / 2, vy: CARD.y, vw: CARD.w, vh: CARD.h, k: K, sy: CARD.sy, r: 36, full: 0, split: 1, anim: 0 },
+  anim: { vx: (1080 - CARD.w) / 2, vy: 1920 + 60, vw: CARD.w, vh: CARD.h, k: K, sy: CARD.sy, r: 36, full: 0, split: 0, anim: 1 },
 };
 
 const geomAt = (f: number): G => {
@@ -41,28 +41,9 @@ const geomAt = (f: number): G => {
 };
 
 const Talking: React.FC<{ g: G }> = ({ g }) => (
-  <div
-    style={{
-      position: 'absolute', left: g.vx, top: g.vy, width: g.vw, height: g.vh, overflow: 'hidden', background: '#000', borderRadius: g.r,
-      outline: g.b > 0.5 ? `${g.b}px solid ${C.ink}` : 'none', boxShadow: g.b > 0.5 ? shadow(12 * (g.b / BORDER)) : 'none',
-    }}
-  >
+  <div style={{ position: 'absolute', left: g.vx, top: g.vy, width: g.vw, height: g.vh, overflow: 'hidden', background: '#000', borderRadius: g.r, boxShadow: g.r > 1 ? soft : 'none' }}>
     <OffthreadVideo src={staticFile('source.mp4')} style={{ position: 'absolute', left: 0, top: -g.sy * g.k, width: 1080 * g.k, height: 1920 * g.k }} />
   </div>
-);
-
-/* ------------------------------------------------------------------ */
-/* background: cream grid paper                                        */
-/* ------------------------------------------------------------------ */
-const Paper: React.FC<{ f: number }> = ({ f }) => (
-  <AbsoluteFill
-    style={{
-      background: C.bg,
-      backgroundImage: `linear-gradient(${C.ink}12 3px, transparent 3px), linear-gradient(90deg, ${C.ink}12 3px, transparent 3px)`,
-      backgroundSize: '90px 90px',
-      backgroundPosition: `${(f * 0.5) % 90}px ${(f * 0.5) % 90}px`,
-    }}
-  />
 );
 
 /* ------------------------------------------------------------------ */
@@ -90,22 +71,21 @@ const Stage: React.FC<{ f: number }> = ({ f }) => (
 );
 
 /* ------------------------------------------------------------------ */
-/* captions: short phrases (<= 22 chars), neobrutal pill               */
+/* captions: short phrases in a grey pill (standard)                   */
 /* ------------------------------------------------------------------ */
 const Captions: React.FC<{ f: number; g: G }> = ({ f, g }) => {
   const cur = CAPTIONS.find(([a, b]) => f >= s(a) && f < s(b));
   if (!cur) return null;
   const [a, , text] = cur;
   const p = out(f, s(a), s(a) + 4);
-  // full = above the head, split = on the seam between visual and face, anim = under the visual
-  const y = g.full * 330 + g.split * 745 + g.anim * 1260;
+  // full = above the head, split = on the seam, anim = under the visual
+  const y = g.full * 330 + g.split * 740 + g.anim * 1250;
   return (
     <div style={{ position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', transform: 'translateY(-50%)' }}>
       <div
         style={{
-          background: C.white, color: C.ink, fontFamily: BODY, fontWeight: 700, fontSize: 44, letterSpacing: -0.3,
-          border: `4px solid ${C.ink}`, boxShadow: shadow(6), padding: '8px 26px 10px', borderRadius: 16, whiteSpace: 'nowrap',
-          opacity: p, transform: `scale(${0.94 + 0.06 * p})`,
+          background: 'rgba(48,46,43,0.72)', color: '#fff', fontFamily: SANS, fontWeight: 600, fontSize: 44, letterSpacing: -0.2,
+          padding: '12px 28px 14px', borderRadius: 18, whiteSpace: 'nowrap', opacity: p, transform: `scale(${0.96 + 0.04 * p})`,
         }}
       >
         {text}
@@ -120,7 +100,7 @@ export const AnInfoWebsite: React.FC = () => {
   const fadeOut = 1 - lin(f, TOTAL - 10, TOTAL);
   return (
     <AbsoluteFill style={{ background: C.bg, opacity: fadeOut }}>
-      <Paper f={f} />
+      <AbsoluteFill style={{ background: `radial-gradient(1200px 900px at 50% 30%, ${C.paper}, ${C.bg})` }} />
       <Stage f={f} />
       <Talking g={g} />
       <Captions f={f} g={g} />

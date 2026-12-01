@@ -1,9 +1,9 @@
 import React from 'react';
 import { Easing, interpolate, spring } from 'remotion';
-import { BODY, BORDER, C, FPS, HEAD, s, shadow } from './theme';
+import { C, FPS, SANS, SERIF, s, soft } from './theme';
 
 export const pop = (f: number, start: number, stiffness = 180) =>
-  spring({ frame: f - start, fps: FPS, config: { damping: 13, stiffness, mass: 0.7 } });
+  spring({ frame: f - start, fps: FPS, config: { damping: 15, stiffness, mass: 0.7 } });
 
 export const out = (f: number, a: number, b: number) =>
   interpolate(f, [a, b], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
@@ -11,9 +11,15 @@ export const out = (f: number, a: number, b: number) =>
 export const lin = (f: number, a: number, b: number) =>
   interpolate(f, [a, b], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-/** seconds-based helpers: entrance spring at second `t` */
+/** seconds-based helpers */
 export const P = (f: number, t: number, k = 180) => pop(f, s(t), k);
 export const O = (f: number, a: number, b: number) => out(f, s(a), s(b));
+
+/** soft entrance at second `t`: fade + 30 px rise over 12 frames */
+export const rise = (f: number, t: number, d = 30): React.CSSProperties => {
+  const p = out(f, s(t), s(t) + 12);
+  return { opacity: p, transform: `translateY(${(1 - p) * d}px)` };
+};
 
 /** absolutely positioned by its center */
 export const At: React.FC<{ x: number; y: number; s?: number; r?: number; o?: number; children: React.ReactNode }> = ({
@@ -24,113 +30,154 @@ export const At: React.FC<{ x: number; y: number; s?: number; r?: number; o?: nu
   </div>
 );
 
-export const Box: React.FC<{ bg?: string; pad?: string | number; radius?: number; sh?: number; style?: React.CSSProperties; children?: React.ReactNode }> = ({
-  bg = C.white, pad = '24px 30px', radius = 22, sh = 12, style, children,
-}) => (
-  <div style={{ background: bg, border: `${BORDER}px solid ${C.ink}`, borderRadius: radius, boxShadow: shadow(sh), padding: pad, color: C.ink, fontFamily: BODY, boxSizing: 'border-box', ...style }}>
+export const Card: React.FC<{ style?: React.CSSProperties; children?: React.ReactNode; r?: number }> = ({ style, children, r = 34 }) => (
+  <div style={{ position: 'absolute', background: C.card, borderRadius: r, boxShadow: soft, overflow: 'hidden', fontFamily: SANS, color: C.ink, ...style }}>
     {children}
   </div>
 );
 
-export const Sticker: React.FC<{ bg: string; size?: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ bg, size = 34, children, style }) => (
-  <Box bg={bg} pad="10px 22px" radius={14} sh={7} style={{ fontFamily: HEAD, fontSize: size, whiteSpace: 'nowrap', textTransform: 'uppercase', ...style }}>
+/** small grey label */
+export const Tag: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
+  <span style={{ display: 'inline-block', fontFamily: SANS, fontSize: 26, fontWeight: 500, color: C.sub, background: C.tag, borderRadius: 10, padding: '6px 14px', whiteSpace: 'nowrap', ...style }}>
     {children}
-  </Box>
-);
-
-/** yellow marker behind the word being said (the neobrutal version of the standard's amber ring) */
-export const Mark: React.FC<{ on: number; bg?: string; children: React.ReactNode }> = ({ on, bg = C.yellow, children }) => (
-  <span style={{ position: 'relative', display: 'inline-block' }}>
-    <span style={{ position: 'absolute', inset: '-2px -10px', background: bg, border: `4px solid ${C.ink}`, borderRadius: 10, transform: `scaleX(${on})`, transformOrigin: 'left center' }} />
-    <span style={{ position: 'relative' }}>{children}</span>
   </span>
 );
 
+/** rounded pill: blue (term), orange (analogy), grey, white, red (problem), green (fix) */
+export type Tone = 'blue' | 'orange' | 'grey' | 'white' | 'red' | 'green';
+export const Pill: React.FC<{ children: React.ReactNode; tone?: Tone; size?: number; style?: React.CSSProperties }> = ({
+  children, tone = 'white', size = 32, style,
+}) => {
+  const t = {
+    blue: { background: C.blue, color: '#fff', boxShadow: '0 10px 28px rgba(26,115,232,0.28)' },
+    orange: { background: C.orange, color: '#fff', boxShadow: '0 10px 28px rgba(217,119,75,0.28)' },
+    grey: { background: C.tag, color: C.sub },
+    white: { background: C.card, color: C.ink, boxShadow: soft },
+    red: { background: C.redSoft, color: C.red },
+    green: { background: C.greenSoft, color: C.green },
+  }[tone];
+  return (
+    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, borderRadius: 60, padding: `${size * 0.34}px ${size * 0.78}px`, fontFamily: SANS, fontWeight: 650, fontSize: size, whiteSpace: 'nowrap', ...t, ...style }}>
+      {children}
+    </div>
+  );
+};
+
+/** serif headline, words rising one by one from second `t`; "*word" is in the accent colour */
+export const Headline: React.FC<{ f: number; t: number; lines: string[]; y: number; size?: number; accent?: string }> = ({
+  f, t, lines, y, size = 80, accent = C.blue,
+}) => {
+  let k = 0;
+  return (
+    <div style={{ position: 'absolute', left: 90, right: 90, top: y, textAlign: 'center', fontFamily: SERIF, fontWeight: 500, fontSize: size, lineHeight: 1.04, letterSpacing: -2.5, color: C.ink }}>
+      {lines.map((line, i) => (
+        <div key={i}>
+          {line.split(' ').map((w, j) => {
+            const p = out(f, s(t) + k * 3, s(t) + k * 3 + 12);
+            k++;
+            return (
+              <span key={j} style={{ display: 'inline-block', opacity: p, transform: `translateY(${(1 - p) * 30}px)`, marginRight: '0.24em' }}>
+                {w.startsWith('*') ? <span style={{ color: accent }}>{w.slice(1).replace(/_/g, ' ')}</span> : w.replace(/_/g, ' ')}
+              </span>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+};
+
+/** amber ring around the value being talked about, on the word, off at `b` */
+export const Ring: React.FC<{ f: number; a: number; b: number; children: React.ReactNode; pad?: string; r?: number }> = ({ f, a, b, children, pad = '-8px', r = 22 }) => {
+  const k = O(f, a, a + 0.27) * (1 - O(f, b, b + 0.2));
+  return (
+    <div style={{ position: 'relative' }}>
+      <div style={{ position: 'absolute', inset: pad, borderRadius: r, background: `rgba(245,180,0,${0.14 * k})`, boxShadow: `0 0 0 ${5 * k}px rgba(245,180,0,${0.9 * k})` }} />
+      <div style={{ position: 'relative' }}>{children}</div>
+    </div>
+  );
+};
+
 /* ------------------------------ AI (An Info) segment mark ------------------------------ */
-/** blue rounded square, white serif "Ai", a small sparkle (kept as-is so the segment is recognisable) */
 export const AiMark: React.FC<{ size?: number }> = ({ size = 40 }) => (
   <svg width={size} height={size} viewBox="0 0 40 40" style={{ display: 'block', flex: 'none' }}>
-    <rect x="1.5" y="1.5" width="37" height="37" rx="10" fill={C.aiBlue} stroke={C.ink} strokeWidth="3" />
-    <text x="17.5" y="29" textAnchor="middle" fontFamily='Georgia, serif' fontSize="24" fontWeight="500" fill="#fff" letterSpacing="-0.5">Ai</text>
+    <rect width="40" height="40" rx="11" fill={C.blue} />
+    <text x="17.5" y="29" textAnchor="middle" fontFamily='"Newsreader", Georgia, serif' fontSize="25" fontWeight="500" fill="#fff" letterSpacing="-0.5">Ai</text>
     <path d="M31 6.5c.3 2.6 2.3 4.6 4.9 4.9-2.6.3-4.6 2.3-4.9 4.9-.3-2.6-2.3-4.6-4.9-4.9 2.6-.3 4.6-2.3 4.9-4.9z" fill="#fff" />
   </svg>
 );
 
-export const SegmentTag: React.FC<{ topic?: string; size?: number }> = ({ topic, size = 30 }) => (
-  <Box bg={C.white} pad={`${size * 0.2}px ${size * 0.6}px ${size * 0.2}px ${size * 0.22}px`} radius={size * 0.6} sh={6}
-    style={{ display: 'inline-flex', alignItems: 'center', gap: size * 0.42, fontSize: size, fontWeight: 600, whiteSpace: 'nowrap', borderWidth: 4 }}>
-    <AiMark size={size * 1.5} />
-    <b style={{ fontFamily: HEAD, fontWeight: 400 }}>AI · An Info</b>
+export const SegmentTag: React.FC<{ topic?: string; size?: number }> = ({ topic, size = 26 }) => (
+  <span style={{ display: 'inline-flex', alignItems: 'center', gap: size * 0.42, fontFamily: SANS, fontSize: size, fontWeight: 500, color: C.sub, background: C.tag, borderRadius: size * 0.6, padding: `${size * 0.22}px ${size * 0.6}px ${size * 0.22}px ${size * 0.24}px`, whiteSpace: 'nowrap' }}>
+    <AiMark size={size * 1.45} />
+    <b style={{ color: C.ink, fontWeight: 700 }}>AI · An Info</b>
     {topic && <span>— {topic}</span>}
-  </Box>
+  </span>
 );
 
-/* ------------------------------ flat icons (ink outlines) ------------------------------ */
-const sw = 3;
-export const House: React.FC<{ w?: number; fill?: string; roof?: string }> = ({ w = 200, fill = C.white, roof = C.red }) => (
-  <svg width={w} height={w} viewBox="0 0 100 100">
-    <rect x="18" y="45" width="64" height="48" fill={fill} stroke={C.ink} strokeWidth={sw} />
-    <path d="M8 48 L50 12 L92 48 Z" fill={roof} stroke={C.ink} strokeWidth={sw} strokeLinejoin="round" />
-    <rect x="42" y="66" width="16" height="27" fill={C.yellow} stroke={C.ink} strokeWidth={sw} />
-    <rect x="25" y="56" width="12" height="12" fill={C.blue} stroke={C.ink} strokeWidth={sw} />
-    <rect x="63" y="56" width="12" height="12" fill={C.blue} stroke={C.ink} strokeWidth={sw} />
+/* ------------------------------ line icons (thin ink strokes, soft fills) ------------------------------ */
+type Icon = React.FC<{ size?: number; color?: string; fill?: string }>;
+const st = { fill: 'none', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+
+export const HouseIcon: Icon = ({ size = 80, color = C.ink, fill = C.orangeSoft }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48" stroke={color} {...st}>
+    <path d="M9 22v19h30V22" fill={fill} />
+    <path d="M5 24L24 8l19 16" />
+    <path d="M20 41V30h8v11" />
   </svg>
 );
-
-export const Tower: React.FC<{ w?: number; fill?: string; floors?: number; label?: string }> = ({ w = 160, fill = C.purple, floors = 6, label }) => {
-  const h = 30 + floors * 16;
-  return (
-    <svg width={w} height={(w * (h + 6)) / 100} viewBox={`0 0 100 ${h + 6}`}>
-      <rect x="12" y="4" width="76" height={h} fill={fill} stroke={C.ink} strokeWidth={sw} />
-      {Array.from({ length: floors }).map((_, r) =>
-        [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={22 + c * 22} y={label ? 26 + r * 16 : 14 + r * 16} width="13" height="9" fill={C.white} stroke={C.ink} strokeWidth={2} />),
-      )}
-      {label && <text x="50" y="19" textAnchor="middle" fontFamily='"Archivo Black"' fontSize="11" fill={C.ink}>{label}</text>}
-    </svg>
-  );
-};
-
-export const Booth: React.FC<{ w?: number }> = ({ w = 110 }) => (
-  <svg width={w} height={w * 1.1} viewBox="0 0 100 110">
-    <path d="M10 30 L50 8 L90 30 Z" fill={C.orange} stroke={C.ink} strokeWidth={sw} strokeLinejoin="round" />
-    <rect x="18" y="30" width="64" height="76" fill={C.white} stroke={C.ink} strokeWidth={sw} />
-    <rect x="28" y="42" width="44" height="24" fill={C.blue} stroke={C.ink} strokeWidth={sw} />
-    <rect x="40" y="74" width="20" height="32" fill={C.yellow} stroke={C.ink} strokeWidth={sw} />
+export const HotelIcon: Icon = ({ size = 80, color = C.ink, fill = C.blueSoft }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48" stroke={color} {...st}>
+    <rect x="11" y="6" width="26" height="36" rx="2" fill={fill} />
+    <path d="M17 13h4M27 13h4M17 20h4M27 20h4M17 27h4M27 27h4M21 42v-7h6v7M7 42h34" />
   </svg>
 );
-
-/** a rack server: a computer that keeps the site's files */
-export const ServerBox: React.FC<{ w?: number }> = ({ w = 220 }) => (
-  <svg width={w} height={w * 1.15} viewBox="0 0 100 115">
-    {[0, 1, 2].map((i) => (
-      <g key={i}>
-        <rect x="6" y={6 + i * 35} width="88" height="30" rx="5" fill={i === 1 ? C.green : C.white} stroke={C.ink} strokeWidth={sw} />
-        <circle cx="20" cy={21 + i * 35} r="4" fill={C.ink} />
-        <rect x="32" y={18 + i * 35} width="40" height="6" rx="3" fill={C.ink} />
-        <circle cx="82" cy={21 + i * 35} r="3.5" fill={C.red} stroke={C.ink} strokeWidth={1.5} />
+export const OfficeIcon: Icon = ({ size = 80, color = C.ink, fill = C.tag }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48" stroke={color} {...st}>
+    <rect x="7" y="16" width="16" height="26" rx="2" fill={fill} />
+    <rect x="23" y="6" width="18" height="36" rx="2" fill={fill} />
+    <path d="M12 23h6M12 30h6M28 13h8M28 20h8M28 27h8M28 34h8M5 42h38" />
+  </svg>
+);
+export const BoothIcon: Icon = ({ size = 80, color = C.ink, fill = C.greenSoft }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48" stroke={color} {...st}>
+    <path d="M14 20v22h20V20" fill={fill} />
+    <path d="M10 20l14-10 14 10z" />
+    <rect x="18" y="24" width="12" height="7" rx="1" />
+    <path d="M10 42h28" />
+  </svg>
+);
+export const ServerIcon: Icon = ({ size = 80, color = C.ink, fill = C.blueSoft }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48" stroke={color} {...st}>
+    {[8, 20, 32].map((y) => (
+      <g key={y}>
+        <rect x="8" y={y} width="32" height="9" rx="2.5" fill={fill} />
+        <path d={`M13 ${y + 4.5}h1M30 ${y + 4.5}h5`} />
       </g>
     ))}
   </svg>
 );
-
-/** map pin */
-export const Pin: React.FC<{ size?: number; color?: string }> = ({ size = 70, color = C.red }) => (
+export const FileIcon: Icon = ({ size = 40, color = C.ink, fill = '#fff' }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" stroke={color} {...st}>
+    <path d="M6 3h8l4 4v14H6z" fill={fill} />
+    <path d="M14 3v4h4" />
+  </svg>
+);
+export const PinIcon: Icon = ({ size = 70, color = C.red }) => (
   <svg width={size} height={size * 1.3} viewBox="0 0 40 52">
-    <path d="M20 49C20 49 5 31 5 19a15 15 0 1 1 30 0c0 12-15 30-15 30z" fill={color} stroke={C.ink} strokeWidth={3} />
-    <circle cx="20" cy="19" r="6" fill={C.white} stroke={C.ink} strokeWidth={2.5} />
+    <path d="M20 51C20 51 4 31 4 19a16 16 0 1 1 32 0c0 12-16 32-16 32z" fill={color} />
+    <circle cx="20" cy="19" r="7" fill="#fff" />
   </svg>
 );
-
-export const Check: React.FC<{ size?: number }> = ({ size = 50 }) => (
+export const Check: React.FC<{ size?: number; bg?: string }> = ({ size = 34, bg = C.green }) => (
   <svg width={size} height={size} viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="10.5" fill={C.green} stroke={C.ink} strokeWidth={2} />
-    <path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke={C.ink} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx="12" cy="12" r="12" fill={bg} />
+    <path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
-
-export const Cross: React.FC<{ size?: number }> = ({ size = 50 }) => (
+export const Cross: React.FC<{ size?: number; bg?: string }> = ({ size = 34, bg = C.red }) => (
   <svg width={size} height={size} viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="10.5" fill={C.red} stroke={C.ink} strokeWidth={2} />
-    <path d="M8 8l8 8M16 8l-8 8" stroke={C.ink} strokeWidth={2.6} strokeLinecap="round" />
+    <circle cx="12" cy="12" r="12" fill={bg} />
+    <path d="M8 8l8 8M16 8l-8 8" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" />
   </svg>
 );

@@ -2,7 +2,8 @@ import React from 'react';
 import { Composition, Still } from 'remotion';
 import { Thumbnail } from './Thumbnail';
 import { AnInfoWebsite } from './Video';
-import { FPS, TOTAL } from './theme';
+import { TOTAL } from './scenes';
+import { FPS } from './theme';
 
 export const Root: React.FC = () => (
   <>
