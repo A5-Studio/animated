@@ -23,6 +23,22 @@ SUBJECTS = {
                      title="PIXEL ELEPHANT", sound="trumpet", sel=(20, 16),  # pink cheek
                      outro=lambda m, s, blink: m.draw(blink, 2.0 <= s < 2.6),
                      video="elephant_excel_vertical.mp4", prefix="elephant_", out_dir="../elephant-video"),
+    "koala": dict(art="koala_art", file="koala.xlsx", tab="Koala", meet="Meet the koala!",
+               title="PIXEL KOALA", sound="grunt", sel=(23, 21),
+               outro=lambda m, s, blink: m.draw(blink, 2.0 <= s < 2.6),
+               video="koala_excel_vertical.mp4", prefix="koala_", out_dir="../koala-video"),
+    "owl": dict(art="owl_art", file="owl.xlsx", tab="Owl", meet="Meet the owl!",
+               title="PIXEL OWL", sound="hoot", sel=(16, 20),
+               outro=lambda m, s, blink: m.draw(blink, 2.0 <= s < 2.6),
+               video="owl_excel_vertical.mp4", prefix="owl_", out_dir="../owl-video"),
+    "cow": dict(art="cow_art", file="cow.xlsx", tab="Cow", meet="Meet the cow!",
+               title="PIXEL COW", sound="moo", sel=(19, 22),
+               outro=lambda m, s, blink: m.draw(blink, 2.0 <= s < 2.6),
+               video="cow_excel_vertical.mp4", prefix="cow_", out_dir="../cow-video"),
+    "tiger": dict(art="tiger_art", file="tiger.xlsx", tab="Tiger", meet="Meet the tiger!",
+               title="PIXEL TIGER", sound="roar", sel=(15, 20),
+               outro=lambda m, s, blink: m.draw(blink, 2.0 <= s < 2.6),
+               video="tiger_excel_vertical.mp4", prefix="tiger_", out_dir="../tiger-video"),
 }
 
 def pick(argv=None):

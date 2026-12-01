@@ -210,6 +210,19 @@ def make_audio(sched, out_wav, sound="woof"):
         for k in range(2): glide(700, 1300, 900, 0.12, 0.11, 0.4, end + k * 0.2)
     elif sound == "trumpet":                         # elephant: brassy rising toot
         glide(220, 520, 440, 0.7, 0.10, 0.9)
+    elif sound == "grunt":                           # koala: two soft low grunts
+        for k in range(2): glide(160, 210, 150, 0.22, 0.14, 0.8, end + k * 0.3)
+    elif sound == "hoot":                            # owl: "hoo-hoo"
+        for k in range(2): glide(380, 420, 330, 0.3, 0.12, 0.1, end + k * 0.4)
+    elif sound == "moo":                             # cow: long low glide
+        glide(140, 190, 120, 0.9, 0.14, 0.9)
+    elif sound == "roar":                            # tiger: short growl with noise
+        t = np.arange(int(SR * 0.6)) / SR
+        rnd = np.random.default_rng(3).uniform(-1, 1, len(t))
+        f = 110 + 60 * np.sin(np.pi * t / 0.6)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        env = np.sin(np.pi * t / 0.6) ** 0.6
+        add((np.sign(np.sin(ph)) * 0.5 + 0.5 * rnd * np.abs(np.sin(ph))) * env * 0.12, end)
     out = out[:int(SR * total)]
     out = out / np.abs(out).max() * 0.85
     pcm = (np.stack([out, out], 1) * 32767).astype(np.int16)
