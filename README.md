@@ -131,7 +131,7 @@ npm run render -- --browser-executable=<chrome-headless-shell>
 | 87.9–93.4 | `anim` | recap of all five analogies (closing VO starts at 89.8) |
 | 93.4–end | `anim` | "Giliran kamu: makin ngerti konsep website?" + comment box, then Like / Follow |
 
-The cover is `aninfo-website/thumbnail/cover.png`. It follows the standard's cover layout: the tag, the serif headline and the analogy card sit inside the safe box (x 120–960, y 285–1250), and the eyes and mouth sit above y 1635.
+The cover is `aninfo-website/thumbnail/cover.png`. It follows the strictest of two rule sets: the AI (An Info) cover box (x 120–960, y 285–1250, face below with eyes and mouth above y 1635 for the IG 4:5 crop) and the `tiktok-safe-area` skill (keep left of x 840 because of the action buttons; only the top strip, y 252–360, may reach x 960). So the tag, headline and analogy card sit in x 120–840, y 285–1250, centred on x 480. `thumbnail/cover-safe-area-check.png` (the `ThumbnailGuides` still) shows the platform UI in red, the safe box in orange and the IG 3:4 and 4:5 crops in blue and green.
 
 ```sh
 cd aninfo-website
@@ -141,4 +141,5 @@ python3 scripts/captions.py scripts/transcript.json src/captions.ts           # 
 npx remotion render AnInfoWebsite main.mp4 --browser-executable=<chrome-headless-shell>
 # then a two-pass loudnorm to -14 LUFS -> aninfo-website.mp4
 npx remotion still Thumbnail thumbnail/cover.png
+npx remotion still ThumbnailGuides thumbnail/cover-safe-area-check.png
 ```
