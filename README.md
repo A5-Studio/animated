@@ -88,3 +88,45 @@ npm install
 cp <original clip>.mp4 public/source.mp4    # not committed; trimmed to 0–73.5s is enough
 npm run render -- --browser-executable=<chrome-headless-shell>
 ```
+
+## AI (An Info) · Website untuk orang awam (Remotion, Reels 1080×1920, 99.1s)
+
+`aninfo-website/aninfo-website.mp4` explains a website to non-technical viewers with one analogy: a website is a building. It follows the "AI (An Info): Segment Standard" doc for structure, editing, captions, the segment mark and safe areas, but is drawn in the **neobrutalist** look of `push-notification-id` / `faqihpedia-27` (cream grid paper, thick ink borders, hard shadows, Archivo Black + Space Grotesk).
+
+| Analogi | Aslinya |
+|---|---|
+| Bangunan | Website |
+| Tanah | Server |
+| Developer perumahan | Hosting |
+| Koordinat (lintang/bujur) | IP address |
+| Alamat (Jl. Sudirman No. 1) | Domain |
+
+- **Cut** (`scripts/cut.py`, ranges in `scripts/cuts.json`): 155 s raw → 99.1 s. Pauses of 0.28 s or longer are dropped. Three broken takes of the domain line are dropped, as are "Mungkin penjelasanku segitu…" and the second outro take, which stumbles. The first outro take is kept. The iPhone HLG footage is tone-mapped to SDR. About 2 s of room tone after "domain buat website" is kept on purpose for the recap.
+- **Recap**: 87.9–93.1 s is an anim beat that lists all five analogies ("RINGKASNYA") and runs into "dengan analogi tadi…".
+- **Captions**: `scripts/captions.py` (faster-whisper medium on `source.mp4`). It holds at most 22 characters per pill and has a fix list for slips and mishearings, e.g. "posad pam" → "pos satpam" and "langitot" → "longitude/latitude".
+
+| Time | Layout | Scene |
+|---|---|---|
+| 0–4.25 | `split` | hook + AI · An Info mark: "Jelasin website ke orang awam?" |
+| 4.25–12.55 | `split` | website = bangunan: rumah, hotel, perkantoran, pos satpam |
+| 12.55–24.9 | `split` | bangunan butuh tanah → tanah = server (kode, gambar, dll.) |
+| 24.9–29.4 | `anim` | "Yang nyediain tanah?" → HOSTING |
+| 29.4–47.0 | `split` | developer perumahan: land split into plots, one per customer |
+| 47.0–49.7 | `full` | "Terus, rumah kan berdiri di sebuah tanah" |
+| 49.7–69.3 | `split` | koordinat geografis → IP address, both hard to remember |
+| 69.3–78.55 | `anim` | the IP gets wrapped into a DOMAIN, www.tokoku.com |
+| 78.55–87.9 | `split` | domain = alamat (Jl. Sudirman No. 1) |
+| 87.9–93.1 | `anim` | recap of all five analogies |
+| 93.1–end | `split` | CTA: makin ngerti / makin bingung? jawab di komentar |
+
+The cover is `aninfo-website/thumbnail/cover.png`. Its tag, headline and analogy chips sit inside the safe box (x 120–960, y 285–1250), and the eyes and mouth sit above y 1635.
+
+```sh
+cd aninfo-website
+npm install
+python3 scripts/cut.py <IMG_5364.MOV> public/source.mp4 scripts/cuts.json      # not committed
+python3 scripts/captions.py scripts/transcript.json src/captions.ts           # transcript = faster-whisper medium on source.mp4
+npx remotion render AnInfoWebsite main.mp4 --browser-executable=<chrome-headless-shell>
+# then a two-pass loudnorm to -14 LUFS -> aninfo-website.mp4
+npx remotion still Thumbnail thumbnail/cover.png
+```

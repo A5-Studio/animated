@@ -1,0 +1,1458 @@
+[
+ {
+  "start": 0.0,
+  "end": 4.24,
+  "text": " Buat menjelaskan website ke orang awam, aku biasanya pakai analogi ini.",
+  "words": [
+   {
+    "s": 0.0,
+    "e": 0.8,
+    "w": " Buat"
+   },
+   {
+    "s": 0.8,
+    "e": 1.28,
+    "w": " menjelaskan"
+   },
+   {
+    "s": 1.28,
+    "e": 1.66,
+    "w": " website"
+   },
+   {
+    "s": 1.66,
+    "e": 2.04,
+    "w": " ke"
+   },
+   {
+    "s": 2.04,
+    "e": 2.28,
+    "w": " orang"
+   },
+   {
+    "s": 2.28,
+    "e": 2.6,
+    "w": " awam,"
+   },
+   {
+    "s": 2.76,
+    "e": 2.84,
+    "w": " aku"
+   },
+   {
+    "s": 2.84,
+    "e": 3.14,
+    "w": " biasanya"
+   },
+   {
+    "s": 3.14,
+    "e": 3.44,
+    "w": " pakai"
+   },
+   {
+    "s": 3.44,
+    "e": 3.96,
+    "w": " analogi"
+   },
+   {
+    "s": 3.96,
+    "e": 4.24,
+    "w": " ini."
+   }
+  ]
+ },
+ {
+  "start": 4.4,
+  "end": 6.7,
+  "text": " Aku ibaratin website sebagai sebuah bangunan.",
+  "words": [
+   {
+    "s": 4.4,
+    "e": 4.54,
+    "w": " Aku"
+   },
+   {
+    "s": 4.54,
+    "e": 4.96,
+    "w": " ibaratin"
+   },
+   {
+    "s": 4.96,
+    "e": 5.3,
+    "w": " website"
+   },
+   {
+    "s": 5.3,
+    "e": 5.7,
+    "w": " sebagai"
+   },
+   {
+    "s": 5.7,
+    "e": 6.16,
+    "w": " sebuah"
+   },
+   {
+    "s": 6.16,
+    "e": 6.7,
+    "w": " bangunan."
+   }
+  ]
+ },
+ {
+  "start": 6.82,
+  "end": 8.34,
+  "text": " Bangunan itu jenisnya kan macam-macam.",
+  "words": [
+   {
+    "s": 6.82,
+    "e": 7.1,
+    "w": " Bangunan"
+   },
+   {
+    "s": 7.1,
+    "e": 7.18,
+    "w": " itu"
+   },
+   {
+    "s": 7.18,
+    "e": 7.56,
+    "w": " jenisnya"
+   },
+   {
+    "s": 7.56,
+    "e": 7.76,
+    "w": " kan"
+   },
+   {
+    "s": 7.76,
+    "e": 7.98,
+    "w": " macam"
+   },
+   {
+    "s": 7.98,
+    "e": 8.34,
+    "w": "-macam."
+   }
+  ]
+ },
+ {
+  "start": 8.5,
+  "end": 12.66,
+  "text": " Ada rumah, hotel, perkantoran, bahkan yang kecil mungkin kayak posad pam.",
+  "words": [
+   {
+    "s": 8.5,
+    "e": 8.68,
+    "w": " Ada"
+   },
+   {
+    "s": 8.68,
+    "e": 9.1,
+    "w": " rumah,"
+   },
+   {
+    "s": 9.3,
+    "e": 9.74,
+    "w": " hotel,"
+   },
+   {
+    "s": 9.96,
+    "e": 10.72,
+    "w": " perkantoran,"
+   },
+   {
+    "s": 10.78,
+    "e": 10.98,
+    "w": " bahkan"
+   },
+   {
+    "s": 10.98,
+    "e": 11.18,
+    "w": " yang"
+   },
+   {
+    "s": 11.18,
+    "e": 11.38,
+    "w": " kecil"
+   },
+   {
+    "s": 11.38,
+    "e": 11.7,
+    "w": " mungkin"
+   },
+   {
+    "s": 11.7,
+    "e": 12.02,
+    "w": " kayak"
+   },
+   {
+    "s": 12.02,
+    "e": 12.42,
+    "w": " posad"
+   },
+   {
+    "s": 12.42,
+    "e": 12.66,
+    "w": " pam."
+   }
+  ]
+ },
+ {
+  "start": 13.04,
+  "end": 15.56,
+  "text": " Nah, sebuah bangunan kan harus didirikan di atas sebilang tanah.",
+  "words": [
+   {
+    "s": 13.04,
+    "e": 13.2,
+    "w": " Nah,"
+   },
+   {
+    "s": 13.22,
+    "e": 13.4,
+    "w": " sebuah"
+   },
+   {
+    "s": 13.4,
+    "e": 13.7,
+    "w": " bangunan"
+   },
+   {
+    "s": 13.7,
+    "e": 13.84,
+    "w": " kan"
+   },
+   {
+    "s": 13.84,
+    "e": 14.0,
+    "w": " harus"
+   },
+   {
+    "s": 14.0,
+    "e": 14.44,
+    "w": " didirikan"
+   },
+   {
+    "s": 14.44,
+    "e": 14.64,
+    "w": " di"
+   },
+   {
+    "s": 14.64,
+    "e": 14.78,
+    "w": " atas"
+   },
+   {
+    "s": 14.78,
+    "e": 15.16,
+    "w": " sebilang"
+   },
+   {
+    "s": 15.16,
+    "e": 15.56,
+    "w": " tanah."
+   }
+  ]
+ },
+ {
+  "start": 15.64,
+  "end": 17.9,
+  "text": " Nah, bagi website tanah itu namanya server.",
+  "words": [
+   {
+    "s": 15.64,
+    "e": 15.82,
+    "w": " Nah,"
+   },
+   {
+    "s": 15.82,
+    "e": 16.14,
+    "w": " bagi"
+   },
+   {
+    "s": 16.14,
+    "e": 16.5,
+    "w": " website"
+   },
+   {
+    "s": 16.5,
+    "e": 16.94,
+    "w": " tanah"
+   },
+   {
+    "s": 16.94,
+    "e": 17.14,
+    "w": " itu"
+   },
+   {
+    "s": 17.14,
+    "e": 17.5,
+    "w": " namanya"
+   },
+   {
+    "s": 17.5,
+    "e": 17.9,
+    "w": " server."
+   }
+  ]
+ },
+ {
+  "start": 18.16,
+  "end": 21.62,
+  "text": " Sebuah komputer, di mana kita naruh material-material dari website,",
+  "words": [
+   {
+    "s": 18.16,
+    "e": 18.4,
+    "w": " Sebuah"
+   },
+   {
+    "s": 18.4,
+    "e": 19.1,
+    "w": " komputer,"
+   },
+   {
+    "s": 19.28,
+    "e": 19.38,
+    "w": " di"
+   },
+   {
+    "s": 19.38,
+    "e": 19.52,
+    "w": " mana"
+   },
+   {
+    "s": 19.52,
+    "e": 19.84,
+    "w": " kita"
+   },
+   {
+    "s": 19.84,
+    "e": 20.24,
+    "w": " naruh"
+   },
+   {
+    "s": 20.24,
+    "e": 20.7,
+    "w": " material"
+   },
+   {
+    "s": 20.7,
+    "e": 21.0,
+    "w": "-material"
+   },
+   {
+    "s": 21.0,
+    "e": 21.26,
+    "w": " dari"
+   },
+   {
+    "s": 21.26,
+    "e": 21.62,
+    "w": " website,"
+   }
+  ]
+ },
+ {
+  "start": 21.84,
+  "end": 24.64,
+  "text": " seperti kodingnya, gambarnya, atau yang lain-lain.",
+  "words": [
+   {
+    "s": 21.84,
+    "e": 22.12,
+    "w": " seperti"
+   },
+   {
+    "s": 22.12,
+    "e": 22.92,
+    "w": " kodingnya,"
+   },
+   {
+    "s": 23.08,
+    "e": 23.54,
+    "w": " gambarnya,"
+   },
+   {
+    "s": 23.82,
+    "e": 23.96,
+    "w": " atau"
+   },
+   {
+    "s": 23.96,
+    "e": 24.24,
+    "w": " yang"
+   },
+   {
+    "s": 24.24,
+    "e": 24.4,
+    "w": " lain"
+   },
+   {
+    "s": 24.4,
+    "e": 24.64,
+    "w": "-lain."
+   }
+  ]
+ },
+ {
+  "start": 24.92,
+  "end": 26.82,
+  "text": " Nah, tanah kan harus ada yang menyediakan kan.",
+  "words": [
+   {
+    "s": 24.92,
+    "e": 25.04,
+    "w": " Nah,"
+   },
+   {
+    "s": 25.42,
+    "e": 25.56,
+    "w": " tanah"
+   },
+   {
+    "s": 25.56,
+    "e": 25.7,
+    "w": " kan"
+   },
+   {
+    "s": 25.7,
+    "e": 25.82,
+    "w": " harus"
+   },
+   {
+    "s": 25.82,
+    "e": 25.96,
+    "w": " ada"
+   },
+   {
+    "s": 25.96,
+    "e": 26.1,
+    "w": " yang"
+   },
+   {
+    "s": 26.1,
+    "e": 26.58,
+    "w": " menyediakan"
+   },
+   {
+    "s": 26.58,
+    "e": 26.82,
+    "w": " kan."
+   }
+  ]
+ },
+ {
+  "start": 26.9,
+  "end": 29.32,
+  "text": " Yang menyediakan biasanya disebut sebagai hosting.",
+  "words": [
+   {
+    "s": 26.9,
+    "e": 27.04,
+    "w": " Yang"
+   },
+   {
+    "s": 27.04,
+    "e": 27.44,
+    "w": " menyediakan"
+   },
+   {
+    "s": 27.44,
+    "e": 27.98,
+    "w": " biasanya"
+   },
+   {
+    "s": 27.98,
+    "e": 28.38,
+    "w": " disebut"
+   },
+   {
+    "s": 28.38,
+    "e": 28.8,
+    "w": " sebagai"
+   },
+   {
+    "s": 28.8,
+    "e": 29.32,
+    "w": " hosting."
+   }
+  ]
+ },
+ {
+  "start": 29.32,
+  "end": 33.04,
+  "text": " Kayak kalau konsep rumah atau tanah dan lain-lain,",
+  "words": [
+   {
+    "s": 29.32,
+    "e": 30.0,
+    "w": " Kayak"
+   },
+   {
+    "s": 30.0,
+    "e": 30.4,
+    "w": " kalau"
+   },
+   {
+    "s": 30.4,
+    "e": 30.84,
+    "w": " konsep"
+   },
+   {
+    "s": 30.84,
+    "e": 31.2,
+    "w": " rumah"
+   },
+   {
+    "s": 31.2,
+    "e": 31.54,
+    "w": " atau"
+   },
+   {
+    "s": 31.54,
+    "e": 31.78,
+    "w": " tanah"
+   },
+   {
+    "s": 31.78,
+    "e": 32.38,
+    "w": " dan"
+   },
+   {
+    "s": 32.38,
+    "e": 32.68,
+    "w": " lain"
+   },
+   {
+    "s": 32.68,
+    "e": 33.04,
+    "w": "-lain,"
+   }
+  ]
+ },
+ {
+  "start": 33.22,
+  "end": 35.92,
+  "text": " biasanya ini disediakan sama developer perumahan kan.",
+  "words": [
+   {
+    "s": 33.22,
+    "e": 33.54,
+    "w": " biasanya"
+   },
+   {
+    "s": 33.54,
+    "e": 33.78,
+    "w": " ini"
+   },
+   {
+    "s": 33.78,
+    "e": 34.18,
+    "w": " disediakan"
+   },
+   {
+    "s": 34.18,
+    "e": 34.44,
+    "w": " sama"
+   },
+   {
+    "s": 34.44,
+    "e": 35.1,
+    "w": " developer"
+   },
+   {
+    "s": 35.1,
+    "e": 35.7,
+    "w": " perumahan"
+   },
+   {
+    "s": 35.7,
+    "e": 35.92,
+    "w": " kan."
+   }
+  ]
+ },
+ {
+  "start": 36.22,
+  "end": 39.42,
+  "text": " Jadi, terus dibagi-bagi tanah lebar, dibagi-bagi jadi kecil-kecil.",
+  "words": [
+   {
+    "s": 36.22,
+    "e": 36.22,
+    "w": " Jadi,"
+   },
+   {
+    "s": 36.24,
+    "e": 36.42,
+    "w": " terus"
+   },
+   {
+    "s": 36.42,
+    "e": 36.84,
+    "w": " dibagi"
+   },
+   {
+    "s": 36.84,
+    "e": 37.38,
+    "w": "-bagi"
+   },
+   {
+    "s": 37.38,
+    "e": 37.74,
+    "w": " tanah"
+   },
+   {
+    "s": 37.74,
+    "e": 38.04,
+    "w": " lebar,"
+   },
+   {
+    "s": 38.18,
+    "e": 38.44,
+    "w": " dibagi"
+   },
+   {
+    "s": 38.44,
+    "e": 38.68,
+    "w": "-bagi"
+   },
+   {
+    "s": 38.68,
+    "e": 38.86,
+    "w": " jadi"
+   },
+   {
+    "s": 38.86,
+    "e": 39.02,
+    "w": " kecil"
+   },
+   {
+    "s": 39.02,
+    "e": 39.42,
+    "w": "-kecil."
+   }
+  ]
+ },
+ {
+  "start": 39.56,
+  "end": 42.28,
+  "text": " Nah, itu tugasnya si hosting buat menyediakan server",
+  "words": [
+   {
+    "s": 39.56,
+    "e": 39.64,
+    "w": " Nah,"
+   },
+   {
+    "s": 39.96,
+    "e": 40.04,
+    "w": " itu"
+   },
+   {
+    "s": 40.04,
+    "e": 40.54,
+    "w": " tugasnya"
+   },
+   {
+    "s": 40.54,
+    "e": 40.74,
+    "w": " si"
+   },
+   {
+    "s": 40.74,
+    "e": 41.06,
+    "w": " hosting"
+   },
+   {
+    "s": 41.06,
+    "e": 41.38,
+    "w": " buat"
+   },
+   {
+    "s": 41.38,
+    "e": 41.88,
+    "w": " menyediakan"
+   },
+   {
+    "s": 41.88,
+    "e": 42.28,
+    "w": " server"
+   }
+  ]
+ },
+ {
+  "start": 42.28,
+  "end": 47.02,
+  "text": " ke berbagai orang yang membutuhkan kelayanan hostingnya.",
+  "words": [
+   {
+    "s": 42.28,
+    "e": 42.8,
+    "w": " ke"
+   },
+   {
+    "s": 42.8,
+    "e": 43.5,
+    "w": " berbagai"
+   },
+   {
+    "s": 43.5,
+    "e": 44.24,
+    "w": " orang"
+   },
+   {
+    "s": 44.24,
+    "e": 44.7,
+    "w": " yang"
+   },
+   {
+    "s": 44.7,
+    "e": 45.46,
+    "w": " membutuhkan"
+   },
+   {
+    "s": 45.46,
+    "e": 46.38,
+    "w": " kelayanan"
+   },
+   {
+    "s": 46.38,
+    "e": 47.02,
+    "w": " hostingnya."
+   }
+  ]
+ },
+ {
+  "start": 47.34,
+  "end": 49.86,
+  "text": " Terus, rumah kan berdiri di sebuah tanah.",
+  "words": [
+   {
+    "s": 47.34,
+    "e": 47.88,
+    "w": " Terus,"
+   },
+   {
+    "s": 48.12,
+    "e": 48.24,
+    "w": " rumah"
+   },
+   {
+    "s": 48.24,
+    "e": 48.44,
+    "w": " kan"
+   },
+   {
+    "s": 48.44,
+    "e": 48.88,
+    "w": " berdiri"
+   },
+   {
+    "s": 48.88,
+    "e": 49.26,
+    "w": " di"
+   },
+   {
+    "s": 49.26,
+    "e": 49.5,
+    "w": " sebuah"
+   },
+   {
+    "s": 49.5,
+    "e": 49.86,
+    "w": " tanah."
+   }
+  ]
+ },
+ {
+  "start": 49.94,
+  "end": 52.38,
+  "text": " Tanah itu punya koordinat geografis.",
+  "words": [
+   {
+    "s": 49.94,
+    "e": 50.18,
+    "w": " Tanah"
+   },
+   {
+    "s": 50.18,
+    "e": 50.36,
+    "w": " itu"
+   },
+   {
+    "s": 50.36,
+    "e": 51.04,
+    "w": " punya"
+   },
+   {
+    "s": 51.04,
+    "e": 51.56,
+    "w": " koordinat"
+   },
+   {
+    "s": 51.56,
+    "e": 52.38,
+    "w": " geografis."
+   }
+  ]
+ },
+ {
+  "start": 52.56,
+  "end": 55.2,
+  "text": " Lintang utara, lintang selatan, bujur timur, bujur barat.",
+  "words": [
+   {
+    "s": 52.56,
+    "e": 52.8,
+    "w": " Lintang"
+   },
+   {
+    "s": 52.8,
+    "e": 53.1,
+    "w": " utara,"
+   },
+   {
+    "s": 53.12,
+    "e": 53.36,
+    "w": " lintang"
+   },
+   {
+    "s": 53.36,
+    "e": 53.74,
+    "w": " selatan,"
+   },
+   {
+    "s": 53.88,
+    "e": 54.08,
+    "w": " bujur"
+   },
+   {
+    "s": 54.08,
+    "e": 54.46,
+    "w": " timur,"
+   },
+   {
+    "s": 54.54,
+    "e": 54.86,
+    "w": " bujur"
+   },
+   {
+    "s": 54.86,
+    "e": 55.2,
+    "w": " barat."
+   }
+  ]
+ },
+ {
+  "start": 56.36,
+  "end": 57.62,
+  "text": " Langitot, langitot, itu kan.",
+  "words": [
+   {
+    "s": 56.36,
+    "e": 56.7,
+    "w": " Langitot,"
+   },
+   {
+    "s": 56.7,
+    "e": 57.1,
+    "w": " langitot,"
+   },
+   {
+    "s": 57.26,
+    "e": 57.26,
+    "w": " itu"
+   },
+   {
+    "s": 57.26,
+    "e": 57.62,
+    "w": " kan."
+   }
+  ]
+ },
+ {
+  "start": 57.62,
+  "end": 59.94,
+  "text": " Nah, itu kan lokasinya susah diafalkan.",
+  "words": [
+   {
+    "s": 57.62,
+    "e": 57.82,
+    "w": " Nah,"
+   },
+   {
+    "s": 57.94,
+    "e": 57.94,
+    "w": " itu"
+   },
+   {
+    "s": 57.94,
+    "e": 58.66,
+    "w": " kan"
+   },
+   {
+    "s": 58.66,
+    "e": 59.18,
+    "w": " lokasinya"
+   },
+   {
+    "s": 59.18,
+    "e": 59.42,
+    "w": " susah"
+   },
+   {
+    "s": 59.42,
+    "e": 59.94,
+    "w": " diafalkan."
+   }
+  ]
+ },
+ {
+  "start": 60.2,
+  "end": 65.04,
+  "text": " Nah, kalau di website itu tuh ada juga namanya IP, atau internet protocol.",
+  "words": [
+   {
+    "s": 60.2,
+    "e": 60.38,
+    "w": " Nah,"
+   },
+   {
+    "s": 60.46,
+    "e": 60.56,
+    "w": " kalau"
+   },
+   {
+    "s": 60.56,
+    "e": 60.76,
+    "w": " di"
+   },
+   {
+    "s": 60.76,
+    "e": 60.96,
+    "w": " website"
+   },
+   {
+    "s": 60.96,
+    "e": 61.28,
+    "w": " itu"
+   },
+   {
+    "s": 61.28,
+    "e": 61.72,
+    "w": " tuh"
+   },
+   {
+    "s": 61.72,
+    "e": 62.48,
+    "w": " ada"
+   },
+   {
+    "s": 62.48,
+    "e": 63.0,
+    "w": " juga"
+   },
+   {
+    "s": 63.0,
+    "e": 63.36,
+    "w": " namanya"
+   },
+   {
+    "s": 63.36,
+    "e": 63.8,
+    "w": " IP,"
+   },
+   {
+    "s": 63.96,
+    "e": 64.08,
+    "w": " atau"
+   },
+   {
+    "s": 64.08,
+    "e": 64.44,
+    "w": " internet"
+   },
+   {
+    "s": 64.44,
+    "e": 65.04,
+    "w": " protocol."
+   }
+  ]
+ },
+ {
+  "start": 65.3,
+  "end": 67.8,
+  "text": " Biasanya 192.blablabla gitu.",
+  "words": [
+   {
+    "s": 65.3,
+    "e": 65.42,
+    "w": " Biasanya"
+   },
+   {
+    "s": 65.42,
+    "e": 66.26,
+    "w": " 192"
+   },
+   {
+    "s": 66.26,
+    "e": 67.42,
+    "w": ".blablabla"
+   },
+   {
+    "s": 67.42,
+    "e": 67.8,
+    "w": " gitu."
+   }
+  ]
+ },
+ {
+  "start": 68.0,
+  "end": 69.42,
+  "text": " Nah, itu kan susah diingat.",
+  "words": [
+   {
+    "s": 68.0,
+    "e": 68.08,
+    "w": " Nah,"
+   },
+   {
+    "s": 68.2,
+    "e": 68.44,
+    "w": " itu"
+   },
+   {
+    "s": 68.44,
+    "e": 68.58,
+    "w": " kan"
+   },
+   {
+    "s": 68.58,
+    "e": 68.82,
+    "w": " susah"
+   },
+   {
+    "s": 68.82,
+    "e": 69.42,
+    "w": " diingat."
+   }
+  ]
+ },
+ {
+  "start": 69.64,
+  "end": 71.74,
+  "text": " Makanya, website agar mudah diakses,",
+  "words": [
+   {
+    "s": 69.64,
+    "e": 69.98,
+    "w": " Makanya,"
+   },
+   {
+    "s": 70.38,
+    "e": 70.56,
+    "w": " website"
+   },
+   {
+    "s": 70.56,
+    "e": 70.94,
+    "w": " agar"
+   },
+   {
+    "s": 70.94,
+    "e": 71.2,
+    "w": " mudah"
+   },
+   {
+    "s": 71.2,
+    "e": 71.74,
+    "w": " diakses,"
+   }
+  ]
+ },
+ {
+  "start": 71.84,
+  "end": 75.62,
+  "text": " IP tersebut dibungkus di sebuah konsep yang bernama domain.",
+  "words": [
+   {
+    "s": 71.84,
+    "e": 72.12,
+    "w": " IP"
+   },
+   {
+    "s": 72.12,
+    "e": 72.6,
+    "w": " tersebut"
+   },
+   {
+    "s": 72.6,
+    "e": 73.34,
+    "w": " dibungkus"
+   },
+   {
+    "s": 73.34,
+    "e": 73.72,
+    "w": " di"
+   },
+   {
+    "s": 73.72,
+    "e": 74.02,
+    "w": " sebuah"
+   },
+   {
+    "s": 74.02,
+    "e": 74.48,
+    "w": " konsep"
+   },
+   {
+    "s": 74.48,
+    "e": 74.8,
+    "w": " yang"
+   },
+   {
+    "s": 74.8,
+    "e": 75.14,
+    "w": " bernama"
+   },
+   {
+    "s": 75.14,
+    "e": 75.62,
+    "w": " domain."
+   }
+  ]
+ },
+ {
+  "start": 75.82,
+  "end": 78.62,
+  "text": " Misalnya www.tokoku.com gitu misalnya.",
+  "words": [
+   {
+    "s": 75.82,
+    "e": 76.1,
+    "w": " Misalnya"
+   },
+   {
+    "s": 76.1,
+    "e": 76.78,
+    "w": " www"
+   },
+   {
+    "s": 76.78,
+    "e": 77.48,
+    "w": ".tokoku"
+   },
+   {
+    "s": 77.48,
+    "e": 77.92,
+    "w": ".com"
+   },
+   {
+    "s": 77.92,
+    "e": 78.16,
+    "w": " gitu"
+   },
+   {
+    "s": 78.16,
+    "e": 78.62,
+    "w": " misalnya."
+   }
+  ]
+ },
+ {
+  "start": 78.76,
+  "end": 82.64,
+  "text": " Nah, kalau di rumah itu kan ibaratnya sebuah alamat.",
+  "words": [
+   {
+    "s": 78.76,
+    "e": 78.92,
+    "w": " Nah,"
+   },
+   {
+    "s": 79.06,
+    "e": 79.28,
+    "w": " kalau"
+   },
+   {
+    "s": 79.28,
+    "e": 79.74,
+    "w": " di"
+   },
+   {
+    "s": 79.74,
+    "e": 80.08,
+    "w": " rumah"
+   },
+   {
+    "s": 80.08,
+    "e": 80.36,
+    "w": " itu"
+   },
+   {
+    "s": 80.36,
+    "e": 81.22,
+    "w": " kan"
+   },
+   {
+    "s": 81.22,
+    "e": 81.7,
+    "w": " ibaratnya"
+   },
+   {
+    "s": 81.7,
+    "e": 82.22,
+    "w": " sebuah"
+   },
+   {
+    "s": 82.22,
+    "e": 82.64,
+    "w": " alamat."
+   }
+  ]
+ },
+ {
+  "start": 82.78,
+  "end": 85.4,
+  "text": " Jalan Sudirman nomor 1, RTRW dan sebagainya.",
+  "words": [
+   {
+    "s": 82.78,
+    "e": 83.14,
+    "w": " Jalan"
+   },
+   {
+    "s": 83.14,
+    "e": 83.56,
+    "w": " Sudirman"
+   },
+   {
+    "s": 83.56,
+    "e": 83.78,
+    "w": " nomor"
+   },
+   {
+    "s": 83.78,
+    "e": 84.08,
+    "w": " 1,"
+   },
+   {
+    "s": 84.12,
+    "e": 84.62,
+    "w": " RTRW"
+   },
+   {
+    "s": 84.62,
+    "e": 84.74,
+    "w": " dan"
+   },
+   {
+    "s": 84.74,
+    "e": 85.4,
+    "w": " sebagainya."
+   }
+  ]
+ },
+ {
+  "start": 85.4,
+  "end": 87.98,
+  "text": " Itu tuh ibaratnya domain buat website.",
+  "words": [
+   {
+    "s": 85.4,
+    "e": 85.72,
+    "w": " Itu"
+   },
+   {
+    "s": 85.72,
+    "e": 85.88,
+    "w": " tuh"
+   },
+   {
+    "s": 85.88,
+    "e": 86.66,
+    "w": " ibaratnya"
+   },
+   {
+    "s": 86.66,
+    "e": 87.08,
+    "w": " domain"
+   },
+   {
+    "s": 87.08,
+    "e": 87.46,
+    "w": " buat"
+   },
+   {
+    "s": 87.46,
+    "e": 87.98,
+    "w": " website."
+   }
+  ]
+ },
+ {
+  "start": 90.0,
+  "end": 93.12,
+  "text": " Kalau kamu yang baru tahu konsep website dengan analogi tadi,",
+  "words": [
+   {
+    "s": 90.0,
+    "e": 90.1,
+    "w": " Kalau"
+   },
+   {
+    "s": 90.1,
+    "e": 90.42,
+    "w": " kamu"
+   },
+   {
+    "s": 90.42,
+    "e": 90.54,
+    "w": " yang"
+   },
+   {
+    "s": 90.54,
+    "e": 90.9,
+    "w": " baru"
+   },
+   {
+    "s": 90.9,
+    "e": 91.16,
+    "w": " tahu"
+   },
+   {
+    "s": 91.16,
+    "e": 91.66,
+    "w": " konsep"
+   },
+   {
+    "s": 91.66,
+    "e": 92.06,
+    "w": " website"
+   },
+   {
+    "s": 92.06,
+    "e": 92.36,
+    "w": " dengan"
+   },
+   {
+    "s": 92.36,
+    "e": 92.84,
+    "w": " analogi"
+   },
+   {
+    "s": 92.84,
+    "e": 93.12,
+    "w": " tadi,"
+   }
+  ]
+ },
+ {
+  "start": 93.42,
+  "end": 95.0,
+  "text": " lebih ngerti atau malah makin bingung?",
+  "words": [
+   {
+    "s": 93.42,
+    "e": 93.46,
+    "w": " lebih"
+   },
+   {
+    "s": 93.46,
+    "e": 93.84,
+    "w": " ngerti"
+   },
+   {
+    "s": 93.84,
+    "e": 94.02,
+    "w": " atau"
+   },
+   {
+    "s": 94.02,
+    "e": 94.42,
+    "w": " malah"
+   },
+   {
+    "s": 94.42,
+    "e": 94.74,
+    "w": " makin"
+   },
+   {
+    "s": 94.74,
+    "e": 95.0,
+    "w": " bingung?"
+   }
+  ]
+ },
+ {
+  "start": 95.08,
+  "end": 96.82,
+  "text": " Coba jawab di komentar.",
+  "words": [
+   {
+    "s": 95.08,
+    "e": 95.72,
+    "w": " Coba"
+   },
+   {
+    "s": 95.72,
+    "e": 96.24,
+    "w": " jawab"
+   },
+   {
+    "s": 96.24,
+    "e": 96.36,
+    "w": " di"
+   },
+   {
+    "s": 96.36,
+    "e": 96.82,
+    "w": " komentar."
+   }
+  ]
+ },
+ {
+  "start": 96.94,
+  "end": 98.98,
+  "text": " Kalau masih bingung, mungkin bisa ditanyakan juga.",
+  "words": [
+   {
+    "s": 96.94,
+    "e": 97.08,
+    "w": " Kalau"
+   },
+   {
+    "s": 97.08,
+    "e": 97.32,
+    "w": " masih"
+   },
+   {
+    "s": 97.32,
+    "e": 97.6,
+    "w": " bingung,"
+   },
+   {
+    "s": 97.96,
+    "e": 97.96,
+    "w": " mungkin"
+   },
+   {
+    "s": 97.96,
+    "e": 98.28,
+    "w": " bisa"
+   },
+   {
+    "s": 98.28,
+    "e": 98.74,
+    "w": " ditanyakan"
+   },
+   {
+    "s": 98.74,
+    "e": 98.98,
+    "w": " juga."
+   }
+  ]
+ }
+]
