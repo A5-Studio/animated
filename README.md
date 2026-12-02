@@ -109,3 +109,23 @@ npm install
 python3 scripts/build_source.py <original.MOV>    # writes public/source.mp4 + public/voice.wav (not committed)
 npm run render -- --browser-executable=<chrome-headless-shell>
 ```
+
+## Tutorial edit video pakai Claude dari HP (Remotion, Reels 1080×1920, 2:15)
+
+`tutorial-video-ai/tutorial-video-ai.mp4` explains how the Weekly Meeting skit was made. The first 10 s reuse the Google Meet look (full width): the AI team leaves the call, and "seperti ini" zooms a TikTok screenshot into its 100K views. On the finger snap (10.26 s), the layout switches to the AI · An Info look (cream paper, white cards, Newsreader headlines, amber ring), with the talking head in a rounded square at the bottom left.
+
+- **Progress bar:** Instagram Story style, with one segment per part (Intro, Alat, Setup, Produksi, Penutup). It sits at y 264, inside the TikTok safe area, like everything after the snap (x 60–840, y 260–1600; the phone may touch ~870).
+- **Cut** (`scripts/build_source.py`): 14 takes → 134.7 s. Wrong and cut-off takes are dropped (the last good take wins), and pauses over 0.45 s are shortened. The iPhone HLG footage is tone-mapped to SDR, and the audio is set to -14 LUFS.
+- **Claude Code screen recording** (`scripts/blur_screenrec.py`): every private row (sessions, pinned, recents) gets its own blur box.
+- **Captions** (`scripts/captions.py`): from faster-whisper medium words on `public/voice.wav`, with fixes (left, faster-whisper, Playwright + Chromium, safe zone, ChatGPT).
+- **Scenes:** `src/meet.tsx` (opening), `src/scenes.tsx` (cards, phone mockups, chat), `src/phone.tsx` (phone, chat typing, Thinking…, MP4 card, player).
+
+```sh
+cd tutorial-video-ai
+npm install
+python3 scripts/build_source.py <folder with IMG_*.MOV> <transcript.json>   # writes public/source.mp4 + public/voice.wav (not committed)
+python3 scripts/blur_screenrec.py <ScreenRecording.MP4>
+python3 scripts/sfx.py public/sfx
+npx remotion render TutorialVideoAI main.mp4 --browser-executable=<chrome-headless-shell>
+# then a static gain to -14 LUFS -> tutorial-video-ai.mp4
+```
