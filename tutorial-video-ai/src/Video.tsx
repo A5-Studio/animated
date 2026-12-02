@@ -1,10 +1,10 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Easing, OffthreadVideo, interpolate, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { CAPTIONS } from './captions';
-import { Meet, MeetTileChrome, SNAP_FLASH, TikTokZoom, USER_BIG, USER_BOX } from './meet';
+import { Meet, MeetTileChrome, SNAP_FLASH, TikTokInTile, USER_BIG, USER_BOX } from './meet';
 import { Scenes } from './scenes';
 import { Sfx } from './sfx';
-import { C, FPS, GROW, HEAD, PARTS, SAFE, SANS, SNAP, s, soft } from './theme';
+import { BYE_AT, C, FPS, GROW, HEAD, HOLD_AT, HOLD_F, LEAD, PARTS, SAFE, SANS, SNAP, s, soft } from './theme';
 
 type Box = { x: number; y: number; w: number; h: number; r: number };
 const mix = (a: Box, b: Box, k: number): Box => ({
@@ -68,26 +68,76 @@ const Caption: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+/** source is 1280x720: size it to cover the box (OffthreadVideo ignores objectFit), centred */
+const cover = (w: number, h: number, fx = 0.5): React.CSSProperties => {
+  const k = Math.max(w / 1280, h / 720);
+  const vw = 1280 * k;
+  const left = Math.min(0, Math.max(w - vw, w / 2 - fx * vw)); // keep the face (at fx of the frame width) in view
+  return { position: 'absolute', width: vw, height: 720 * k, left, top: (h - 720 * k) / 2, maxWidth: 'none' };
+};
+/** in the first take (Meet opening) the face sits left of centre; later takes are centred */
+const FACE_X = (t: number) => (t < SNAP + 0.5 ? 0.3 : 0.5);
+
+const HOLD_A = s(HOLD_AT); // source frame where the pause is inserted
+
+/** output frame (after the lead-in) -> source frame: frozen at HOLD_A during the pause, shifted after it */
+const toSrc = (o: number) => (o < HOLD_A ? o : o < HOLD_A + HOLD_F ? HOLD_A : o - HOLD_F);
+
+/** the talking head video, split around the pause; during the pause the quiet frames after "diandalkan" play slowly */
+const Head: React.FC<{ o: number; style: React.CSSProperties }> = ({ o, style }) => {
+  if (o < 0) return <Img src={staticFile('img/first.jpg')} style={style} />;
+  if (o < HOLD_A)
+    return (
+      <Sequence from={LEAD} durationInFrames={HOLD_A} layout="none">
+        <OffthreadVideo muted src={staticFile('source.mp4')} style={style} />
+      </Sequence>
+    );
+  if (o < HOLD_A + HOLD_F)
+    return (
+      <Sequence from={LEAD + HOLD_A} durationInFrames={HOLD_F} layout="none">
+        <OffthreadVideo muted src={staticFile('source.mp4')} trimBefore={HOLD_A} playbackRate={0.12} style={style} />
+      </Sequence>
+    );
+  return (
+    <Sequence from={LEAD + HOLD_A + HOLD_F} layout="none">
+      <OffthreadVideo muted src={staticFile('source.mp4')} trimBefore={HOLD_A} style={style} />
+    </Sequence>
+  );
+};
+
 export const TutorialVideoAI: React.FC = () => {
-  const f = useCurrentFrame();
+  const F = useCurrentFrame();
+  const o = F - LEAD; // output frames after the quiet lead-in
+  const f = toSrc(o); // every scene cue is in source seconds
   const t = f / FPS;
   const b = boxAt(f);
   const after = t >= SNAP;
   return (
     <AbsoluteFill style={{ background: C.bg }}>
-      {!after && <Meet f={f} />}
+      {!after && <Meet f={f} o={o / FPS} />}
       {after && <Scenes f={f} />}
       {after && <Progress f={f} />}
       {/* the talking head */}
       <div style={{ position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, borderRadius: b.r, overflow: 'hidden', background: '#2d2f31', boxShadow: after ? soft : 'none' }}>
-        <OffthreadVideo muted src={staticFile('source.mp4')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <Head o={o} style={cover(b.w, b.h, FACE_X(t))} />
       </div>
-      {!after && <MeetTileChrome f={f} box={b} />}
+      {!after && <TikTokInTile f={f} box={b} />}
+      {!after && <MeetTileChrome f={f} o={o / FPS} box={b} />}
       {after && <Caption f={f} />}
-      <TikTokZoom f={f} />
       <AbsoluteFill style={{ background: '#fff', opacity: SNAP_FLASH(f, SNAP), pointerEvents: 'none' }} />
-      <Audio src={staticFile('voice.wav')} />
-      <Sfx />
+      {/* voice: split around the pause, the team's reply inside it */}
+      <Sequence from={LEAD} durationInFrames={HOLD_A} layout="none">
+        <Audio src={staticFile('voice.wav')} />
+      </Sequence>
+      <Sequence from={LEAD + HOLD_A + HOLD_F} layout="none">
+        <Audio src={staticFile('voice.wav')} trimBefore={HOLD_A} />
+      </Sequence>
+      <Sequence from={LEAD + s(BYE_AT)} durationInFrames={45} layout="none">
+        <Audio src={staticFile('voices/bye.wav')} />
+      </Sequence>
+      <Sequence from={LEAD} layout="none">
+        <Sfx toOut={(fr) => (fr >= HOLD_A ? fr + HOLD_F : fr)} />
+      </Sequence>
     </AbsoluteFill>
   );
 };

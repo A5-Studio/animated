@@ -4,7 +4,18 @@ import tl from './timeline.json';
 
 export const FPS = 30;
 export const TOTAL_S = tl.total;
-export const TOTAL = Math.round(TOTAL_S * FPS);
+/** quiet lead-in before the first word, so players that swallow the first moment do not cut "Tutorial" */
+export const LEAD = 15;
+/**
+ * "Oke Mas, bye!": a pause inserted in the source after "...biar makin bisa diandalkan." (source 7.40 s).
+ * HOLD_F frames of output play there; every source cue after it lands HOLD_F frames later.
+ */
+export const HOLD_AT = 7.4;
+export const HOLD_F = 44;
+/** the team's reply, in output seconds (after the lead-in) */
+export const BYE_AT = HOLD_AT + 0.12;
+export const BYE_LEN = 1.08;
+export const TOTAL = Math.round(TOTAL_S * FPS) + LEAD + HOLD_F;
 
 // AI · An Info look (same tokens as aninfo-website)
 export const C = {
