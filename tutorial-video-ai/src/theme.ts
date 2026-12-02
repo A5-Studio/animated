@@ -15,8 +15,8 @@ export const LEAD = 15;
  */
 export const HOLDS: { id: string; at: number; f: number; rate: number }[] = [
   { id: 'bye', at: 7.4, f: 111, rate: 0.12 },
-  { id: 'read', at: 48.95, f: 75, rate: 0.2 },
-  { id: 'thumb', at: 115.45, f: 75, rate: 0.15 },
+  { id: 'read', at: 48.95, f: 120, rate: 0.12 }, // head hidden, list enlarged
+  { id: 'thumb', at: 109.72, f: 75, rate: 0.15 },
 ];
 export const HOLD_AT = HOLDS[0].at;
 export const HOLD_F = HOLDS[0].f;

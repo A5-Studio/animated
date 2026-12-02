@@ -1,5 +1,5 @@
 {
-"total": 132.167,
+"total": 126.433,
 "parts": [
 {
 "id": "intro",
@@ -14,17 +14,17 @@
 {
 "id": "setup",
 "s": 49.067,
-"e": 81.267
+"e": 80.2
 },
 {
 "id": "produksi",
-"s": 81.267,
-"e": 115.767
+"s": 80.2,
+"e": 110.033
 },
 {
 "id": "penutup",
-"s": 115.767,
-"e": 132.167
+"s": 110.033,
+"e": 126.433
 }
 ],
 "words": [
@@ -789,893 +789,853 @@
 "part": "setup"
 },
 {
-"w": "Lalu",
-"t": 62.034,
-"part": "setup"
-},
-{
-"w": "di",
-"t": 62.334,
-"part": "setup"
-},
-{
-"w": "Google",
-"t": 62.474,
-"part": "setup"
-},
-{
 "w": "Drive",
-"t": 63.822,
+"t": 62.756,
 "part": "setup"
 },
 {
 "w": "aku",
-"t": 63.962,
+"t": 62.896,
 "part": "setup"
 },
 {
 "w": "siapin",
-"t": 64.182,
+"t": 63.116,
 "part": "setup"
 },
 {
 "w": "tiga",
-"t": 64.562,
+"t": 63.496,
 "part": "setup"
 },
 {
 "w": "folder.",
-"t": 64.802,
+"t": 63.736,
 "part": "setup"
 },
 {
 "w": "Reference,",
-"t": 65.475,
+"t": 64.409,
 "part": "setup"
 },
 {
 "w": "Asset",
-"t": 66.514,
+"t": 65.448,
 "part": "setup"
 },
 {
 "w": "Output.",
-"t": 67.268,
+"t": 66.201,
 "part": "setup"
 },
 {
 "w": "Di",
-"t": 67.8,
+"t": 66.733,
 "part": "setup"
 },
 {
 "w": "reference,",
-"t": 68.247,
+"t": 67.18,
 "part": "setup"
 },
 {
 "w": "aku",
-"t": 68.647,
+"t": 67.58,
 "part": "setup"
 },
 {
 "w": "upload",
-"t": 68.747,
+"t": 67.68,
 "part": "setup"
 },
 {
 "w": "video",
-"t": 68.967,
+"t": 67.9,
 "part": "setup"
 },
 {
 "w": "referensi,",
-"t": 69.327,
+"t": 68.26,
 "part": "setup"
 },
 {
 "w": "aturan,",
-"t": 70.147,
+"t": 69.08,
 "part": "setup"
 },
 {
 "w": "save",
-"t": 71.047,
+"t": 69.98,
 "part": "setup"
 },
 {
 "w": "zone,",
-"t": 71.167,
+"t": 70.1,
 "part": "setup"
 },
 {
 "w": "buat",
-"t": 71.907,
+"t": 70.84,
 "part": "setup"
 },
 {
 "w": "video",
-"t": 71.927,
+"t": 70.86,
 "part": "setup"
 },
 {
 "w": "reel,",
-"t": 72.267,
+"t": 71.2,
 "part": "setup"
 },
 {
 "w": "dan",
-"t": 72.607,
+"t": 71.54,
 "part": "setup"
 },
 {
 "w": "TikTok.",
-"t": 72.707,
+"t": 71.64,
 "part": "setup"
 },
 {
 "w": "folder",
-"t": 73.565,
+"t": 72.498,
 "part": "setup"
 },
 {
 "w": "asset,",
-"t": 73.785,
+"t": 72.718,
 "part": "setup"
 },
 {
 "w": "aku",
-"t": 74.285,
+"t": 73.218,
 "part": "setup"
 },
 {
 "w": "masukin",
-"t": 74.305,
+"t": 73.238,
 "part": "setup"
 },
 {
 "w": "footage",
-"t": 74.745,
+"t": 73.678,
 "part": "setup"
 },
 {
 "w": "yang",
-"t": 75.025,
+"t": 73.958,
 "part": "setup"
 },
 {
 "w": "aku",
-"t": 75.205,
+"t": 74.138,
 "part": "setup"
 },
 {
 "w": "rekam,",
-"t": 75.425,
+"t": 74.358,
 "part": "setup"
 },
 {
 "w": "logo",
-"t": 76.155,
+"t": 75.088,
 "part": "setup"
 },
 {
 "w": "CAGBT",
-"t": 76.435,
+"t": 75.368,
 "part": "setup"
 },
 {
 "w": "dan",
-"t": 76.995,
+"t": 75.928,
 "part": "setup"
 },
 {
 "w": "logo",
-"t": 77.175,
+"t": 76.108,
 "part": "setup"
 },
 {
 "w": "Claude.",
-"t": 77.495,
+"t": 76.428,
 "part": "setup"
 },
 {
 "w": "output",
-"t": 78.377,
+"t": 77.311,
 "part": "setup"
 },
 {
 "w": "saya",
-"t": 78.517,
+"t": 77.451,
 "part": "setup"
 },
 {
 "w": "siapkan",
-"t": 78.717,
+"t": 77.651,
 "part": "setup"
 },
 {
 "w": "untuk",
-"t": 79.137,
+"t": 78.071,
 "part": "setup"
 },
 {
 "w": "menyimpan",
-"t": 79.477,
+"t": 78.411,
 "part": "setup"
 },
 {
 "w": "nanti",
-"t": 80.117,
+"t": 79.051,
 "part": "setup"
 },
 {
 "w": "file",
-"t": 80.417,
+"t": 79.351,
 "part": "setup"
 },
 {
 "w": "yang",
-"t": 80.557,
+"t": 79.491,
 "part": "setup"
 },
 {
 "w": "sudah",
-"t": 80.677,
+"t": 79.611,
 "part": "setup"
 },
 {
 "w": "di",
-"t": 80.877,
+"t": 79.811,
 "part": "setup"
 },
 {
 "w": "-edit.",
-"t": 81.017,
+"t": 79.951,
 "part": "setup"
 },
 {
 "w": "Terakhir,",
-"t": 81.507,
+"t": 80.44,
 "part": "produksi"
 },
 {
 "w": "tahap",
-"t": 81.987,
+"t": 80.92,
 "part": "produksi"
 },
 {
 "w": "produksi,",
-"t": 82.227,
+"t": 81.16,
 "part": "produksi"
 },
 {
 "w": "di",
-"t": 82.987,
+"t": 81.92,
 "part": "produksi"
 },
 {
 "w": "sini",
-"t": 83.027,
+"t": 81.96,
 "part": "produksi"
 },
 {
 "w": "aku",
-"t": 83.227,
+"t": 82.16,
 "part": "produksi"
 },
 {
 "w": "langsung",
-"t": 83.407,
+"t": 82.34,
 "part": "produksi"
 },
 {
 "w": "jelasin,",
-"t": 83.627,
+"t": 82.56,
 "part": "produksi"
 },
 {
 "w": "aku",
-"t": 84.287,
+"t": 83.22,
 "part": "produksi"
 },
 {
 "w": "mau",
-"t": 84.407,
+"t": 83.34,
 "part": "produksi"
 },
 {
 "w": "video",
-"t": 84.547,
+"t": 83.48,
 "part": "produksi"
 },
 {
 "w": "kayak",
-"t": 84.887,
+"t": 83.82,
 "part": "produksi"
 },
 {
 "w": "gimana",
-"t": 85.067,
+"t": 84.0,
 "part": "produksi"
 },
 {
 "w": "berdasarkan",
-"t": 85.447,
+"t": 84.38,
 "part": "produksi"
 },
 {
 "w": "referensinya,",
-"t": 86.107,
+"t": 85.04,
 "part": "produksi"
 },
 {
 "w": "apa",
-"t": 87.247,
+"t": 86.18,
 "part": "produksi"
 },
 {
 "w": "yang",
-"t": 87.247,
+"t": 86.18,
 "part": "produksi"
 },
 {
 "w": "mau",
-"t": 88.807,
+"t": 87.74,
 "part": "produksi"
 },
 {
 "w": "aku",
-"t": 88.967,
+"t": 87.9,
 "part": "produksi"
 },
 {
 "w": "tambahin,",
-"t": 89.187,
+"t": 88.12,
 "part": "produksi"
 },
 {
 "w": "aku",
-"t": 90.434,
+"t": 89.368,
 "part": "produksi"
 },
 {
 "w": "jelasin",
-"t": 90.614,
+"t": 89.548,
 "part": "produksi"
 },
 {
 "w": "dialognya",
-"t": 90.994,
+"t": 89.928,
 "part": "produksi"
 },
 {
 "w": "mau",
-"t": 91.474,
+"t": 90.408,
 "part": "produksi"
 },
 {
 "w": "kayak",
-"t": 91.654,
+"t": 90.588,
 "part": "produksi"
 },
 {
 "w": "gimana,",
-"t": 91.814,
+"t": 90.748,
 "part": "produksi"
 },
 {
 "w": "terus",
-"t": 92.534,
+"t": 91.468,
 "part": "produksi"
 },
 {
 "w": "pakai",
-"t": 92.654,
+"t": 91.588,
 "part": "produksi"
 },
 {
 "w": "logo",
-"t": 92.894,
+"t": 91.828,
 "part": "produksi"
 },
 {
 "w": "apa",
-"t": 93.154,
+"t": 92.088,
 "part": "produksi"
 },
 {
 "w": "aja,",
-"t": 93.414,
+"t": 92.348,
 "part": "produksi"
 },
 {
 "w": "tinggal",
-"t": 94.074,
+"t": 93.008,
 "part": "produksi"
 },
 {
 "w": "aku",
-"t": 94.234,
+"t": 93.168,
 "part": "produksi"
 },
 {
 "w": "jelasin",
-"t": 94.394,
+"t": 93.328,
 "part": "produksi"
 },
 {
 "w": "semua,",
-"t": 94.714,
+"t": 93.648,
 "part": "produksi"
 },
 {
 "w": "detail,",
-"t": 95.314,
+"t": 94.248,
 "part": "produksi"
 },
 {
 "w": "terus",
-"t": 95.994,
+"t": 94.928,
 "part": "produksi"
 },
 {
 "w": "aku",
-"t": 96.194,
+"t": 95.128,
 "part": "produksi"
 },
 {
 "w": "minta",
-"t": 96.374,
+"t": 95.308,
 "part": "produksi"
 },
 {
 "w": "Claude",
-"t": 96.634,
+"t": 95.568,
 "part": "produksi"
 },
 {
 "w": "buat",
-"t": 96.834,
+"t": 95.768,
 "part": "produksi"
 },
 {
 "w": "edit",
-"t": 97.214,
+"t": 96.148,
 "part": "produksi"
 },
 {
 "w": "videonya.",
-"t": 97.454,
+"t": 96.388,
 "part": "produksi"
 },
 {
 "w": "dalam",
-"t": 99.906,
+"t": 98.839,
 "part": "produksi"
 },
 {
 "w": "bentuk",
-"t": 100.106,
+"t": 99.039,
 "part": "produksi"
 },
 {
 "w": "MP4,",
-"t": 100.366,
+"t": 99.299,
 "part": "produksi"
 },
 {
 "w": "aku",
-"t": 101.066,
+"t": 99.999,
 "part": "produksi"
 },
 {
 "w": "tonton,",
-"t": 101.166,
+"t": 100.099,
 "part": "produksi"
 },
 {
 "w": "aku",
-"t": 101.99,
+"t": 100.924,
 "part": "produksi"
 },
 {
 "w": "pengen",
-"t": 102.15,
+"t": 101.084,
 "part": "produksi"
 },
 {
 "w": "revisi",
-"t": 102.39,
+"t": 101.324,
 "part": "produksi"
 },
 {
 "w": "di",
-"t": 102.77,
+"t": 101.704,
 "part": "produksi"
 },
 {
 "w": "mana,",
-"t": 102.91,
+"t": 101.844,
 "part": "produksi"
 },
 {
 "w": "aku",
-"t": 103.19,
+"t": 102.124,
 "part": "produksi"
 },
 {
 "w": "langsung",
-"t": 103.31,
+"t": 102.244,
 "part": "produksi"
 },
 {
 "w": "jelasin",
-"t": 103.55,
+"t": 102.484,
 "part": "produksi"
 },
 {
 "w": "aja",
-"t": 103.95,
+"t": 102.884,
 "part": "produksi"
 },
 {
 "w": "lagi.",
-"t": 104.07,
-"part": "produksi"
-},
-{
-"w": "sampai",
-"t": 106.745,
-"part": "produksi"
-},
-{
-"w": "videonya",
-"t": 107.105,
-"part": "produksi"
-},
-{
-"w": "siap",
-"t": 107.565,
-"part": "produksi"
-},
-{
-"w": "aku",
-"t": 107.885,
-"part": "produksi"
-},
-{
-"w": "upload.",
-"t": 108.525,
+"t": 103.004,
 "part": "produksi"
 },
 {
 "w": "ulang",
-"t": 109.649,
+"t": 103.916,
 "part": "produksi"
 },
 {
 "w": "proses",
-"t": 109.889,
+"t": 104.156,
 "part": "produksi"
 },
 {
 "w": "revisinya",
-"t": 110.209,
+"t": 104.476,
 "part": "produksi"
 },
 {
 "w": "sampai",
-"t": 110.709,
+"t": 104.976,
 "part": "produksi"
 },
 {
 "w": "aku",
-"t": 111.009,
+"t": 105.276,
 "part": "produksi"
 },
 {
 "w": "merasa",
-"t": 111.269,
+"t": 105.536,
 "part": "produksi"
 },
 {
 "w": "videonya",
-"t": 111.569,
+"t": 105.836,
 "part": "produksi"
 },
 {
 "w": "sudah",
-"t": 111.949,
+"t": 106.216,
 "part": "produksi"
 },
 {
 "w": "siap.",
-"t": 112.149,
+"t": 106.416,
 "part": "produksi"
 },
 {
 "w": "Di",
-"t": 112.621,
+"t": 106.887,
 "part": "produksi"
 },
 {
 "w": "proses",
-"t": 112.821,
+"t": 107.087,
 "part": "produksi"
 },
 {
 "w": "ini",
-"t": 113.041,
+"t": 107.307,
 "part": "produksi"
 },
 {
 "w": "aku",
-"t": 113.241,
+"t": 107.507,
 "part": "produksi"
 },
 {
 "w": "juga",
-"t": 113.441,
+"t": 107.707,
 "part": "produksi"
 },
 {
 "w": "biasanya",
-"t": 113.681,
+"t": 107.947,
 "part": "produksi"
 },
 {
 "w": "minta",
-"t": 113.981,
+"t": 108.247,
 "part": "produksi"
 },
 {
 "w": "dia",
-"t": 114.261,
+"t": 108.527,
 "part": "produksi"
 },
 {
 "w": "buat",
-"t": 114.501,
+"t": 108.767,
 "part": "produksi"
 },
 {
 "w": "bikinin",
-"t": 114.861,
+"t": 109.127,
 "part": "produksi"
 },
 {
 "w": "thumbnail.",
-"t": 115.141,
+"t": 109.407,
 "part": "produksi"
 },
 {
 "w": "baru",
-"t": 116.187,
+"t": 110.454,
 "part": "penutup"
 },
 {
 "w": "pertama",
-"t": 116.407,
+"t": 110.674,
 "part": "penutup"
 },
 {
 "w": "prosesnya",
-"t": 116.787,
+"t": 111.054,
 "part": "penutup"
 },
 {
 "w": "emang",
-"t": 117.287,
+"t": 111.554,
 "part": "penutup"
 },
 {
 "w": "terlihat",
-"t": 117.527,
+"t": 111.794,
 "part": "penutup"
 },
 {
 "w": "ribet",
-"t": 117.807,
+"t": 112.074,
 "part": "penutup"
 },
 {
 "w": "karena",
-"t": 118.087,
+"t": 112.354,
 "part": "penutup"
 },
 {
 "w": "banyak",
-"t": 118.327,
+"t": 112.594,
 "part": "penutup"
 },
 {
 "w": "setupnya,",
-"t": 118.647,
+"t": 112.914,
 "part": "penutup"
 },
 {
 "w": "tapi",
-"t": 119.347,
+"t": 113.614,
 "part": "penutup"
 },
 {
 "w": "di",
-"t": 119.807,
+"t": 114.074,
 "part": "penutup"
 },
 {
 "w": "video",
-"t": 120.107,
+"t": 114.374,
 "part": "penutup"
 },
 {
 "w": "kedua,",
-"t": 120.327,
+"t": 114.594,
 "part": "penutup"
 },
 {
 "w": "ketiga",
-"t": 120.727,
+"t": 114.994,
 "part": "penutup"
 },
 {
 "w": "dan",
-"t": 121.007,
+"t": 115.274,
 "part": "penutup"
 },
 {
 "w": "selanjutnya",
-"t": 121.167,
+"t": 115.434,
 "part": "penutup"
 },
 {
 "w": "jadi",
-"t": 121.867,
+"t": 116.134,
 "part": "penutup"
 },
 {
 "w": "lebih",
-"t": 122.067,
+"t": 116.334,
 "part": "penutup"
 },
 {
 "w": "mudah.",
-"t": 122.327,
+"t": 116.594,
 "part": "penutup"
 },
 {
 "w": "Silakan",
-"t": 122.88,
+"t": 117.147,
 "part": "penutup"
 },
 {
 "w": "save",
-"t": 123.32,
+"t": 117.587,
 "part": "penutup"
 },
 {
 "w": "dan",
-"t": 123.56,
+"t": 117.827,
 "part": "penutup"
 },
 {
 "w": "cobain,",
-"t": 123.74,
+"t": 118.007,
 "part": "penutup"
 },
 {
 "w": "kalau",
-"t": 124.5,
+"t": 118.767,
 "part": "penutup"
 },
 {
 "w": "masih",
-"t": 124.64,
+"t": 118.907,
 "part": "penutup"
 },
 {
 "w": "ada",
-"t": 124.86,
+"t": 119.127,
 "part": "penutup"
 },
 {
 "w": "yang",
-"t": 125.0,
+"t": 119.267,
 "part": "penutup"
 },
 {
 "w": "bingung",
-"t": 125.14,
+"t": 119.407,
 "part": "penutup"
 },
 {
 "w": "boleh",
-"t": 125.32,
+"t": 119.587,
 "part": "penutup"
 },
 {
 "w": "ditanyain",
-"t": 125.56,
+"t": 119.827,
 "part": "penutup"
 },
 {
 "w": "di",
-"t": 126.2,
+"t": 120.467,
 "part": "penutup"
 },
 {
 "w": "komentar.",
-"t": 126.34,
+"t": 120.607,
 "part": "penutup"
 },
 {
 "w": "bermanfaat,",
-"t": 127.381,
+"t": 121.647,
 "part": "penutup"
 },
 {
 "w": "boleh",
-"t": 128.021,
+"t": 122.287,
 "part": "penutup"
 },
 {
 "w": "like",
-"t": 128.281,
+"t": 122.547,
 "part": "penutup"
 },
 {
 "w": "dan",
-"t": 128.561,
+"t": 122.827,
 "part": "penutup"
 },
 {
 "w": "follow",
-"t": 129.041,
+"t": 123.307,
 "part": "penutup"
 },
 {
 "w": "dulu",
-"t": 129.361,
+"t": 123.627,
 "part": "penutup"
 },
 {
 "w": "akun",
-"t": 129.521,
+"t": 123.787,
 "part": "penutup"
 },
 {
 "w": "ini",
-"t": 129.721,
+"t": 123.987,
 "part": "penutup"
 },
 {
 "w": "sebelum",
-"t": 130.061,
+"t": 124.327,
 "part": "penutup"
 },
 {
 "w": "scroll",
-"t": 130.501,
+"t": 124.767,
 "part": "penutup"
 },
 {
 "w": "konten",
-"t": 130.701,
+"t": 124.967,
 "part": "penutup"
 },
 {
 "w": "lain.",
-"t": 131.001,
+"t": 125.267,
 "part": "penutup"
 },
 {
 "w": "Terima",
-"t": 131.541,
+"t": 125.807,
 "part": "penutup"
 },
 {
 "w": "kasih.",
-"t": 131.821,
+"t": 126.087,
 "part": "penutup"
 }
 ]

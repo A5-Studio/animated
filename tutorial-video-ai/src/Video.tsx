@@ -4,7 +4,7 @@ import { CAPTIONS } from './captions';
 import { Meet, MeetTileChrome, SNAP_FLASH, TikTokInTile, USER_BIG, USER_BOX } from './meet';
 import { Scenes } from './scenes';
 import { Sfx } from './sfx';
-import { BYE_AT, BYE_LEN, C, FPS, GROW, HEAD, HOLDS, LEAD, PARTS, SAFE, SANS, SNAP, TOTAL_S, s, soft, toOut, toSrc } from './theme';
+import { BYE_AT, BYE_LEN, C, FPS, GROW, HEAD, HOLDS, LEAD, PARTS, SAFE, SANS, SNAP, TOTAL_S, holdT, s, soft, toOut, toSrc } from './theme';
 
 type Box = { x: number; y: number; w: number; h: number; r: number };
 const mix = (a: Box, b: Box, k: number): Box => ({
@@ -130,18 +130,25 @@ export const TutorialVideoAI: React.FC = () => {
   const t = f / FPS;
   const b = boxAt(f);
   const after = t >= SNAP;
+  // reading pause after the extra tools: the head steps aside so the list can grow
+  const rt = holdT('read', o);
+  const READ_LEN = HOLDS.find((h) => h.id === 'read')!.f / FPS;
+  const away = rt < 0 ? 0 : Math.min(1, rt / 0.35) * Math.min(1, (READ_LEN - rt) / 0.35);
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       {!after && <Meet f={f} o={o / FPS} />}
       {after && <Scenes f={f} o={o} />}
       {after && <Progress f={f} />}
       {/* the talking head */}
-      <div style={{ position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, borderRadius: b.r, overflow: 'hidden', background: '#2d2f31', boxShadow: after ? soft : 'none' }}>
-        <Head o={o} t={t} box={b} />
+      <div style={{ position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, borderRadius: b.r, overflow: 'hidden', background: '#2d2f31', boxShadow: after ? soft : 'none', opacity: 1 - away, transform: `translateY(${away * 80}px) scale(${1 - 0.1 * away})` }}>
+        {/* a touch brighter and softer so the face sits better on the cream background */}
+        <div style={{ position: 'absolute', inset: 0, filter: after ? 'brightness(1.16) contrast(0.92) saturate(1.04)' : 'brightness(1.08)' }}>
+          <Head o={o} t={t} box={b} />
+        </div>
       </div>
       {!after && <TikTokInTile f={f} box={b} />}
       {!after && <MeetTileChrome f={f} o={o / FPS} box={b} />}
-      {after && <Caption f={f} />}
+      {after && away < 1 && <div style={{ position: 'absolute', inset: 0, opacity: 1 - away }}><Caption f={f} /></div>}
       <AbsoluteFill style={{ background: '#fff', opacity: SNAP_FLASH(f, SNAP), pointerEvents: 'none' }} />
       {/* voice: the normal pieces only (silence in the pauses); the team's reply inside the first pause */}
       {PIECES.filter((p) => p.rate === 1).map((p) => (

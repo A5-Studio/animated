@@ -33,18 +33,21 @@ EDL = [
     ("setup", "IMG_5405", 0.80, 8.90),      # menu Code ("pastikan Claude sudah terinstall" dropped: wrong step)
     ("setup", "IMG_5405", 13.70, 17.95),    # konek GitHub + Drive
     ("setup", "IMG_5405", 29.70, 34.45),    # install alat pendukung "yang ada di tahap sebelumnya" (2nd take; the 1st is cut off)
-    ("setup", "IMG_5405", 46.00, 55.70),    # tiga folder (last take)
+    ("setup", "IMG_5405", 47.90, 55.70),    # tiga folder (last take; the false start "Lalu di..." before it dropped)
     ("setup", "IMG_5408", 0.00, 6.10),      # Reference (5405's version is cut off)
     ("setup", "IMG_5410", 0.50, 6.10),      # Assets (5408's version is cut off)
     ("setup", "IMG_5412", 1.10, 5.30),      # Output
     ("produksi", "IMG_5413", 0.90, 9.60),   # ends before the cut-off "terus mau..."
     ("produksi", "IMG_5414", 1.60, 10.10),   # dialog, logo, minta edit
-    ("produksi", "IMG_5414", 22.10, 35.40),  # second take of "kalau sudah selesai ... MP4" (first take dropped)
+    ("produksi", "IMG_5414", 22.10, 29.10),  # second take of "kalau sudah selesai ... MP4"; "Begitu sampai ... siap aku upload" dropped (5419 says it better)
     ("produksi", "IMG_5419", 1.50, 10.70),
     ("penutup", "IMG_5420", 1.30, 9.00),
     ("penutup", "IMG_5421", 1.10, 5.40),
     ("penutup", "IMG_5422", 0.80, 6.50),
 ]
+
+# background noise (kids playing in the next room): RNNoise speech model + a light FFT denoise
+DENOISE = f"highpass=f=80,arnndn=m={ROOT / 'scripts/models/sh.rnnn'}:mix=0.9,afftdn=nr=10:nf=-42,"
 
 HDR = ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,"
        "zscale=t=bt709:m=bt709:r=tv")
@@ -122,7 +125,7 @@ def main():
                          capture_output=True, text=True).stderr
     gain = LUFS + 1.2 - float(log[log.rindex("I:"):].split()[1])
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(rawp), "-af",
-                    f"volume={gain:.2f}dB,alimiter=limit=0.89:attack=2:release=60:level=disabled",
+                    f"{DENOISE}volume={gain:.2f}dB,alimiter=limit=0.89:attack=2:release=60:level=disabled",
                     "-c:a", "pcm_s16le", str(ROOT / "public/voice.wav")], check=True)
     for p in tmp.iterdir():
         p.unlink()
