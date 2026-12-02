@@ -1,0 +1,1767 @@
+{
+"total": 134.7,
+"parts": [
+{
+"id": "intro",
+"s": 0.0,
+"e": 14.467
+},
+{
+"id": "alat",
+"s": 14.467,
+"e": 49.067
+},
+{
+"id": "setup",
+"s": 49.067,
+"e": 83.8
+},
+{
+"id": "produksi",
+"s": 83.8,
+"e": 118.3
+},
+{
+"id": "penutup",
+"s": 118.3,
+"e": 134.7
+}
+],
+"words": [
+{
+"w": "edit",
+"t": 0.581,
+"part": "intro"
+},
+{
+"w": "video",
+"t": 0.841,
+"part": "intro"
+},
+{
+"w": "seperti",
+"t": 1.141,
+"part": "intro"
+},
+{
+"w": "ini,",
+"t": 1.341,
+"part": "intro"
+},
+{
+"w": "pakai",
+"t": 2.0,
+"part": "intro"
+},
+{
+"w": "Claude",
+"t": 2.2,
+"part": "intro"
+},
+{
+"w": "cuma",
+"t": 2.44,
+"part": "intro"
+},
+{
+"w": "dari",
+"t": 2.68,
+"part": "intro"
+},
+{
+"w": "hape.",
+"t": 2.9,
+"part": "intro"
+},
+{
+"w": "Kalian",
+"t": 3.691,
+"part": "intro"
+},
+{
+"w": "lift",
+"t": 4.231,
+"part": "intro"
+},
+{
+"w": "dulu",
+"t": 4.411,
+"part": "intro"
+},
+{
+"w": "saja",
+"t": 4.631,
+"part": "intro"
+},
+{
+"w": "ya,",
+"t": 5.071,
+"part": "intro"
+},
+{
+"w": "belajar",
+"t": 5.431,
+"part": "intro"
+},
+{
+"w": "yang",
+"t": 5.651,
+"part": "intro"
+},
+{
+"w": "rajin",
+"t": 5.831,
+"part": "intro"
+},
+{
+"w": "biar",
+"t": 6.091,
+"part": "intro"
+},
+{
+"w": "makin",
+"t": 6.411,
+"part": "intro"
+},
+{
+"w": "bisa",
+"t": 6.671,
+"part": "intro"
+},
+{
+"w": "diandalkan.",
+"t": 6.871,
+"part": "intro"
+},
+{
+"w": "Kita",
+"t": 7.586,
+"part": "intro"
+},
+{
+"w": "ganti",
+"t": 8.166,
+"part": "intro"
+},
+{
+"w": "layout",
+"t": 8.706,
+"part": "intro"
+},
+{
+"w": "biar",
+"t": 9.006,
+"part": "intro"
+},
+{
+"w": "makin",
+"t": 9.306,
+"part": "intro"
+},
+{
+"w": "lega.",
+"t": 9.566,
+"part": "intro"
+},
+{
+"w": "ini",
+"t": 10.886,
+"part": "intro"
+},
+{
+"w": "dipecah",
+"t": 11.046,
+"part": "intro"
+},
+{
+"w": "jadi",
+"t": 11.346,
+"part": "intro"
+},
+{
+"w": "3",
+"t": 11.506,
+"part": "intro"
+},
+{
+"w": "bagian,",
+"t": 11.766,
+"part": "intro"
+},
+{
+"w": "alat,",
+"t": 12.386,
+"part": "intro"
+},
+{
+"w": "setup,",
+"t": 13.115,
+"part": "intro"
+},
+{
+"w": "produksi.",
+"t": 13.9,
+"part": "intro"
+},
+{
+"w": "Buat",
+"t": 14.467,
+"part": "alat"
+},
+{
+"w": "edit",
+"t": 15.25,
+"part": "alat"
+},
+{
+"w": "video",
+"t": 15.45,
+"part": "alat"
+},
+{
+"w": "kayak",
+"t": 15.77,
+"part": "alat"
+},
+{
+"w": "tadi",
+"t": 15.91,
+"part": "alat"
+},
+{
+"w": "kita",
+"t": 16.19,
+"part": "alat"
+},
+{
+"w": "butuh",
+"t": 16.45,
+"part": "alat"
+},
+{
+"w": "tiga",
+"t": 16.79,
+"part": "alat"
+},
+{
+"w": "alat",
+"t": 17.05,
+"part": "alat"
+},
+{
+"w": "utama.",
+"t": 17.25,
+"part": "alat"
+},
+{
+"w": "Yang",
+"t": 17.91,
+"part": "alat"
+},
+{
+"w": "pertama,",
+"t": 18.01,
+"part": "alat"
+},
+{
+"w": "Claude",
+"t": 18.61,
+"part": "alat"
+},
+{
+"w": "Pro",
+"t": 18.79,
+"part": "alat"
+},
+{
+"w": "biar",
+"t": 19.07,
+"part": "alat"
+},
+{
+"w": "kita",
+"t": 19.35,
+"part": "alat"
+},
+{
+"w": "bisa",
+"t": 19.59,
+"part": "alat"
+},
+{
+"w": "ngedit",
+"t": 19.83,
+"part": "alat"
+},
+{
+"w": "pakai",
+"t": 20.33,
+"part": "alat"
+},
+{
+"w": "Claude",
+"t": 20.61,
+"part": "alat"
+},
+{
+"w": "Code",
+"t": 20.95,
+"part": "alat"
+},
+{
+"w": "dan",
+"t": 21.17,
+"part": "alat"
+},
+{
+"w": "bisa",
+"t": 21.581,
+"part": "alat"
+},
+{
+"w": "ngedit",
+"t": 21.861,
+"part": "alat"
+},
+{
+"w": "lewat",
+"t": 22.141,
+"part": "alat"
+},
+{
+"w": "HP",
+"t": 22.421,
+"part": "alat"
+},
+{
+"w": "pakai",
+"t": 22.921,
+"part": "alat"
+},
+{
+"w": "Claude",
+"t": 23.461,
+"part": "alat"
+},
+{
+"w": "Session.",
+"t": 23.961,
+"part": "alat"
+},
+{
+"w": "Yang",
+"t": 24.819,
+"part": "alat"
+},
+{
+"w": "kedua,",
+"t": 24.919,
+"part": "alat"
+},
+{
+"w": "ada",
+"t": 25.619,
+"part": "alat"
+},
+{
+"w": "GitHub",
+"t": 25.799,
+"part": "alat"
+},
+{
+"w": "karena",
+"t": 26.139,
+"part": "alat"
+},
+{
+"w": "Claude",
+"t": 26.719,
+"part": "alat"
+},
+{
+"w": "Session",
+"t": 27.119,
+"part": "alat"
+},
+{
+"w": "di",
+"t": 27.339,
+"part": "alat"
+},
+{
+"w": "HP",
+"t": 27.519,
+"part": "alat"
+},
+{
+"w": "butuh",
+"t": 27.819,
+"part": "alat"
+},
+{
+"w": "dikonekin",
+"t": 28.599,
+"part": "alat"
+},
+{
+"w": "ke",
+"t": 29.079,
+"part": "alat"
+},
+{
+"w": "GitHub.",
+"t": 29.259,
+"part": "alat"
+},
+{
+"w": "ketiga,",
+"t": 30.005,
+"part": "alat"
+},
+{
+"w": "kita",
+"t": 30.405,
+"part": "alat"
+},
+{
+"w": "butuh",
+"t": 30.545,
+"part": "alat"
+},
+{
+"w": "Google",
+"t": 30.845,
+"part": "alat"
+},
+{
+"w": "Drive,",
+"t": 31.145,
+"part": "alat"
+},
+{
+"w": "karena",
+"t": 31.585,
+"part": "alat"
+},
+{
+"w": "di",
+"t": 31.865,
+"part": "alat"
+},
+{
+"w": "Claude",
+"t": 32.145,
+"part": "alat"
+},
+{
+"w": "lewat",
+"t": 32.305,
+"part": "alat"
+},
+{
+"w": "HP",
+"t": 32.545,
+"part": "alat"
+},
+{
+"w": "ada",
+"t": 32.885,
+"part": "alat"
+},
+{
+"w": "batasan",
+"t": 33.165,
+"part": "alat"
+},
+{
+"w": "ukuran",
+"t": 33.665,
+"part": "alat"
+},
+{
+"w": "file",
+"t": 34.065,
+"part": "alat"
+},
+{
+"w": "yang",
+"t": 34.185,
+"part": "alat"
+},
+{
+"w": "bisa",
+"t": 34.325,
+"part": "alat"
+},
+{
+"w": "di",
+"t": 34.525,
+"part": "alat"
+},
+{
+"w": "-upload,",
+"t": 34.685,
+"part": "alat"
+},
+{
+"w": "makanya",
+"t": 35.065,
+"part": "alat"
+},
+{
+"w": "kita",
+"t": 35.225,
+"part": "alat"
+},
+{
+"w": "connectin",
+"t": 35.505,
+"part": "alat"
+},
+{
+"w": "file",
+"t": 35.965,
+"part": "alat"
+},
+{
+"w": "yang",
+"t": 36.145,
+"part": "alat"
+},
+{
+"w": "gede",
+"t": 36.285,
+"part": "alat"
+},
+{
+"w": "ke",
+"t": 36.505,
+"part": "alat"
+},
+{
+"w": "Google",
+"t": 36.685,
+"part": "alat"
+},
+{
+"w": "Drive.",
+"t": 36.965,
+"part": "alat"
+},
+{
+"w": "Alat",
+"t": 37.433,
+"part": "alat"
+},
+{
+"w": "tambahan",
+"t": 38.122,
+"part": "alat"
+},
+{
+"w": "yang",
+"t": 38.602,
+"part": "alat"
+},
+{
+"w": "harus",
+"t": 38.642,
+"part": "alat"
+},
+{
+"w": "dipasang",
+"t": 38.862,
+"part": "alat"
+},
+{
+"w": "adalah",
+"t": 39.282,
+"part": "alat"
+},
+{
+"w": "Remotion,",
+"t": 39.582,
+"part": "alat"
+},
+{
+"w": "FFMPEG,",
+"t": 40.482,
+"part": "alat"
+},
+{
+"w": "Plyrec",
+"t": 41.962,
+"part": "alat"
+},
+{
+"w": "Plus",
+"t": 42.302,
+"part": "alat"
+},
+{
+"w": "Chromium,",
+"t": 42.702,
+"part": "alat"
+},
+{
+"w": "Vice",
+"t": 43.702,
+"part": "alat"
+},
+{
+"w": "Whisper,",
+"t": 43.862,
+"part": "alat"
+},
+{
+"w": "dan",
+"t": 44.883,
+"part": "alat"
+},
+{
+"w": "Omni",
+"t": 45.243,
+"part": "alat"
+},
+{
+"w": "Voice.",
+"t": 45.603,
+"part": "alat"
+},
+{
+"w": "Fungsi",
+"t": 46.563,
+"part": "alat"
+},
+{
+"w": "dari",
+"t": 47.263,
+"part": "alat"
+},
+{
+"w": "masing",
+"t": 47.443,
+"part": "alat"
+},
+{
+"w": "-masing",
+"t": 47.643,
+"part": "alat"
+},
+{
+"w": "bisa",
+"t": 47.863,
+"part": "alat"
+},
+{
+"w": "dibaca",
+"t": 48.143,
+"part": "alat"
+},
+{
+"w": "di",
+"t": 48.543,
+"part": "alat"
+},
+{
+"w": "sini.",
+"t": 48.763,
+"part": "alat"
+},
+{
+"w": "kedua,",
+"t": 49.615,
+"part": "setup"
+},
+{
+"w": "Setup.",
+"t": 49.955,
+"part": "setup"
+},
+{
+"w": "Pastikan",
+"t": 50.586,
+"part": "setup"
+},
+{
+"w": "kamu",
+"t": 50.886,
+"part": "setup"
+},
+{
+"w": "masuk",
+"t": 51.126,
+"part": "setup"
+},
+{
+"w": "ke",
+"t": 51.406,
+"part": "setup"
+},
+{
+"w": "menu",
+"t": 51.626,
+"part": "setup"
+},
+{
+"w": "Code",
+"t": 51.826,
+"part": "setup"
+},
+{
+"w": "di",
+"t": 52.146,
+"part": "setup"
+},
+{
+"w": "aplikasi",
+"t": 52.406,
+"part": "setup"
+},
+{
+"w": "Claude",
+"t": 52.966,
+"part": "setup"
+},
+{
+"w": "di",
+"t": 53.226,
+"part": "setup"
+},
+{
+"w": "HP.",
+"t": 53.346,
+"part": "setup"
+},
+{
+"w": "Terus",
+"t": 54.101,
+"part": "setup"
+},
+{
+"w": "pastikan",
+"t": 54.381,
+"part": "setup"
+},
+{
+"w": "Claude",
+"t": 55.101,
+"part": "setup"
+},
+{
+"w": "sudah",
+"t": 55.461,
+"part": "setup"
+},
+{
+"w": "terinstall.",
+"t": 55.661,
+"part": "setup"
+},
+{
+"w": "Terus",
+"t": 56.516,
+"part": "setup"
+},
+{
+"w": "pastikan",
+"t": 56.796,
+"part": "setup"
+},
+{
+"w": "Claude",
+"t": 57.336,
+"part": "setup"
+},
+{
+"w": "sudah",
+"t": 57.616,
+"part": "setup"
+},
+{
+"w": "koneks",
+"t": 57.836,
+"part": "setup"
+},
+{
+"w": "sama",
+"t": 58.096,
+"part": "setup"
+},
+{
+"w": "akun",
+"t": 58.376,
+"part": "setup"
+},
+{
+"w": "GitHub",
+"t": 58.636,
+"part": "setup"
+},
+{
+"w": "dan",
+"t": 59.016,
+"part": "setup"
+},
+{
+"w": "Google",
+"t": 59.296,
+"part": "setup"
+},
+{
+"w": "Drive.",
+"t": 59.616,
+"part": "setup"
+},
+{
+"w": "Selanjutnya,",
+"t": 60.233,
+"part": "setup"
+},
+{
+"w": "minta",
+"t": 60.953,
+"part": "setup"
+},
+{
+"w": "Claude",
+"t": 61.333,
+"part": "setup"
+},
+{
+"w": "buat",
+"t": 61.793,
+"part": "setup"
+},
+{
+"w": "install",
+"t": 62.033,
+"part": "setup"
+},
+{
+"w": "semua",
+"t": 62.333,
+"part": "setup"
+},
+{
+"w": "alat",
+"t": 62.693,
+"part": "setup"
+},
+{
+"w": "pendukung",
+"t": 62.893,
+"part": "setup"
+},
+{
+"w": "yang",
+"t": 63.293,
+"part": "setup"
+},
+{
+"w": "ada",
+"t": 63.493,
+"part": "setup"
+},
+{
+"w": "di",
+"t": 63.613,
+"part": "setup"
+},
+{
+"w": "fast.",
+"t": 64.013,
+"part": "setup"
+},
+{
+"w": "Lalu",
+"t": 64.568,
+"part": "setup"
+},
+{
+"w": "di",
+"t": 64.868,
+"part": "setup"
+},
+{
+"w": "Google",
+"t": 65.008,
+"part": "setup"
+},
+{
+"w": "Drive",
+"t": 66.356,
+"part": "setup"
+},
+{
+"w": "aku",
+"t": 66.496,
+"part": "setup"
+},
+{
+"w": "siapin",
+"t": 66.716,
+"part": "setup"
+},
+{
+"w": "tiga",
+"t": 67.096,
+"part": "setup"
+},
+{
+"w": "folder.",
+"t": 67.336,
+"part": "setup"
+},
+{
+"w": "Reference,",
+"t": 68.009,
+"part": "setup"
+},
+{
+"w": "Asset",
+"t": 69.048,
+"part": "setup"
+},
+{
+"w": "Output.",
+"t": 69.801,
+"part": "setup"
+},
+{
+"w": "Di",
+"t": 70.333,
+"part": "setup"
+},
+{
+"w": "reference,",
+"t": 70.78,
+"part": "setup"
+},
+{
+"w": "aku",
+"t": 71.18,
+"part": "setup"
+},
+{
+"w": "upload",
+"t": 71.28,
+"part": "setup"
+},
+{
+"w": "video",
+"t": 71.5,
+"part": "setup"
+},
+{
+"w": "referensi,",
+"t": 71.86,
+"part": "setup"
+},
+{
+"w": "aturan,",
+"t": 72.68,
+"part": "setup"
+},
+{
+"w": "save",
+"t": 73.58,
+"part": "setup"
+},
+{
+"w": "zone,",
+"t": 73.7,
+"part": "setup"
+},
+{
+"w": "buat",
+"t": 74.44,
+"part": "setup"
+},
+{
+"w": "video",
+"t": 74.46,
+"part": "setup"
+},
+{
+"w": "reel,",
+"t": 74.8,
+"part": "setup"
+},
+{
+"w": "dan",
+"t": 75.14,
+"part": "setup"
+},
+{
+"w": "TikTok.",
+"t": 75.24,
+"part": "setup"
+},
+{
+"w": "folder",
+"t": 76.098,
+"part": "setup"
+},
+{
+"w": "asset,",
+"t": 76.318,
+"part": "setup"
+},
+{
+"w": "aku",
+"t": 76.818,
+"part": "setup"
+},
+{
+"w": "masukin",
+"t": 76.838,
+"part": "setup"
+},
+{
+"w": "footage",
+"t": 77.278,
+"part": "setup"
+},
+{
+"w": "yang",
+"t": 77.558,
+"part": "setup"
+},
+{
+"w": "aku",
+"t": 77.738,
+"part": "setup"
+},
+{
+"w": "rekam,",
+"t": 77.958,
+"part": "setup"
+},
+{
+"w": "logo",
+"t": 78.688,
+"part": "setup"
+},
+{
+"w": "CAGBT",
+"t": 78.968,
+"part": "setup"
+},
+{
+"w": "dan",
+"t": 79.528,
+"part": "setup"
+},
+{
+"w": "logo",
+"t": 79.708,
+"part": "setup"
+},
+{
+"w": "Claude.",
+"t": 80.028,
+"part": "setup"
+},
+{
+"w": "output",
+"t": 80.911,
+"part": "setup"
+},
+{
+"w": "saya",
+"t": 81.051,
+"part": "setup"
+},
+{
+"w": "siapkan",
+"t": 81.251,
+"part": "setup"
+},
+{
+"w": "untuk",
+"t": 81.671,
+"part": "setup"
+},
+{
+"w": "menyimpan",
+"t": 82.011,
+"part": "setup"
+},
+{
+"w": "nanti",
+"t": 82.651,
+"part": "setup"
+},
+{
+"w": "file",
+"t": 82.951,
+"part": "setup"
+},
+{
+"w": "yang",
+"t": 83.091,
+"part": "setup"
+},
+{
+"w": "sudah",
+"t": 83.211,
+"part": "setup"
+},
+{
+"w": "di",
+"t": 83.411,
+"part": "setup"
+},
+{
+"w": "-edit.",
+"t": 83.551,
+"part": "setup"
+},
+{
+"w": "Terakhir,",
+"t": 84.04,
+"part": "produksi"
+},
+{
+"w": "tahap",
+"t": 84.52,
+"part": "produksi"
+},
+{
+"w": "produksi,",
+"t": 84.76,
+"part": "produksi"
+},
+{
+"w": "di",
+"t": 85.52,
+"part": "produksi"
+},
+{
+"w": "sini",
+"t": 85.56,
+"part": "produksi"
+},
+{
+"w": "aku",
+"t": 85.76,
+"part": "produksi"
+},
+{
+"w": "langsung",
+"t": 85.94,
+"part": "produksi"
+},
+{
+"w": "jelasin,",
+"t": 86.16,
+"part": "produksi"
+},
+{
+"w": "aku",
+"t": 86.82,
+"part": "produksi"
+},
+{
+"w": "mau",
+"t": 86.94,
+"part": "produksi"
+},
+{
+"w": "video",
+"t": 87.08,
+"part": "produksi"
+},
+{
+"w": "kayak",
+"t": 87.42,
+"part": "produksi"
+},
+{
+"w": "gimana",
+"t": 87.6,
+"part": "produksi"
+},
+{
+"w": "berdasarkan",
+"t": 87.98,
+"part": "produksi"
+},
+{
+"w": "referensinya,",
+"t": 88.64,
+"part": "produksi"
+},
+{
+"w": "apa",
+"t": 89.78,
+"part": "produksi"
+},
+{
+"w": "yang",
+"t": 89.78,
+"part": "produksi"
+},
+{
+"w": "mau",
+"t": 91.34,
+"part": "produksi"
+},
+{
+"w": "aku",
+"t": 91.5,
+"part": "produksi"
+},
+{
+"w": "tambahin,",
+"t": 91.72,
+"part": "produksi"
+},
+{
+"w": "aku",
+"t": 92.968,
+"part": "produksi"
+},
+{
+"w": "jelasin",
+"t": 93.148,
+"part": "produksi"
+},
+{
+"w": "dialognya",
+"t": 93.528,
+"part": "produksi"
+},
+{
+"w": "mau",
+"t": 94.008,
+"part": "produksi"
+},
+{
+"w": "kayak",
+"t": 94.188,
+"part": "produksi"
+},
+{
+"w": "gimana,",
+"t": 94.348,
+"part": "produksi"
+},
+{
+"w": "terus",
+"t": 95.068,
+"part": "produksi"
+},
+{
+"w": "pakai",
+"t": 95.188,
+"part": "produksi"
+},
+{
+"w": "logo",
+"t": 95.428,
+"part": "produksi"
+},
+{
+"w": "apa",
+"t": 95.688,
+"part": "produksi"
+},
+{
+"w": "aja,",
+"t": 95.948,
+"part": "produksi"
+},
+{
+"w": "tinggal",
+"t": 96.608,
+"part": "produksi"
+},
+{
+"w": "aku",
+"t": 96.768,
+"part": "produksi"
+},
+{
+"w": "jelasin",
+"t": 96.928,
+"part": "produksi"
+},
+{
+"w": "semua,",
+"t": 97.248,
+"part": "produksi"
+},
+{
+"w": "detail,",
+"t": 97.848,
+"part": "produksi"
+},
+{
+"w": "terus",
+"t": 98.528,
+"part": "produksi"
+},
+{
+"w": "aku",
+"t": 98.728,
+"part": "produksi"
+},
+{
+"w": "minta",
+"t": 98.908,
+"part": "produksi"
+},
+{
+"w": "Claude",
+"t": 99.168,
+"part": "produksi"
+},
+{
+"w": "buat",
+"t": 99.368,
+"part": "produksi"
+},
+{
+"w": "edit",
+"t": 99.748,
+"part": "produksi"
+},
+{
+"w": "videonya.",
+"t": 99.988,
+"part": "produksi"
+},
+{
+"w": "dalam",
+"t": 102.439,
+"part": "produksi"
+},
+{
+"w": "bentuk",
+"t": 102.639,
+"part": "produksi"
+},
+{
+"w": "MP4,",
+"t": 102.899,
+"part": "produksi"
+},
+{
+"w": "aku",
+"t": 103.599,
+"part": "produksi"
+},
+{
+"w": "tonton,",
+"t": 103.699,
+"part": "produksi"
+},
+{
+"w": "aku",
+"t": 104.524,
+"part": "produksi"
+},
+{
+"w": "pengen",
+"t": 104.684,
+"part": "produksi"
+},
+{
+"w": "revisi",
+"t": 104.924,
+"part": "produksi"
+},
+{
+"w": "di",
+"t": 105.304,
+"part": "produksi"
+},
+{
+"w": "mana,",
+"t": 105.444,
+"part": "produksi"
+},
+{
+"w": "aku",
+"t": 105.724,
+"part": "produksi"
+},
+{
+"w": "langsung",
+"t": 105.844,
+"part": "produksi"
+},
+{
+"w": "jelasin",
+"t": 106.084,
+"part": "produksi"
+},
+{
+"w": "aja",
+"t": 106.484,
+"part": "produksi"
+},
+{
+"w": "lagi.",
+"t": 106.604,
+"part": "produksi"
+},
+{
+"w": "sampai",
+"t": 109.279,
+"part": "produksi"
+},
+{
+"w": "videonya",
+"t": 109.639,
+"part": "produksi"
+},
+{
+"w": "siap",
+"t": 110.099,
+"part": "produksi"
+},
+{
+"w": "aku",
+"t": 110.419,
+"part": "produksi"
+},
+{
+"w": "upload.",
+"t": 111.059,
+"part": "produksi"
+},
+{
+"w": "ulang",
+"t": 112.183,
+"part": "produksi"
+},
+{
+"w": "proses",
+"t": 112.423,
+"part": "produksi"
+},
+{
+"w": "revisinya",
+"t": 112.743,
+"part": "produksi"
+},
+{
+"w": "sampai",
+"t": 113.243,
+"part": "produksi"
+},
+{
+"w": "aku",
+"t": 113.543,
+"part": "produksi"
+},
+{
+"w": "merasa",
+"t": 113.803,
+"part": "produksi"
+},
+{
+"w": "videonya",
+"t": 114.103,
+"part": "produksi"
+},
+{
+"w": "sudah",
+"t": 114.483,
+"part": "produksi"
+},
+{
+"w": "siap.",
+"t": 114.683,
+"part": "produksi"
+},
+{
+"w": "Di",
+"t": 115.154,
+"part": "produksi"
+},
+{
+"w": "proses",
+"t": 115.354,
+"part": "produksi"
+},
+{
+"w": "ini",
+"t": 115.574,
+"part": "produksi"
+},
+{
+"w": "aku",
+"t": 115.774,
+"part": "produksi"
+},
+{
+"w": "juga",
+"t": 115.974,
+"part": "produksi"
+},
+{
+"w": "biasanya",
+"t": 116.214,
+"part": "produksi"
+},
+{
+"w": "minta",
+"t": 116.514,
+"part": "produksi"
+},
+{
+"w": "dia",
+"t": 116.794,
+"part": "produksi"
+},
+{
+"w": "buat",
+"t": 117.034,
+"part": "produksi"
+},
+{
+"w": "bikinin",
+"t": 117.394,
+"part": "produksi"
+},
+{
+"w": "thumbnail.",
+"t": 117.674,
+"part": "produksi"
+},
+{
+"w": "baru",
+"t": 118.72,
+"part": "penutup"
+},
+{
+"w": "pertama",
+"t": 118.94,
+"part": "penutup"
+},
+{
+"w": "prosesnya",
+"t": 119.32,
+"part": "penutup"
+},
+{
+"w": "emang",
+"t": 119.82,
+"part": "penutup"
+},
+{
+"w": "terlihat",
+"t": 120.06,
+"part": "penutup"
+},
+{
+"w": "ribet",
+"t": 120.34,
+"part": "penutup"
+},
+{
+"w": "karena",
+"t": 120.62,
+"part": "penutup"
+},
+{
+"w": "banyak",
+"t": 120.86,
+"part": "penutup"
+},
+{
+"w": "setupnya,",
+"t": 121.18,
+"part": "penutup"
+},
+{
+"w": "tapi",
+"t": 121.88,
+"part": "penutup"
+},
+{
+"w": "di",
+"t": 122.34,
+"part": "penutup"
+},
+{
+"w": "video",
+"t": 122.64,
+"part": "penutup"
+},
+{
+"w": "kedua,",
+"t": 122.86,
+"part": "penutup"
+},
+{
+"w": "ketiga",
+"t": 123.26,
+"part": "penutup"
+},
+{
+"w": "dan",
+"t": 123.54,
+"part": "penutup"
+},
+{
+"w": "selanjutnya",
+"t": 123.7,
+"part": "penutup"
+},
+{
+"w": "jadi",
+"t": 124.4,
+"part": "penutup"
+},
+{
+"w": "lebih",
+"t": 124.6,
+"part": "penutup"
+},
+{
+"w": "mudah.",
+"t": 124.86,
+"part": "penutup"
+},
+{
+"w": "Silakan",
+"t": 125.413,
+"part": "penutup"
+},
+{
+"w": "save",
+"t": 125.853,
+"part": "penutup"
+},
+{
+"w": "dan",
+"t": 126.093,
+"part": "penutup"
+},
+{
+"w": "cobain,",
+"t": 126.273,
+"part": "penutup"
+},
+{
+"w": "kalau",
+"t": 127.033,
+"part": "penutup"
+},
+{
+"w": "masih",
+"t": 127.173,
+"part": "penutup"
+},
+{
+"w": "ada",
+"t": 127.393,
+"part": "penutup"
+},
+{
+"w": "yang",
+"t": 127.533,
+"part": "penutup"
+},
+{
+"w": "bingung",
+"t": 127.673,
+"part": "penutup"
+},
+{
+"w": "boleh",
+"t": 127.853,
+"part": "penutup"
+},
+{
+"w": "ditanyain",
+"t": 128.093,
+"part": "penutup"
+},
+{
+"w": "di",
+"t": 128.733,
+"part": "penutup"
+},
+{
+"w": "komentar.",
+"t": 128.873,
+"part": "penutup"
+},
+{
+"w": "bermanfaat,",
+"t": 129.914,
+"part": "penutup"
+},
+{
+"w": "boleh",
+"t": 130.554,
+"part": "penutup"
+},
+{
+"w": "like",
+"t": 130.814,
+"part": "penutup"
+},
+{
+"w": "dan",
+"t": 131.094,
+"part": "penutup"
+},
+{
+"w": "follow",
+"t": 131.574,
+"part": "penutup"
+},
+{
+"w": "dulu",
+"t": 131.894,
+"part": "penutup"
+},
+{
+"w": "akun",
+"t": 132.054,
+"part": "penutup"
+},
+{
+"w": "ini",
+"t": 132.254,
+"part": "penutup"
+},
+{
+"w": "sebelum",
+"t": 132.594,
+"part": "penutup"
+},
+{
+"w": "scroll",
+"t": 133.034,
+"part": "penutup"
+},
+{
+"w": "konten",
+"t": 133.234,
+"part": "penutup"
+},
+{
+"w": "lain.",
+"t": 133.534,
+"part": "penutup"
+},
+{
+"w": "Terima",
+"t": 134.074,
+"part": "penutup"
+},
+{
+"w": "kasih.",
+"t": 134.354,
+"part": "penutup"
+}
+]
+}
