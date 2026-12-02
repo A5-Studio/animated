@@ -88,3 +88,15 @@ npm install
 cp <original clip>.mp4 public/source.mp4    # not committed; trimmed to 0–73.5s is enough
 npm run render -- --browser-executable=<chrome-headless-shell>
 ```
+
+## Botol susu bayi (Three.js, 1080×1920, 10s)
+
+`baby-bottle/baby-bottle.mp4` is a bottle recreated entirely in code (no photos or 3D assets): an amber PPSU body with refraction, a frosted hood with the teat showing through, a white screw collar, a red printed scale and logo, and milk with foam bubbles and a drip on the inner wall. The bottle is set down, rocks on its base, the milk sloshes, and then it turns once.
+
+```sh
+cd baby-bottle
+npm install
+npm run render        # builds bundle.js, then writes baby-bottle.mp4
+```
+
+Open `baby-bottle/index.html` after `npm run build` to watch it live. `node snap.mjs index.html out/ 1.5 9.9` saves still frames.
