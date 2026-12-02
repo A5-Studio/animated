@@ -12,7 +12,7 @@ FIX = {
     "lift": "left", "dipaca": "dibaca", "koneks": "konek", "CGPT": "ChatGPT", "reel,": "Reels,",
     "Asset,": "Assets,", "mp4,": "MP4,", "Playwright,": "Playwright +", "Fast": "faster", "-Whisper,": "-whisper,",
 }
-DROP = [(63.25, 64.4)]  # "yang ada di device": unclear in the recording, left out of the captions
+DROP: list = []  # ranges (s) to leave out of the captions
 
 words = json.load(open(sys.argv[1]))
 toks = []

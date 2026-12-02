@@ -1,7 +1,7 @@
 import React from 'react';
 import { Img, OffthreadVideo, Sequence, staticFile } from 'remotion';
 import { Chat, Msg, Phone, Player, Recording, Screen } from './phone';
-import { AREA, C, FPS, MONO, OUT_OFF, PHONE, SANS, SERIF, SIDE, s, soft } from './theme';
+import { AREA, C, FPS, MONO, PHONE, SANS, SERIF, SIDE, holdT, s, seqFrom, soft } from './theme';
 import { Check, O, P, SegmentTag } from './ui';
 
 /*
@@ -107,7 +107,7 @@ const EXTRA: [string, string, number][] = [
   ['OmniVoice', 'bikin suara AI & voice clone', 45.2],
 ];
 const Extra: React.FC<{ f: number }> = ({ f }) => (
-  <Win f={f} a={37.3} b={49.0}>
+  <Win f={f} a={37.3} b={49.35}>
     <Head f={f} t={37.4} y={350} text="Alat *tambahan" accent={C.orange} />
     <div style={{ position: 'absolute', left: AREA.x, top: 470, width: AREA.w, background: '#fff', borderRadius: 34, boxShadow: soft, padding: '14px 34px', fontFamily: SANS }}>
       {EXTRA.map(([n, d, t], i) => (
@@ -138,19 +138,19 @@ const Pill: React.FC<{ f: number; t: number; children: React.ReactNode; bg?: str
 
 const SetupPhone: React.FC<{ f: number }> = ({ f }) => {
   const t = f / FPS;
-  const chat = t >= 60.1 && t < 64.5;
-  const drive = t >= 64.5;
-  const rows: [number, number, number][] = [[68.0, 69.0, 0.19], [69.0, 69.8, 0.275], [69.8, 70.3, 0.36], [70.3, 76.0, 0.19], [76.0, 80.8, 0.275], [80.8, 83.8, 0.36]];
+  const chat = t >= 57.4 && t < 62.05;
+  const drive = t >= 62.05;
+  const rows: [number, number, number][] = [[65.47, 66.47, 0.19], [66.47, 67.27, 0.275], [67.27, 67.77, 0.36], [67.77, 73.47, 0.19], [73.47, 78.27, 0.275], [78.27, 81.27, 0.36]];
   return (
-    <Win f={f} a={49.4} b={83.8}>
+    <Win f={f} a={49.4} b={81.27}>
       <div style={{ position: 'absolute', inset: 0, ...phoneIn(f, 49.5) }}>
         <Phone x={PHONE.x} y={PHONE.y} w={PHONE.w} h={PHONE.h}>
           {!chat && !drive && <Recording f={f} from={50.0} />}
           {chat && (
             <Chat f={f} msgs={[
-              { kind: 'me', text: 'Install semua alat pendukung: Remotion, FFmpeg, Playwright + Chromium, faster-whisper, OmniVoice', t0: 60.4, t1: 62.1 },
-              { kind: 'think', t: 62.4, t1: 63.2 },
-              { kind: 'ai', text: 'Siap, sudah terpasang:', t: 63.2, lines: [['Remotion', 63.4], ['FFmpeg', 63.6], ['Playwright + Chromium', 63.8], ['faster-whisper', 64.0], ['OmniVoice', 64.2]] },
+              { kind: 'me', text: 'Install semua alat pendukung: Remotion, FFmpeg, Playwright + Chromium, faster-whisper, OmniVoice', t0: 57.75, t1: 59.9 },
+              { kind: 'think', t: 60.2, t1: 60.9 },
+              { kind: 'ai', text: 'Siap, sudah terpasang:', t: 60.9, lines: [['Remotion', 61.05], ['FFmpeg', 61.2], ['Playwright + Chromium', 61.35], ['faster-whisper', 61.5], ['OmniVoice', 61.65]] },
             ]} />
           )}
           {drive && (
@@ -160,7 +160,7 @@ const SetupPhone: React.FC<{ f: number }> = ({ f }) => {
                 const k = O(f, a, a + 0.2) * (1 - O(f, b - 0.1, b));
                 return k > 0 ? <div key={i} style={{ position: 'absolute', left: '3%', right: '3%', top: `${y * 100}%`, height: '6.6%', borderRadius: 14, background: `rgba(245,180,0,${0.16 * k})`, boxShadow: `0 0 0 ${5 * k}px rgba(245,180,0,${0.9 * k})` }} /> : null;
               })}
-              <Player f={f} a={71.3} b={75.9} src="img/reference.mp4" title="Reference / video-referensi.mp4" />
+              <Player f={f} a={68.77} b={73.37} src="img/reference.mp4" title="Reference / video-referensi.mp4" />
             </div>
           )}
         </Phone>
@@ -171,33 +171,33 @@ const SetupPhone: React.FC<{ f: number }> = ({ f }) => {
 
 const SetupSide: React.FC<{ f: number }> = ({ f }) => (
   <>
-    <Win f={f} a={49.4} b={54.0}>
+    <Win f={f} a={49.4} b={53.87}>
       <SideHead f={f} t={49.6} text="Masuk menu *Code" />
       <div style={{ position: 'absolute', left: SIDE.x, top: 560 }}><Pill f={f} t={51.6}>Menu → Code</Pill></div>
       <div style={{ position: 'absolute', left: SIDE.x, top: 650, width: SIDE.w, fontFamily: SANS, fontSize: 30, color: C.sub, opacity: O(f, 52.4, 52.8) }}>di aplikasi Claude di HP</div>
     </Win>
-    <Win f={f} a={54.0} b={60.1}>
-      <SideHead f={f} t={54.1} text="Pastikan *siap" />
-      {([['logos/claude.png', 'Claude', 'terinstall', 55.1, false], ['logos/github.png', 'GitHub', 'terhubung', 58.6, true], ['logos/drive.png', 'Drive', 'terhubung', 59.3, false]] as [string, string, string, number, boolean][]).map(([src, a, b, t], i) => (
-        <div key={a} style={{ position: 'absolute', left: SIDE.x, top: 540 + i * 140, width: SIDE.w, height: 116, background: '#fff', borderRadius: 28, boxShadow: soft, display: 'flex', alignItems: 'center', gap: 18, padding: '0 22px', fontFamily: SANS, ...popStyle(f, t, 0.8) }}>
-          <Logo src={src} size={64} round={i === 1} pad={i === 2 ? 4 : 0} />
+    <Win f={f} a={53.87} b={57.4}>
+      <SideHead f={f} t={53.95} text="Pastikan *terhubung" />
+      {([['logos/github.png', 'GitHub', 'akun terhubung', 56.01, true], ['logos/drive.png', 'Google Drive', 'akun terhubung', 56.71, false]] as [string, string, string, number, boolean][]).map(([src, a, b, t], i) => (
+        <div key={a} style={{ position: 'absolute', left: SIDE.x, top: 560 + i * 140, width: SIDE.w, height: 116, background: '#fff', borderRadius: 28, boxShadow: soft, display: 'flex', alignItems: 'center', gap: 18, padding: '0 22px', fontFamily: SANS, ...popStyle(f, t, 0.8) }}>
+          <Logo src={src} size={64} round={i === 0} pad={i === 1 ? 4 : 0} />
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 32, fontWeight: 700 }}>{a}</div>
+            <div style={{ fontSize: 30, fontWeight: 700 }}>{a}</div>
             <div style={{ fontSize: 24, color: C.sub }}>{b}</div>
           </div>
           <div style={{ transform: `scale(${P(f, t + 0.25)})` }}><Check size={44} /></div>
         </div>
       ))}
     </Win>
-    <Win f={f} a={60.1} b={64.5}>
-      <SideHead f={f} t={60.2} text="Minta Claude *install" />
-      <div style={{ position: 'absolute', left: SIDE.x, top: 590, width: SIDE.w, fontFamily: SANS, fontSize: 30, color: C.sub, opacity: O(f, 61.0, 61.4) }}>semua alat pendukung tadi, cukup lewat chat</div>
+    <Win f={f} a={57.4} b={62.05}>
+      <SideHead f={f} t={57.5} text="Minta Claude *install" />
+      <div style={{ position: 'absolute', left: SIDE.x, top: 590, width: SIDE.w, fontFamily: SANS, fontSize: 30, color: C.sub, opacity: O(f, 59.6, 60.0) }}>semua alat pendukung tadi, cukup lewat chat</div>
     </Win>
-    <Win f={f} a={64.5} b={83.8}>
-      <SideHead f={f} t={64.6} text="Siapin *3_folder" />
-      {([['Reference', 'Video referensi + aturan safe zone Reels & TikTok', C.blue, 68.0, 70.3, 76.0], ['Assets', 'Footage yang aku rekam + logo ChatGPT & Claude', C.orange, 69.0, 76.0, 80.8], ['Output', 'Tempat simpan file yang sudah di-edit', C.green, 69.8, 80.8, 83.9]] as [string, string, string, number, number, number][]).map(([a, d, c, t, da, db], i) => {
+    <Win f={f} a={62.05} b={81.27}>
+      <SideHead f={f} t={62.07} text="Siapin *3_folder" />
+      {([['Reference', 'Video referensi + aturan safe zone Reels & TikTok', C.blue, 65.47, 67.77, 73.47], ['Assets', 'Footage yang aku rekam + logo ChatGPT & Claude', C.orange, 66.47, 73.47, 78.27], ['Output', 'Tempat simpan file yang sudah di-edit', C.green, 67.27, 78.27, 81.37]] as [string, string, string, number, number, number][]).map(([a, d, c, t, da, db], i) => {
         const t0 = f / FPS;
-        const dim = t0 >= 70.3 && !(t0 >= da && t0 < db) ? 0.4 : 1;
+        const dim = t0 >= 67.77 && !(t0 >= da && t0 < db) ? 0.4 : 1;
         return (
           <div key={a} style={{ position: 'absolute', left: SIDE.x, top: 560 + i * 176, width: SIDE.w, opacity: dim, fontFamily: SANS }}>
             <Pill f={f} t={t} bg={c}>{a}</Pill>
@@ -214,15 +214,21 @@ const SetupSide: React.FC<{ f: number }> = ({ f }) => (
 /* ------------------------------------------------------------------ */
 const BRIEF = 'Bikin video kayak di folder Reference ya.\nTambahin tim AI di Google Meet.\nDialog: Sosmed hapus komen negatif, Copywriter 50 headline mirip, Desainer gambar makanan bolong.\nPakai logo Claude & ChatGPT dari Assets.\nTolong edit videonya 🙏';
 
+// produksi: brief -> MP4 -> watch -> revisions until ready -> thumbnail (new-timeline seconds)
 const PROD: Msg[] = [
-  { kind: 'me', text: BRIEF, t0: 86.0, t1: 99.6 },
-  { kind: 'think', t: 100.0, t1: 102.3, steps: ['Memotong footage…', 'Bikin suara AI…', 'Render video…'] },
-  { kind: 'mp4', t: 102.3, name: 'weekly-meeting-ai.mp4', meta: '1:26 · MP4', tap: 103.8 },
-  { kind: 'me', text: 'Suara timnya kurang gede', t0: 105.3, t1: 106.4 },
-  { kind: 'think', t: 106.7, t1: 107.5 },
-  { kind: 'mp4', t: 107.5, name: 'weekly-meeting-ai-v2.mp4', meta: '1:26 · MP4', ready: 110.4 },
-  { kind: 'me', text: 'Bikinin thumbnail juga ya', t0: 116.3, t1: 117.1 },
-  { kind: 'img', t: 117.6, name: 'thumbnail.png' },
+  { kind: 'me', text: BRIEF, t0: 83.47, t1: 97.07 },
+  { kind: 'think', t: 97.47, t1: 99.77, steps: ['Memotong footage…', 'Bikin suara AI…', 'Render video…'] },
+  { kind: 'mp4', t: 99.77, text: 'Udah jadi 🎬', name: 'weekly-meeting-ai.mp4', meta: '1:26 · MP4', tap: 101.27 },
+  { kind: 'me', text: 'Suara timnya kurang gede', t0: 102.77, t1: 103.87 },
+  { kind: 'think', t: 104.17, t1: 104.97 },
+  { kind: 'mp4', t: 104.97, text: 'Udah aku gedein 👍', name: 'weekly-meeting-ai-v2.mp4', meta: '1:26 · MP4' },
+  { kind: 'me', text: 'Captionnya digedein juga ya', t0: 106.4, t1: 107.3 },
+  { kind: 'think', t: 107.6, t1: 108.15 },
+  { kind: 'mp4', t: 108.15, text: 'Siap, sudah 👌', name: 'weekly-meeting-ai-v3.mp4', meta: '1:26 · MP4', ready: 111.9 },
+  { kind: 'me', text: 'Mantap, udah pas!', t0: 110.6, t1: 111.3 },
+  { kind: 'me', text: 'Bikinin thumbnail juga ya', t0: 113.77, t1: 114.57 },
+  { kind: 'think', t: 114.75, t1: 115.1 },
+  { kind: 'img', t: 115.1, text: 'Ini thumbnailnya:', name: 'thumbnail.png' },
 ];
 
 /** small card playing the original (pre-marketing) video, under the "Referensi" pill */
@@ -231,50 +237,74 @@ const RefCard: React.FC<{ f: number; a: number; b: number }> = ({ f, a, b }) => 
   if (k <= 0.001) return null;
   return (
     <div style={{ position: 'absolute', left: SIDE.x + 210, top: 600, width: 190, height: 338, borderRadius: 22, overflow: 'hidden', background: '#000', boxShadow: soft, border: '4px solid #fff', opacity: Math.min(1, k * 1.4), transform: `scale(${0.7 + 0.3 * k}) rotate(${(1 - k) * 6 + 2}deg)` }}>
-      <Sequence from={s(a) + OUT_OFF} durationInFrames={s(b - a) + 2} layout="none">
+      <Sequence from={seqFrom(a)} durationInFrames={s(b - a) + 2} layout="none">
         <OffthreadVideo muted src={staticFile('img/reference.mp4')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
       </Sequence>
     </div>
   );
 };
 
-const Production: React.FC<{ f: number }> = ({ f }) => {
+/** the thumbnail opened full screen in the phone, with the safe-zone guide (during the "thumb" pause) */
+const ThumbView: React.FC<{ ht: number }> = ({ ht }) => {
+  if (ht < 0) return null;
+  const k = Math.min(1, ht / 0.3);
+  const g = Math.min(1, Math.max(0, (ht - 0.8) / 0.3));
+  return (
+    <div style={{ position: 'absolute', inset: 0, background: '#000', opacity: k, transform: `scale(${0.85 + 0.15 * k})` }}>
+      {/* the whole 9:16 thumbnail, centred (the phone screen is taller), with the safe-zone guide on it */}
+      <div style={{ position: 'absolute', left: 0, right: 0, top: '50%', transform: 'translateY(-50%)', aspectRatio: '9 / 16' }}>
+        <Img src={staticFile('img/thumbnail.jpg')} style={{ width: '100%', height: '100%', display: 'block' }} />
+        <div style={{ position: 'absolute', left: '5.6%', top: '13.5%', width: '72.2%', height: '69.8%', border: '3px dashed #F5B400', borderRadius: 6, opacity: g }} />
+      </div>
+      <div style={{ position: 'absolute', left: 0, right: 0, bottom: 70, display: 'flex', justifyContent: 'center', opacity: g, transform: `translateY(${(1 - g) * 16}px)` }}>
+        <div style={{ background: C.green, color: '#fff', fontFamily: SANS, fontWeight: 700, fontSize: 20, padding: '8px 16px', borderRadius: 20 }}>✓ Aman di safe zone</div>
+      </div>
+    </div>
+  );
+};
+
+const Production: React.FC<{ f: number; o: number }> = ({ f, o }) => {
   const t = f / FPS;
-  const rev = t < 112.5 ? 0 : t < 113.3 ? 1 : t < 114.1 ? 2 : 3;
+  const rev = t < 108.15 ? 1 : t < 110.0 ? 2 : 3;
+  const ht = holdT('thumb', o);
   return (
     <>
-      <Win f={f} a={83.9} b={118.3}>
-        <div style={{ position: 'absolute', inset: 0, ...phoneIn(f, 84.0) }}>
+      <Win f={f} a={81.37} b={115.77}>
+        <div style={{ position: 'absolute', inset: 0, ...phoneIn(f, 81.47) }}>
           <Phone x={PHONE.x} y={PHONE.y} w={PHONE.w} h={PHONE.h}>
-            <Chat f={f} msgs={PROD} />
-            <Player f={f} a={103.9} b={105.3} />
+            <Chat f={f} msgs={PROD} tapAt={ht >= 0 ? 115.4 : undefined} />
+            <Player f={f} a={101.37} b={102.77} />
+            <ThumbView ht={ht} />
           </Phone>
         </div>
       </Win>
-      <Win f={f} a={83.9} b={98.8}>
-        <SideHead f={f} t={84.0} text="Tahap *produksi" />
-        <div style={{ position: 'absolute', left: SIDE.x, top: 560, width: SIDE.w, fontFamily: SANS, fontSize: 30, color: C.sub, opacity: O(f, 85.9, 86.3) }}>Jelasin semuanya detail:</div>
-        {([['Referensi', 87.1], ['Tambahan', 91.3], ['Dialog', 93.5], ['Logo', 95.4]] as [string, number][]).map(([a, tt], i) => (
+      <Win f={f} a={81.37} b={96.27}>
+        <SideHead f={f} t={81.47} text="Tahap *produksi" />
+        <div style={{ position: 'absolute', left: SIDE.x, top: 560, width: SIDE.w, fontFamily: SANS, fontSize: 30, color: C.sub, opacity: O(f, 83.37, 83.77) }}>Jelasin semuanya detail:</div>
+        {([['Referensi', 84.57], ['Tambahan', 88.77], ['Dialog', 90.97], ['Logo', 92.87]] as [string, number][]).map(([a, tt], i) => (
           <div key={a} style={{ position: 'absolute', left: SIDE.x, top: 630 + i * 92 }}><Pill f={f} t={tt} bg={C.tag} color={C.ink}>{a}</Pill></div>
         ))}
-        <RefCard f={f} a={87.7} b={91.2} />
+        <RefCard f={f} a={85.17} b={88.67} />
       </Win>
-      <Win f={f} a={98.8} b={103.6}>
-        <SideHead f={f} t={98.9} text="Minta Claude *edit" />
-        <div style={{ position: 'absolute', left: SIDE.x, top: 560 }}><Pill f={f} t={102.4} bg={C.green}>Jadi MP4</Pill></div>
+      <Win f={f} a={96.27} b={101.07}>
+        <SideHead f={f} t={96.37} text="Minta Claude *edit" />
+        <div style={{ position: 'absolute', left: SIDE.x, top: 560 }}><Pill f={f} t={99.87} bg={C.green}>Jadi MP4</Pill></div>
       </Win>
-      <Win f={f} a={103.6} b={109.2}>
-        <SideHead f={f} t={103.7} text="Tonton, lalu *revisi" accent={C.orange} />
-        <div style={{ position: 'absolute', left: SIDE.x, top: 640, width: SIDE.w, fontFamily: SANS, fontSize: 30, color: C.sub, opacity: O(f, 104.6, 105.0) }}>Bagian mana yang kurang, jelasin aja lagi lewat chat</div>
+      <Win f={f} a={101.07} b={106.2}>
+        <SideHead f={f} t={101.17} text="Tonton, lalu *revisi" accent={C.orange} />
+        <div style={{ position: 'absolute', left: SIDE.x, top: 640, width: SIDE.w, fontFamily: SANS, fontSize: 30, color: C.sub, opacity: O(f, 102.07, 102.47) }}>Bagian mana yang kurang, jelasin aja lagi lewat chat</div>
       </Win>
-      <Win f={f} a={109.2} b={116.2}>
-        <SideHead f={f} t={109.3} text="Ulangi sampai *siap" accent={C.green} />
+      <Win f={f} a={106.2} b={112.6}>
+        <SideHead f={f} t={106.3} text="Revisi sampai *siap" accent={C.green} />
         <div style={{ position: 'absolute', left: SIDE.x, top: 660 }}>
-          <Pill f={f} t={112.3} bg={C.orange}>🔁 Revisi ×{Math.max(1, rev)}</Pill>
+          <Pill f={f} t={106.45} bg={C.orange}>🔁 Revisi ×{rev}</Pill>
+        </div>
+        <div style={{ position: 'absolute', left: SIDE.x, top: 752 }}>
+          <Pill f={f} t={111.9} bg={C.green}>✓ Siap upload</Pill>
         </div>
       </Win>
-      <Win f={f} a={116.2} b={118.3}>
-        <SideHead f={f} t={116.3} text="Plus *thumbnail" />
+      <Win f={f} a={112.6} b={115.77}>
+        <SideHead f={f} t={112.7} text="Plus *thumbnail" />
       </Win>
     </>
   );
@@ -284,12 +314,12 @@ const Production: React.FC<{ f: number }> = ({ f }) => {
 /* Penutup                                                             */
 /* ------------------------------------------------------------------ */
 const Easier: React.FC<{ f: number }> = ({ f }) => {
-  const bars: [string, number, number, number][] = [['Video 1', 400, 260, 119.3], ['Video 2', 0, 260, 122.6], ['Video 3', 0, 230, 123.2]];
-  const pulse = O(f, 120.9, 121.1) * (1 - O(f, 121.6, 121.9));
+  const bars: [string, number, number, number][] = [['Video 1', 400, 260, 116.77], ['Video 2', 0, 260, 120.07], ['Video 3', 0, 230, 120.67]];
+  const pulse = O(f, 118.37, 118.57) * (1 - O(f, 119.07, 119.37));
   return (
-    <Win f={f} a={118.4} b={125.2}>
-      <Head f={f} t={118.6} y={340} size={80} text="Awalnya *ribet," accent={C.orange} />
-      <Head f={f} t={124.4} y={430} size={80} text="lalu makin *mudah" accent={C.green} />
+    <Win f={f} a={115.87} b={122.67}>
+      <Head f={f} t={116.07} y={340} size={80} text="Awalnya *ribet," accent={C.orange} />
+      <Head f={f} t={121.87} y={430} size={80} text="lalu makin *mudah" accent={C.green} />
       <div style={{ position: 'absolute', left: AREA.x, top: 560, width: AREA.w, background: '#fff', borderRadius: 34, boxShadow: soft, padding: '30px 34px', fontFamily: SANS }}>
         {bars.map(([n, a, b, t], i) => {
           const g = O(f, t, t + 0.7);
@@ -303,7 +333,7 @@ const Easier: React.FC<{ f: number }> = ({ f }) => {
             </div>
           );
         })}
-        <div style={{ display: 'flex', gap: 24, marginTop: 30, fontSize: 26, color: C.sub, opacity: O(f, 119.6, 120.0) }}>
+        <div style={{ display: 'flex', gap: 24, marginTop: 30, fontSize: 26, color: C.sub, opacity: O(f, 117.07, 117.47) }}>
           <span><b style={{ display: 'inline-block', width: 20, height: 20, borderRadius: 6, background: C.orange, verticalAlign: -2, marginRight: 8 }} />Setup</span>
           <span><b style={{ display: 'inline-block', width: 20, height: 20, borderRadius: 6, background: C.blue, verticalAlign: -2, marginRight: 8 }} />Produksi</span>
         </div>
@@ -321,10 +351,10 @@ const ICON = {
 
 const Outro: React.FC<{ f: number }> = ({ f }) => {
   const t = f / FPS;
-  const items: [keyof typeof ICON, string, number][] = [['save', 'Save & cobain', 125.9], ['comment', 'Bingung? Tanya di komentar', 128.1], ['like', 'Like', 130.8], ['follow', 'Follow', 131.6]];
+  const items: [keyof typeof ICON, string, number][] = [['save', 'Save & cobain', 123.37], ['comment', 'Bingung? Tanya di komentar', 125.57], ['like', 'Like', 128.27], ['follow', 'Follow', 129.07]];
   return (
-    <Win f={f} a={125.2} b={136}>
-      {t < 134.0 ? <Head f={f} t={125.4} y={350} text="Coba *sekarang" /> : <Head f={f} t={134.0} y={350} text="Terima *kasih" />}
+    <Win f={f} a={122.67} b={136}>
+      {t < 131.47 ? <Head f={f} t={122.87} y={350} text="Coba *sekarang" /> : <Head f={f} t={131.47} y={350} text="Terima *kasih" />}
       {items.map(([k, label, tt], i) => {
         const beat = Math.max(0, Math.sin((t - tt) * 5)) * O(f, tt, tt + 0.2) * (1 - O(f, tt + 1.2, tt + 1.6));
         return (
@@ -338,21 +368,21 @@ const Outro: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-export const Scenes: React.FC<{ f: number }> = ({ f }) => (
+export const Scenes: React.FC<{ f: number; o: number }> = ({ f, o }) => (
   <>
     <Overview f={f} />
     <Tools f={f} />
     <Extra f={f} />
     <SetupPhone f={f} />
     <SetupSide f={f} />
-    <Production f={f} />
+    <Production f={f} o={o} />
     <Easier f={f} />
     <Outro f={f} />
   </>
 );
 
 /** sound cues (seconds), used by sfx.tsx */
-export const POPS = [12.4, 13.1, 13.9, 18.6, 19.2, 25.8, 30.8, 39.6, 40.5, 42.0, 43.7, 45.2, 51.6, 55.35, 58.85, 59.55, 63.2, 68.0, 69.0, 69.8, 87.1, 91.3, 93.5, 95.4, 102.3, 107.5, 112.3, 117.6, 119.3, 122.6, 123.2, 125.9, 128.1, 130.8, 131.6];
-export const WHOOSH = [14.5, 37.3, 49.5, 64.5, 84.0, 118.4, 125.2];
-export const TYPING: [number, number][] = [[60.4, 62.1], [86.0, 99.6], [105.3, 106.4], [116.3, 117.1]];
-export const DING = [110.4, 134.0];
+export const POPS = [12.4, 13.1, 13.9, 18.6, 19.2, 25.8, 30.8, 39.6, 40.5, 42.0, 43.7, 45.2, 51.6, 56.26, 56.96, 60.9, 65.47, 66.47, 67.27, 84.57, 88.77, 90.97, 92.87, 99.77, 104.97, 106.45, 108.15, 110.0, 115.1, 116.77, 120.07, 120.67, 123.37, 125.57, 128.27, 129.07];
+export const WHOOSH = [14.5, 37.3, 49.5, 62.05, 81.47, 115.87, 122.67];
+export const TYPING: [number, number][] = [[57.75, 59.9], [83.47, 97.07], [102.77, 103.87], [106.4, 107.3], [110.6, 111.3], [113.77, 114.57]];
+export const DING = [111.9, 131.47];

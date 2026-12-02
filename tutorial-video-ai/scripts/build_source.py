@@ -30,8 +30,9 @@ EDL = [
     ("alat", "IMG_5395", 0.00, 16.60),      # 3 alat utama: Claude Pro, GitHub (Drive line here is a bad take)
     ("alat", "IMG_5400", 0.50, 8.70),       # Google Drive, good take
     ("alat", "IMG_5403", 0.00, 12.30),      # alat tambahan
-    ("setup", "IMG_5405", 0.80, 17.95),     # menu Code, terinstall, GitHub + Drive
-    ("setup", "IMG_5405", 22.70, 27.20),    # install alat pendukung
+    ("setup", "IMG_5405", 0.80, 8.90),      # menu Code ("pastikan Claude sudah terinstall" dropped: wrong step)
+    ("setup", "IMG_5405", 13.70, 17.95),    # konek GitHub + Drive
+    ("setup", "IMG_5405", 29.70, 34.45),    # install alat pendukung "yang ada di tahap sebelumnya" (2nd take; the 1st is cut off)
     ("setup", "IMG_5405", 46.00, 55.70),    # tiga folder (last take)
     ("setup", "IMG_5408", 0.00, 6.10),      # Reference (5405's version is cut off)
     ("setup", "IMG_5410", 0.50, 6.10),      # Assets (5408's version is cut off)

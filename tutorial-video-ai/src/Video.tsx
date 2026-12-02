@@ -4,7 +4,7 @@ import { CAPTIONS } from './captions';
 import { Meet, MeetTileChrome, SNAP_FLASH, TikTokInTile, USER_BIG, USER_BOX } from './meet';
 import { Scenes } from './scenes';
 import { Sfx } from './sfx';
-import { BYE_AT, BYE_LEN, C, FPS, GROW, HEAD, HOLD_AT, HOLD_F, LEAD, PARTS, SAFE, SANS, SNAP, s, soft } from './theme';
+import { BYE_AT, BYE_LEN, C, FPS, GROW, HEAD, HOLDS, LEAD, PARTS, SAFE, SANS, SNAP, TOTAL_S, s, soft, toOut, toSrc } from './theme';
 
 type Box = { x: number; y: number; w: number; h: number; r: number };
 const mix = (a: Box, b: Box, k: number): Box => ({
@@ -89,32 +89,36 @@ const cover = (w: number, h: number, c: Clip): React.CSSProperties => {
   return { position: 'absolute', width: vw, height: vh, left, top, maxWidth: 'none' };
 };
 
-const HOLD_A = s(HOLD_AT); // source frame where the pause is inserted
+/*
+ * The output is the source with pauses (HOLDS) inserted: a list of pieces, each either a normal stretch of the source
+ * or a pause that plays the frames after its point slowly. Video and voice are both laid out from this list.
+ */
+type Piece = { out: number; len: number; src: number; rate: number }; // frames: output start, length, source start
+const PIECES: Piece[] = (() => {
+  const out: Piece[] = [];
+  let o = 0;
+  let srcAt = 0;
+  for (const h of HOLDS) {
+    const at = s(h.at);
+    out.push({ out: o, len: at - srcAt, src: srcAt, rate: 1 });
+    o += at - srcAt;
+    out.push({ out: o, len: h.f, src: at, rate: h.rate });
+    o += h.f;
+    srcAt = at;
+  }
+  out.push({ out: o, len: s(TOTAL_S) - srcAt + 2, src: srcAt, rate: 1 });
+  return out;
+})();
 
-/** output frame (after the lead-in) -> source frame: frozen at HOLD_A during the pause, shifted after it */
-const toSrc = (o: number) => (o < HOLD_A ? o : o < HOLD_A + HOLD_F ? HOLD_A : o - HOLD_F);
-
-/** the talking head video, split around the pause; during the pause the quiet frames after "diandalkan" play slowly */
+/** the talking head video, piece by piece; in a pause the quiet frames after its point play slowly */
 const Head: React.FC<{ o: number; t: number; box: { w: number; h: number } }> = ({ o, t, box }) => {
   const c = clipAt(t);
   const style = cover(box.w, box.h, c);
-  const src = staticFile(c.src);
   if (o < 0) return <Img src={staticFile('img/first.jpg')} style={style} />;
-  if (o < HOLD_A)
-    return (
-      <Sequence from={LEAD} durationInFrames={HOLD_A} layout="none">
-        <OffthreadVideo muted src={src} style={style} />
-      </Sequence>
-    );
-  if (o < HOLD_A + HOLD_F)
-    return (
-      <Sequence from={LEAD + HOLD_A} durationInFrames={HOLD_F} layout="none">
-        <OffthreadVideo muted src={src} trimBefore={HOLD_A} playbackRate={0.12} style={style} />
-      </Sequence>
-    );
+  const p = PIECES.find((x) => o >= x.out && o < x.out + x.len) ?? PIECES[PIECES.length - 1];
   return (
-    <Sequence from={LEAD + HOLD_A + HOLD_F} layout="none">
-      <OffthreadVideo key={c.src} muted src={src} trimBefore={HOLD_A} style={style} />
+    <Sequence from={LEAD + p.out} durationInFrames={p.len} layout="none">
+      <OffthreadVideo key={c.src + p.out} muted src={staticFile(c.src)} trimBefore={p.src} playbackRate={p.rate} style={style} />
     </Sequence>
   );
 };
@@ -129,7 +133,7 @@ export const TutorialVideoAI: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       {!after && <Meet f={f} o={o / FPS} />}
-      {after && <Scenes f={f} />}
+      {after && <Scenes f={f} o={o} />}
       {after && <Progress f={f} />}
       {/* the talking head */}
       <div style={{ position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, borderRadius: b.r, overflow: 'hidden', background: '#2d2f31', boxShadow: after ? soft : 'none' }}>
@@ -139,18 +143,17 @@ export const TutorialVideoAI: React.FC = () => {
       {!after && <MeetTileChrome f={f} o={o / FPS} box={b} />}
       {after && <Caption f={f} />}
       <AbsoluteFill style={{ background: '#fff', opacity: SNAP_FLASH(f, SNAP), pointerEvents: 'none' }} />
-      {/* voice: split around the pause, the team's reply inside it */}
-      <Sequence from={LEAD} durationInFrames={HOLD_A} layout="none">
-        <Audio src={staticFile('voice.wav')} />
-      </Sequence>
-      <Sequence from={LEAD + HOLD_A + HOLD_F} layout="none">
-        <Audio src={staticFile('voice.wav')} trimBefore={HOLD_A} />
-      </Sequence>
+      {/* voice: the normal pieces only (silence in the pauses); the team's reply inside the first pause */}
+      {PIECES.filter((p) => p.rate === 1).map((p) => (
+        <Sequence key={p.out} from={LEAD + p.out} durationInFrames={p.len} layout="none">
+          <Audio src={staticFile('voice.wav')} trimBefore={p.src} />
+        </Sequence>
+      ))}
       <Sequence from={LEAD + s(BYE_AT)} durationInFrames={s(BYE_LEN) + 6} layout="none">
         <Audio src={staticFile('voices/bye.wav')} />
       </Sequence>
       <Sequence from={LEAD} layout="none">
-        <Sfx toOut={(fr) => (fr >= HOLD_A ? fr + HOLD_F : fr)} />
+        <Sfx toOut={toOut} />
       </Sequence>
     </AbsoluteFill>
   );

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Img, OffthreadVideo, Sequence, interpolate, staticFile } from 'remotion';
-import { C, FPS, OUT_OFF, SANS, s } from './theme';
+import { C, FPS, seqFrom, SANS, s } from './theme';
 import { O, lin } from './ui';
 
 /* ------------------------------------------------------------------ */
@@ -29,8 +29,8 @@ export type Msg =
   | { kind: 'me'; text: string; t0: number; t1: number } // typed in the input from t0 to t1, sent right after
   | { kind: 'ai'; text: string; t: number; lines?: [string, number][] }
   | { kind: 'think'; t: number; t1: number; steps?: string[] }
-  | { kind: 'mp4'; t: number; name: string; meta: string; tap?: number; ready?: number }
-  | { kind: 'img'; t: number; name: string };
+  | { kind: 'mp4'; t: number; name: string; meta: string; text?: string; tap?: number; ready?: number }
+  | { kind: 'img'; t: number; name: string; text?: string };
 
 const SEND = 0.18; // seconds between the last typed letter and the bubble
 const FONT = 21;
@@ -56,7 +56,7 @@ const PlayIcon: React.FC = () => (
   </div>
 );
 
-export const Chat: React.FC<{ f: number; msgs: Msg[]; title?: string }> = ({ f, msgs, title = 'Cloud Session' }) => {
+export const Chat: React.FC<{ f: number; msgs: Msg[]; title?: string; tapAt?: number }> = ({ f, msgs, title = 'Cloud Session', tapAt }) => {
   const t = f / FPS;
   const typing = msgs.find((m) => m.kind === 'me' && t >= m.t0 && t < m.t1 + SEND) as Extract<Msg, { kind: 'me' }> | undefined;
   const typed = typing ? typing.text.slice(0, Math.round(typing.text.length * lin(f, s(typing.t0), s(typing.t1)))) : '';
@@ -114,30 +114,42 @@ export const Chat: React.FC<{ f: number; msgs: Msg[]; title?: string }> = ({ f, 
             const ready = m.ready !== undefined ? O(f, m.ready, m.ready + 0.3) : 0;
             return (
               <Bubble key={i} f={f} t={m.t}>
-                <div style={{ marginLeft: 36, background: '#fff', border: '2px solid #E7E2D8', borderRadius: 18, padding: 10, display: 'flex', gap: 12, alignItems: 'center', transform: `scale(${1 - 0.04 * tapK})`, boxShadow: `0 0 0 ${6 * tapK}px rgba(26,115,232,0.25)` }}>
-                  <div style={{ position: 'relative', width: 74, height: 74, borderRadius: 12, overflow: 'hidden', flex: 'none', background: '#202124' }}>
-                    <Img src={staticFile('img/weekly.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                    <PlayIcon />
-                  </div>
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontWeight: 650, fontSize: 19, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.name}</div>
-                    <div style={{ color: '#6F6B63', fontSize: 17 }}>{m.meta}</div>
-                    {m.ready !== undefined && (
-                      <div style={{ marginTop: 4, display: 'inline-block', opacity: ready, transform: `scale(${0.8 + 0.2 * ready})`, background: C.greenSoft, color: C.green, fontWeight: 700, fontSize: 16, padding: '3px 10px', borderRadius: 10 }}>✓ Siap upload</div>
-                    )}
+                <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+                  <ClaudeDot />
+                  <div style={{ minWidth: 0, maxWidth: '86%' }}>
+                    {m.text && <div style={{ marginBottom: 8 }}>{m.text}</div>}
+                    <div style={{ background: '#fff', border: '2px solid #E7E2D8', borderRadius: 18, padding: 10, display: 'flex', gap: 12, alignItems: 'center', transform: `scale(${1 - 0.04 * tapK})`, transformOrigin: 'left center', boxShadow: `0 0 0 ${6 * tapK}px rgba(26,115,232,0.25)` }}>
+                      <div style={{ position: 'relative', width: 74, height: 74, borderRadius: 12, overflow: 'hidden', flex: 'none', background: '#202124' }}>
+                        <Img src={staticFile('img/weekly.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        <PlayIcon />
+                      </div>
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontWeight: 650, fontSize: 18, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.name}</div>
+                        <div style={{ color: '#6F6B63', fontSize: 16 }}>{m.meta}</div>
+                        {m.ready !== undefined && (
+                          <div style={{ marginTop: 4, display: 'inline-block', opacity: ready, transform: `scale(${0.8 + 0.2 * ready})`, background: C.greenSoft, color: C.green, fontWeight: 700, fontSize: 16, padding: '3px 10px', borderRadius: 10 }}>✓ Siap upload</div>
+                        )}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </Bubble>
             );
           }
+          const tk = tapAt !== undefined ? 1 - Math.min(1, Math.abs(t - tapAt) / 0.25) : 0;
           return (
             <Bubble key={i} f={f} t={m.t}>
-              <div style={{ marginLeft: 36, width: 220, background: '#fff', border: '2px solid #E7E2D8', borderRadius: 18, padding: 8 }}>
-                <div style={{ position: 'relative', height: 124, borderRadius: 12, overflow: 'hidden', background: C.bg }}>
-                  <Img src={staticFile('img/weekly.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  <div style={{ position: 'absolute', left: 8, bottom: 8, background: C.amber, color: C.ink, fontWeight: 800, fontSize: 15, padding: '3px 8px', borderRadius: 8 }}>THUMBNAIL</div>
+              <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+                <ClaudeDot />
+                <div>
+                  {m.text && <div style={{ marginBottom: 8 }}>{m.text}</div>}
+                  <div style={{ width: 150, background: '#fff', border: '2px solid #E7E2D8', borderRadius: 16, padding: 6, transform: `scale(${1 - 0.05 * tk})`, transformOrigin: 'left center', boxShadow: `0 0 0 ${6 * tk}px rgba(26,115,232,0.25)` }}>
+                    <div style={{ position: 'relative', height: 236, borderRadius: 11, overflow: 'hidden', background: C.bg }}>
+                      <Img src={staticFile('img/thumbnail.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    </div>
+                    <div style={{ fontWeight: 650, fontSize: 15, marginTop: 5 }}>{m.name}</div>
+                  </div>
                 </div>
-                <div style={{ fontWeight: 650, fontSize: 17, marginTop: 6 }}>{m.name}</div>
               </div>
             </Bubble>
           );
@@ -161,7 +173,7 @@ export const Player: React.FC<{ f: number; a: number; b: number; src?: string; t
   if (k <= 0) return null;
   return (
     <div style={{ position: 'absolute', inset: 0, background: '#000', opacity: k, transform: `scale(${0.92 + 0.08 * k})` }}>
-      <Sequence from={s(a) + OUT_OFF} durationInFrames={s(b - a) + 2} layout="none">
+      <Sequence from={seqFrom(a)} durationInFrames={s(b - a) + 2} layout="none">
         <OffthreadVideo muted src={staticFile(src)} style={{ position: 'absolute', left: 0, top: '50%', width: '100%', transform: 'translateY(-50%)' }} />
       </Sequence>
       {title && <div style={{ position: 'absolute', left: 0, right: 0, top: 58, textAlign: 'center', color: '#fff', fontFamily: SANS, fontWeight: 650, fontSize: 20, textShadow: '0 1px 6px rgba(0,0,0,0.6)' }}>{title}</div>}
@@ -177,7 +189,7 @@ export const Recording: React.FC<{ f: number; from: number }> = ({ f, from }) =>
   const dur = 6.6;
   const t = f / FPS;
   return t < from + dur ? (
-    <Sequence from={s(from) + OUT_OFF} durationInFrames={s(dur)} layout="none">
+    <Sequence from={seqFrom(from)} durationInFrames={s(dur)} layout="none">
       <OffthreadVideo muted src={staticFile('img/claude-code.mp4')} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} />
     </Sequence>
   ) : (
