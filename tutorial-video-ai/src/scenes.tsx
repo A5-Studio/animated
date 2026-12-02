@@ -1,7 +1,7 @@
 import React from 'react';
-import { Img, staticFile } from 'remotion';
+import { Img, OffthreadVideo, Sequence, staticFile } from 'remotion';
 import { Chat, Msg, Phone, Player, Recording, Screen } from './phone';
-import { AREA, C, FPS, MONO, PHONE, SANS, SERIF, SIDE, soft } from './theme';
+import { AREA, C, FPS, MONO, OUT_OFF, PHONE, SANS, SERIF, SIDE, s, soft } from './theme';
 import { Check, O, P, SegmentTag } from './ui';
 
 /*
@@ -160,6 +160,7 @@ const SetupPhone: React.FC<{ f: number }> = ({ f }) => {
                 const k = O(f, a, a + 0.2) * (1 - O(f, b - 0.1, b));
                 return k > 0 ? <div key={i} style={{ position: 'absolute', left: '3%', right: '3%', top: `${y * 100}%`, height: '6.6%', borderRadius: 14, background: `rgba(245,180,0,${0.16 * k})`, boxShadow: `0 0 0 ${5 * k}px rgba(245,180,0,${0.9 * k})` }} /> : null;
               })}
+              <Player f={f} a={71.3} b={75.9} src="img/reference.mp4" title="Reference / video-referensi.mp4" />
             </div>
           )}
         </Phone>
@@ -224,6 +225,19 @@ const PROD: Msg[] = [
   { kind: 'img', t: 117.6, name: 'thumbnail.png' },
 ];
 
+/** small card playing the original (pre-marketing) video, under the "Referensi" pill */
+const RefCard: React.FC<{ f: number; a: number; b: number }> = ({ f, a, b }) => {
+  const k = P(f, a, 170) * (1 - O(f, b - 0.25, b));
+  if (k <= 0.001) return null;
+  return (
+    <div style={{ position: 'absolute', left: SIDE.x + 210, top: 600, width: 190, height: 338, borderRadius: 22, overflow: 'hidden', background: '#000', boxShadow: soft, border: '4px solid #fff', opacity: Math.min(1, k * 1.4), transform: `scale(${0.7 + 0.3 * k}) rotate(${(1 - k) * 6 + 2}deg)` }}>
+      <Sequence from={s(a) + OUT_OFF} durationInFrames={s(b - a) + 2} layout="none">
+        <OffthreadVideo muted src={staticFile('img/reference.mp4')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+      </Sequence>
+    </div>
+  );
+};
+
 const Production: React.FC<{ f: number }> = ({ f }) => {
   const t = f / FPS;
   const rev = t < 112.5 ? 0 : t < 113.3 ? 1 : t < 114.1 ? 2 : 3;
@@ -243,6 +257,7 @@ const Production: React.FC<{ f: number }> = ({ f }) => {
         {([['Referensi', 87.1], ['Tambahan', 91.3], ['Dialog', 93.5], ['Logo', 95.4]] as [string, number][]).map(([a, tt], i) => (
           <div key={a} style={{ position: 'absolute', left: SIDE.x, top: 630 + i * 92 }}><Pill f={f} t={tt} bg={C.tag} color={C.ink}>{a}</Pill></div>
         ))}
+        <RefCard f={f} a={87.7} b={91.2} />
       </Win>
       <Win f={f} a={98.8} b={103.6}>
         <SideHead f={f} t={98.9} text="Minta Claude *edit" />

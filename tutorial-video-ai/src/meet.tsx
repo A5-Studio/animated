@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Img, interpolate, staticFile } from 'remotion';
 import { CAPTIONS } from './captions';
-import { BYE_AT, BYE_LEN, FPS, HOLD_AT, HOLD_F, SANS, s } from './theme';
+import { BYE_AT, FPS, HOLD_AT, HOLD_F, SANS, s } from './theme';
 import { O, P } from './ui';
 
 /*
@@ -19,11 +19,11 @@ const GAP = 18;
 const TILE_W = (1080 - 2 * PAD - GAP) / 2;
 const TILE_H = 306;
 
-const TEAM: { name: string; logo: string; leave: number; say?: [number, number] }[] = [
-  { name: 'Claude (Sosmed)', logo: 'claude', leave: 8.55, say: [BYE_AT, BYE_AT + 0.95] }, // "Oke Mas, bye!"
-  { name: 'Claude (Copywriter)', logo: 'claude', leave: 8.7, say: [BYE_AT + 0.1, BYE_AT + 0.95] }, // "Baik, Mas!"
-  { name: 'ChatGPT (Desainer)', logo: 'chatgpt', leave: 8.85, say: [BYE_AT + 0.05, BYE_AT + 1.05] }, // "Oke Mas, bye!"
-  { name: 'Claude (Performance)', logo: 'claude', leave: 9.0 }, // silent: its limit ran out
+const TEAM: { name: string; logo: string; leave: number; say?: [number, number]; line?: string }[] = [
+  { name: 'Claude (Sosmed)', logo: 'claude', say: [BYE_AT, BYE_AT + 0.67], line: 'Oke Mas, bye!', leave: BYE_AT + 0.85 },
+  { name: 'Claude (Copywriter)', logo: 'claude', say: [BYE_AT + 0.97, BYE_AT + 1.95], line: 'Baik, Mas!', leave: BYE_AT + 2.1 },
+  { name: 'ChatGPT (Desainer)', logo: 'chatgpt', say: [BYE_AT + 2.25, BYE_AT + 3.24], line: 'Oke Mas, bye!', leave: BYE_AT + 3.4 },
+  { name: 'Claude (Performance)', logo: 'claude', leave: BYE_AT + 3.55 }, // silent: its limit ran out
 ];
 export const TEAM_LEAVE = TEAM.map((m) => m.leave);
 const inHold = (o: number) => o >= HOLD_AT && o < HOLD_AT + HOLD_F / FPS;
@@ -54,7 +54,6 @@ const caption = (t: number) => CAPTIONS.find(([a, b]) => t >= a && t < b);
 export const Meet: React.FC<{ f: number; o: number }> = ({ f, o }) => {
   const t = f / FPS;
   const of = o * FPS;
-  const bye = o >= BYE_AT && o < BYE_AT + BYE_LEN + 0.25;
   const cap = inHold(o) ? undefined : caption(t);
   const titleIn = O(f, -0.45, -0.1); // in during the lead-in, before the first word
   return (
@@ -91,35 +90,25 @@ export const Meet: React.FC<{ f: number; o: number }> = ({ f, o }) => {
           </div>
         );
       })}
-      {/* "... keluar dari rapat" toast */}
-      {(() => {
-        const k = O(of, TEAM[0].leave, TEAM[0].leave + 0.2) * (1 - O(of, TEAM[3].leave + 0.9, TEAM[3].leave + 1.15));
+      {/* "... keluar dari rapat" toasts, one per tile */}
+      {TEAM.map((m) => {
+        const k = O(of, m.leave, m.leave + 0.2) * (1 - O(of, m.leave + 0.95, m.leave + 1.15));
         return k > 0 ? (
-          <div style={{ position: 'absolute', left: 0, right: 0, top: 1530, display: 'flex', justifyContent: 'center', opacity: k, transform: `translateY(${(1 - k) * 20}px)` }}>
-            <div style={{ background: M.text, color: M.bg, borderRadius: 40, padding: '14px 30px', fontSize: 30, fontWeight: 500 }}>Tim AI keluar dari rapat</div>
+          <div key={m.name} style={{ position: 'absolute', left: 0, right: 0, top: 1530, display: 'flex', justifyContent: 'center', opacity: k, transform: `translateY(${(1 - k) * 20}px)` }}>
+            <div style={{ background: M.text, color: M.bg, borderRadius: 40, padding: '14px 30px', fontSize: 30, fontWeight: 500 }}>{m.name} keluar dari rapat</div>
           </div>
         ) : null;
-      })()}
-      {/* the team's reply, Meet-style caption */}
-      {bye && (
-        <div style={{ position: 'absolute', left: PAD, right: PAD, top: 1612 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: M.sub, fontSize: 27, fontWeight: 500, marginBottom: 10 }}>
-            <Logo kind="claude" size={38} /><Logo kind="claude" size={38} /><Logo kind="chatgpt" size={38} />
-            <span style={{ marginLeft: 4 }}>Sosmed, Copywriter, Desainer</span>
-          </div>
-          <div style={{ fontSize: 42, fontWeight: 500, lineHeight: 1.28 }}>Oke Mas, bye! · Baik, Mas! 👋</div>
-        </div>
-      )}
-      {/* caption, Meet style */}
-      {cap && (
-        <div style={{ position: 'absolute', left: PAD, right: PAD, top: 1612 }}>
+      })}
+      {/* the team's replies, Meet-style captions, one speaker at a time */}
+      {TEAM.filter((m) => m.say && o >= m.say[0] - 0.05 && o < m.say[1] + 0.25).map((m) => (
+        <div key={m.name} style={{ position: 'absolute', left: PAD, right: PAD, top: 1612 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, color: M.sub, fontSize: 27, fontWeight: 500, marginBottom: 10 }}>
-            <div style={{ width: 38, height: 38, borderRadius: 38, background: '#f28b82', color: M.bg, fontSize: 22, fontWeight: 700, display: 'grid', placeItems: 'center' }}>K</div>
-            Kamu
+            <Logo kind={m.logo} size={38} />
+            {m.name}
           </div>
-          <div style={{ fontSize: 42, fontWeight: 500, lineHeight: 1.28 }}>{cap[2]}</div>
+          <div style={{ fontSize: 42, fontWeight: 500, lineHeight: 1.28 }}>{m.line} 👋</div>
         </div>
-      )}
+      ))}
       {/* controls */}
       <div style={{ position: 'absolute', left: 0, top: 1800, width: 1080, display: 'flex', justifyContent: 'center', gap: 26 }}>
         {[0, 1, 2, 3].map((i) => <div key={i} style={{ width: 92, height: 92, borderRadius: 46, background: M.tile, display: 'grid', placeItems: 'center' }}>{i === 0 ? <MicOff size={34} /> : <div style={{ width: 30, height: 30, borderRadius: 8, border: `3px solid ${M.text}` }} />}</div>)}
@@ -142,31 +131,56 @@ export const MeetTileChrome: React.FC<{ f: number; o: number; box: { x: number; 
   );
 };
 
-/** "seperti ini": inside the Kamu tile, the pinned TikTok video (cropped from the profile screenshot), zooming into "▷ 100K" */
+/**
+ * Right half of the Kamu tile (the user sits on the left): first "Tutorial / edit video" pops in word by word,
+ * then on "seperti ini" the pinned TikTok video (cropped from the profile screenshot) slides in and zooms to "▷ 100K".
+ */
 export const TikTokInTile: React.FC<{ f: number; box: { x: number; y: number; w: number; h: number } }> = ({ f, box }) => {
-  const a = 1.0;
-  const b = 3.6;
   const t = f / FPS;
-  if (t < a || t > b + 0.3) return null;
-  const k = O(f, a, a + 0.3) * (1 - O(f, b, b + 0.3));
-  const z = O(f, 1.75, 2.45); // zoom progress
-  // crop is 387x518; "▷ 100K" spans x 8-176, y 452-508 (centre 92, 480)
-  const s0 = box.h / 518;
-  const s1 = 2.5;
-  const sc = s0 + (s1 - s0) * z;
-  const p0 = { x: box.w / 2 - (387 * s0) / 2 + 92 * s0, y: 480 * s0 };
-  const p1 = { x: box.w / 2, y: box.h / 2 - 20 };
-  const px = p0.x + (p1.x - p0.x) * z;
-  const py = p0.y + (p1.y - p0.y) * z;
+  if (t > 3.9) return null;
+  const right = { x: box.x + box.w * 0.5, w: box.w * 0.5 - 24 };
+  // 1) animated title, before the screenshot
+  const words: [string, number, number, string][] = [['Tutorial', -0.3, 96, '#D9774B'], ['edit', 0.15, 64, '#fff'], ['video', 0.35, 64, '#fff']];
+  const textOut = 1 - O(f, 0.95, 1.15);
+  // 2) the pinned TikTok card
+  const k = O(f, 1.0, 1.3) * (1 - O(f, 3.55, 3.85));
+  const z = O(f, 1.75, 2.45); // zoom into the "▷ 100K" label
+  const s0 = (box.h - 40) / 518; // card fits the tile height
+  const cardW = 387 * s0;
+  const cx = right.x + right.w / 2; // card centre
+  const zs = 1 + 0.6 * z; // zoom factor around the label
+  const lx = cx - cardW / 2 + 92 * s0; // label centre before zoom
+  const ly = box.y + 20 + 480 * s0;
   const ring = P(f, 2.4, 160);
+  const slide = 1 - O(f, 1.0, 1.35);
   return (
-    <div style={{ position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h, borderRadius: 24, overflow: 'hidden', background: '#111214', opacity: k }}>
-      <Img src={staticFile('img/tiktok-pinned.png')} style={{ position: 'absolute', left: px - 92 * sc, top: py - 480 * sc, width: 387 * sc, height: 518 * sc, maxWidth: 'none' }} />
-      <div style={{ position: 'absolute', left: px - 84 * s1 - 16, top: py - 28 * s1 - 14, width: 168 * s1 + 32, height: 56 * s1 + 28, borderRadius: 36, background: `rgba(245,180,0,${0.16 * ring})`, boxShadow: `0 0 0 ${7 * ring}px rgba(245,180,0,${0.95 * ring})`, opacity: ring, transform: `scale(${0.85 + 0.15 * ring})` }} />
-      <div style={{ position: 'absolute', left: 0, right: 0, top: box.h - 120, display: 'flex', justifyContent: 'center', opacity: ring, transform: `translateY(${(1 - ring) * 20}px)` }}>
-        <div style={{ background: '#D9774B', color: '#fff', fontFamily: SANS, fontWeight: 750, fontSize: 40, padding: '12px 30px', borderRadius: 60 }}>100K views 🔥</div>
-      </div>
-    </div>
+    <>
+      {textOut > 0 && (
+        <div style={{ position: 'absolute', left: right.x, top: box.y + box.h / 2 - 110, width: right.w, textAlign: 'center', fontFamily: SANS, fontWeight: 800, lineHeight: 1.0, opacity: textOut, textShadow: '0 4px 18px rgba(0,0,0,0.45)' }}>
+          {words.map(([w, at, size, color], i) => {
+            const p = P(f, at, 200);
+            return (
+              <div key={w} style={{ display: i === 0 ? 'block' : 'inline-block', margin: i === 0 ? '0 0 6px' : '0 10px', fontSize: size, color, letterSpacing: -1.5, opacity: Math.min(1, p * 1.4), transform: `translateY(${(1 - p) * 40}px) scale(${0.7 + 0.3 * p})` }}>
+                {w}
+              </div>
+            );
+          })}
+        </div>
+      )}
+      {k > 0 && (
+        <div style={{ position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h, borderRadius: 24, overflow: 'hidden', pointerEvents: 'none' }}>
+          <div style={{ position: 'absolute', left: -box.x, top: -box.y, width: 1080, height: 1920, opacity: k, transformOrigin: `${lx}px ${ly}px`, transform: `translateX(${slide * 260}px) scale(${zs})` }}>
+            <div style={{ position: 'absolute', left: cx - cardW / 2, top: box.y + 20, width: cardW, height: 518 * s0, borderRadius: 18, overflow: 'hidden', boxShadow: '0 12px 40px rgba(0,0,0,0.5)', border: '3px solid rgba(255,255,255,0.9)' }}>
+              <Img src={staticFile('img/tiktok-pinned.png')} style={{ width: '100%', height: '100%', display: 'block' }} />
+            </div>
+            <div style={{ position: 'absolute', left: lx - 84 * s0 - 10, top: ly - 28 * s0 - 8, width: 168 * s0 + 20, height: 56 * s0 + 16, borderRadius: 18, background: `rgba(245,180,0,${0.18 * ring})`, boxShadow: `0 0 0 ${(4 * ring) / zs}px rgba(245,180,0,${0.95 * ring})`, opacity: ring }} />
+          </div>
+          <div style={{ position: 'absolute', right: 26, top: 24, opacity: ring * k, transform: `translateY(${(1 - ring) * -20}px)` }}>
+            <div style={{ background: '#D9774B', color: '#fff', fontFamily: SANS, fontWeight: 750, fontSize: 36, padding: '10px 26px', borderRadius: 60 }}>100K views 🔥</div>
+          </div>
+        </div>
+      )}
+    </>
   );
 };
 

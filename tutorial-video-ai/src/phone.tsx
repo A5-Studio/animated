@@ -1,6 +1,6 @@
 import React from 'react';
 import { Img, OffthreadVideo, Sequence, interpolate, staticFile } from 'remotion';
-import { C, FPS, SANS, s } from './theme';
+import { C, FPS, OUT_OFF, SANS, s } from './theme';
 import { O, lin } from './ui';
 
 /* ------------------------------------------------------------------ */
@@ -156,14 +156,15 @@ export const Chat: React.FC<{ f: number; msgs: Msg[]; title?: string }> = ({ f, 
 };
 
 /** full-screen player inside the phone, playing a few seconds of the finished video */
-export const Player: React.FC<{ f: number; a: number; b: number }> = ({ f, a, b }) => {
+export const Player: React.FC<{ f: number; a: number; b: number; src?: string; title?: string }> = ({ f, a, b, src = 'img/weekly.mp4', title }) => {
   const k = O(f, a, a + 0.25) * (1 - O(f, b - 0.25, b));
   if (k <= 0) return null;
   return (
     <div style={{ position: 'absolute', inset: 0, background: '#000', opacity: k, transform: `scale(${0.92 + 0.08 * k})` }}>
-      <Sequence from={s(a)} durationInFrames={s(b - a) + 2} layout="none">
-        <OffthreadVideo muted src={staticFile('img/weekly.mp4')} style={{ position: 'absolute', left: 0, top: '50%', width: '100%', transform: 'translateY(-50%)' }} />
+      <Sequence from={s(a) + OUT_OFF} durationInFrames={s(b - a) + 2} layout="none">
+        <OffthreadVideo muted src={staticFile(src)} style={{ position: 'absolute', left: 0, top: '50%', width: '100%', transform: 'translateY(-50%)' }} />
       </Sequence>
+      {title && <div style={{ position: 'absolute', left: 0, right: 0, top: 58, textAlign: 'center', color: '#fff', fontFamily: SANS, fontWeight: 650, fontSize: 20, textShadow: '0 1px 6px rgba(0,0,0,0.6)' }}>{title}</div>}
       <div style={{ position: 'absolute', left: 20, right: 20, bottom: 40, height: 5, borderRadius: 3, background: 'rgba(255,255,255,0.3)' }}>
         <div style={{ width: `${interpolate(f, [s(a), s(b)], [5, 40], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}%`, height: '100%', borderRadius: 3, background: '#fff' }} />
       </div>
@@ -176,7 +177,7 @@ export const Recording: React.FC<{ f: number; from: number }> = ({ f, from }) =>
   const dur = 6.6;
   const t = f / FPS;
   return t < from + dur ? (
-    <Sequence from={s(from)} durationInFrames={s(dur)} layout="none">
+    <Sequence from={s(from) + OUT_OFF} durationInFrames={s(dur)} layout="none">
       <OffthreadVideo muted src={staticFile('img/claude-code.mp4')} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} />
     </Sequence>
   ) : (

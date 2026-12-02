@@ -2,7 +2,7 @@
 
 Usage: python3 scripts/build_source.py <folder with IMG_*.MOV> <transcript.json>
 
-  public/source.mp4   1280x720 @30fps SDR (iPhone HLG tone-mapped), no audio
+  public/source.mp4   720x1280 @30fps SDR (iPhone HLG tone-mapped), no audio
   public/voice.wav    matching audio, -14 LUFS
   src/timeline.json   part boundaries + every word in OUTPUT seconds
 
@@ -19,7 +19,7 @@ import numpy as np
 import soundfile as sf
 
 ROOT = Path(__file__).resolve().parent.parent
-FPS, W, H, SR = 30, 1280, 720, 48000
+FPS, W, H, SR = 30, 720, 1280, 48000  # the takes are portrait (1080x1920 after the rotation flag)
 MAX_PAUSE, KEEP_PAUSE = 0.45, 0.28
 LUFS = -14
 

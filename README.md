@@ -118,12 +118,16 @@ npm run render -- --browser-executable=<chrome-headless-shell>
 - **Cut** (`scripts/build_source.py`): 14 takes → 134.7 s. Wrong and cut-off takes are dropped (the last good take wins), and pauses over 0.45 s are shortened. The iPhone HLG footage is tone-mapped to SDR, and the audio is set to -14 LUFS.
 - **Claude Code screen recording** (`scripts/blur_screenrec.py`): every private row (sessions, pinned, recents) gets its own blur box.
 - **Captions** (`scripts/captions.py`): from faster-whisper medium words on `public/voice.wav`, with fixes (left, faster-whisper, Playwright + Chromium, safe zone, ChatGPT).
+- **Orientation:** the opening take (IMG_5390) is landscape and goes to `public/intro.mp4` (`scripts/build_intro.py`). Every other take is portrait and goes to `public/source.mp4` (720×1280). After the snap, the square crops the portrait frame from just above the head.
+- **"Oke Mas, bye!":** a 1.47 s pause is inserted after "…biar makin bisa diandalkan." There the team answers together, using OmniVoice clones of the weekly-meeting voices (`public/voices/bye.wav`), and then leaves. Every later cue shifts by `HOLD_F` frames (`src/theme.ts`).
+- **Reference clip:** on "video referensi" and "berdasarkan referensinya", a few seconds of the original (pre-marketing) video play (`public/img/reference.mp4`).
 - **Scenes:** `src/meet.tsx` (opening), `src/scenes.tsx` (cards, phone mockups, chat), `src/phone.tsx` (phone, chat typing, Thinking…, MP4 card, player).
 
 ```sh
 cd tutorial-video-ai
 npm install
 python3 scripts/build_source.py <folder with IMG_*.MOV> <transcript.json>   # writes public/source.mp4 + public/voice.wav (not committed)
+python3 scripts/build_intro.py <folder with IMG_*.MOV>                        # writes public/intro.mp4 (not committed)
 python3 scripts/blur_screenrec.py <ScreenRecording.MP4>
 python3 scripts/sfx.py public/sfx
 npx remotion render TutorialVideoAI main.mp4 --browser-executable=<chrome-headless-shell>

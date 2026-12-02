@@ -11,11 +11,13 @@ export const LEAD = 15;
  * HOLD_F frames of output play there; every source cue after it lands HOLD_F frames later.
  */
 export const HOLD_AT = 7.4;
-export const HOLD_F = 44;
+export const HOLD_F = 111;
 /** the team's reply, in output seconds (after the lead-in) */
 export const BYE_AT = HOLD_AT + 0.12;
-export const BYE_LEN = 1.08;
+export const BYE_LEN = 3.24; // public/voices/bye.wav: Sosmed 0.00, Copywriter 0.97, Desainer 2.25 s
 export const TOTAL = Math.round(TOTAL_S * FPS) + LEAD + HOLD_F;
+/** a <Sequence from> for a source cue after the pause: composition frames run LEAD + HOLD_F ahead of source frames */
+export const OUT_OFF = LEAD + HOLD_F;
 
 // AI · An Info look (same tokens as aninfo-website)
 export const C = {

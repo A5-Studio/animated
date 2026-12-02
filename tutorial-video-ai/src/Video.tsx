@@ -4,7 +4,7 @@ import { CAPTIONS } from './captions';
 import { Meet, MeetTileChrome, SNAP_FLASH, TikTokInTile, USER_BIG, USER_BOX } from './meet';
 import { Scenes } from './scenes';
 import { Sfx } from './sfx';
-import { BYE_AT, C, FPS, GROW, HEAD, HOLD_AT, HOLD_F, LEAD, PARTS, SAFE, SANS, SNAP, s, soft } from './theme';
+import { BYE_AT, BYE_LEN, C, FPS, GROW, HEAD, HOLD_AT, HOLD_F, LEAD, PARTS, SAFE, SANS, SNAP, s, soft } from './theme';
 
 type Box = { x: number; y: number; w: number; h: number; r: number };
 const mix = (a: Box, b: Box, k: number): Box => ({
@@ -68,15 +68,26 @@ const Caption: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-/** source is 1280x720: size it to cover the box (OffthreadVideo ignores objectFit), centred */
-const cover = (w: number, h: number, fx = 0.5): React.CSSProperties => {
-  const k = Math.max(w / 1280, h / 720);
-  const vw = 1280 * k;
-  const left = Math.min(0, Math.max(w - vw, w / 2 - fx * vw)); // keep the face (at fx of the frame width) in view
-  return { position: 'absolute', width: vw, height: 720 * k, left, top: (h - 720 * k) / 2, maxWidth: 'none' };
+/*
+ * The opening take (IMG_5390) is landscape, every other take is portrait:
+ * public/intro.mp4 (1280x720) holds the first INTRO_END s of the timeline, public/source.mp4 (720x1280) all of it.
+ */
+const INTRO_END = 10.467;
+type Clip = { src: string; w: number; h: number; face: [number, number]; zoom?: number; top?: number };
+const INTRO: Clip = { src: 'intro.mp4', w: 1280, h: 720, face: [0.3, 0.5] };
+// portrait takes: crop starts just above the head (28% down the frame), zoomed so the face fills the square
+const MAIN: Clip = { src: 'source.mp4', w: 720, h: 1280, face: [0.5, 0.45], zoom: 1.2, top: 0.28 };
+const clipAt = (t: number) => (t < INTRO_END ? INTRO : MAIN);
+
+/** size the clip to cover the box (OffthreadVideo ignores objectFit), keeping the face in view */
+const cover = (w: number, h: number, c: Clip): React.CSSProperties => {
+  const k = Math.max(w / c.w, h / c.h) * (c.zoom ?? 1);
+  const vw = c.w * k;
+  const vh = c.h * k;
+  const left = Math.min(0, Math.max(w - vw, w / 2 - c.face[0] * vw));
+  const top = Math.min(0, Math.max(h - vh, c.top !== undefined ? -c.top * vh : h / 2 - c.face[1] * vh));
+  return { position: 'absolute', width: vw, height: vh, left, top, maxWidth: 'none' };
 };
-/** in the first take (Meet opening) the face sits left of centre; later takes are centred */
-const FACE_X = (t: number) => (t < SNAP + 0.5 ? 0.3 : 0.5);
 
 const HOLD_A = s(HOLD_AT); // source frame where the pause is inserted
 
@@ -84,23 +95,26 @@ const HOLD_A = s(HOLD_AT); // source frame where the pause is inserted
 const toSrc = (o: number) => (o < HOLD_A ? o : o < HOLD_A + HOLD_F ? HOLD_A : o - HOLD_F);
 
 /** the talking head video, split around the pause; during the pause the quiet frames after "diandalkan" play slowly */
-const Head: React.FC<{ o: number; style: React.CSSProperties }> = ({ o, style }) => {
+const Head: React.FC<{ o: number; t: number; box: { w: number; h: number } }> = ({ o, t, box }) => {
+  const c = clipAt(t);
+  const style = cover(box.w, box.h, c);
+  const src = staticFile(c.src);
   if (o < 0) return <Img src={staticFile('img/first.jpg')} style={style} />;
   if (o < HOLD_A)
     return (
       <Sequence from={LEAD} durationInFrames={HOLD_A} layout="none">
-        <OffthreadVideo muted src={staticFile('source.mp4')} style={style} />
+        <OffthreadVideo muted src={src} style={style} />
       </Sequence>
     );
   if (o < HOLD_A + HOLD_F)
     return (
       <Sequence from={LEAD + HOLD_A} durationInFrames={HOLD_F} layout="none">
-        <OffthreadVideo muted src={staticFile('source.mp4')} trimBefore={HOLD_A} playbackRate={0.12} style={style} />
+        <OffthreadVideo muted src={src} trimBefore={HOLD_A} playbackRate={0.12} style={style} />
       </Sequence>
     );
   return (
     <Sequence from={LEAD + HOLD_A + HOLD_F} layout="none">
-      <OffthreadVideo muted src={staticFile('source.mp4')} trimBefore={HOLD_A} style={style} />
+      <OffthreadVideo key={c.src} muted src={src} trimBefore={HOLD_A} style={style} />
     </Sequence>
   );
 };
@@ -119,7 +133,7 @@ export const TutorialVideoAI: React.FC = () => {
       {after && <Progress f={f} />}
       {/* the talking head */}
       <div style={{ position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, borderRadius: b.r, overflow: 'hidden', background: '#2d2f31', boxShadow: after ? soft : 'none' }}>
-        <Head o={o} style={cover(b.w, b.h, FACE_X(t))} />
+        <Head o={o} t={t} box={b} />
       </div>
       {!after && <TikTokInTile f={f} box={b} />}
       {!after && <MeetTileChrome f={f} o={o / FPS} box={b} />}
@@ -132,7 +146,7 @@ export const TutorialVideoAI: React.FC = () => {
       <Sequence from={LEAD + HOLD_A + HOLD_F} layout="none">
         <Audio src={staticFile('voice.wav')} trimBefore={HOLD_A} />
       </Sequence>
-      <Sequence from={LEAD + s(BYE_AT)} durationInFrames={45} layout="none">
+      <Sequence from={LEAD + s(BYE_AT)} durationInFrames={s(BYE_LEN) + 6} layout="none">
         <Audio src={staticFile('voices/bye.wav')} />
       </Sequence>
       <Sequence from={LEAD} layout="none">
