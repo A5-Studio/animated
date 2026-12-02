@@ -122,6 +122,7 @@ npm run render -- --browser-executable=<chrome-headless-shell>
 - **"Oke Mas, bye!":** a 1.47 s pause is inserted after "…biar makin bisa diandalkan." There the team answers together, using OmniVoice clones of the weekly-meeting voices (`public/voices/bye.wav`), and then leaves. Every later cue shifts by `HOLD_F` frames (`src/theme.ts`).
 - **Reference clip:** on "video referensi" and "berdasarkan referensinya", a few seconds of the original (pre-marketing) video play (`public/img/reference.mp4`).
 - **Scenes:** `src/meet.tsx` (opening), `src/scenes.tsx` (cards, phone mockups, chat), `src/phone.tsx` (phone, chat typing, Thinking…, MP4 card, player).
+- **Cover:** `tutorial-video-ai/thumbnail/cover.png` (`src/Thumbnail.tsx`). It uses the AI · An Info look, with the Google Meet frame of the "tim AI" video as the key visual and no talking head. Everything sits in x 120–840, y 285–1470: left of TikTok's action column, above its caption area, and inside the IG 4:5 crop. `thumbnail/cover-safe-area-check.png` shows the guides.
 
 ```sh
 cd tutorial-video-ai
