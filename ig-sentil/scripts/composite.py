@@ -74,7 +74,7 @@ ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fm
     "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
 
 prev = None
-amp, touched = 0.0, False
+amp, touched, hit_prev = 0.0, False, 0.0
 for k, f in enumerate(files):
     im = cv2.imread(f)
     out = bg.astype(np.float32)
@@ -96,12 +96,15 @@ for k, f in enumerate(files):
         mo[EDGE + OFF:] = m[EDGE:EDGE + n]
         so[EDGE + OFF:] = im[EDGE:EDGE + n]
         hit = float(mo[CAP_Y0:CAP_Y1].sum())
-    # shake once: the first frame the fingertip touches the caption kicks it, then it decays.
-    # later contacts do nothing.
-    if not touched and hit > 40:
-        touched, amp = True, 12.0
+    # shake once, on the flick: the first frame the fingertips jump into the caption text
+    # (overlap with the caption rows grows by >300 px in one frame; frame 152 in this clip).
+    # The slow approach before it and every contact after it do nothing.
+    if not touched and hit - hit_prev > 300:
+        touched, amp = True, 13.0
+        print('caption shake at frame', k, flush=True)
     else:
         amp *= 0.82
+    hit_prev = hit
     out = draw_caption(out, amp if amp > 0.3 else 0.0, k)
     if mo is not None:
         # soft drop shadow on the UI for depth
