@@ -24,6 +24,19 @@ bg = cv2.imread(f"{HERE}/build/ui_bg.png")
 top = cv2.imread(f"{HERE}/build/ui_top.png", cv2.IMREAD_UNCHANGED)
 top_a = top[..., 3:4].astype(np.float32) / 255
 top_c = top[..., :3].astype(np.float32)
+cap = cv2.imread(f"{HERE}/build/ui_caption.png", cv2.IMREAD_UNCHANGED)
+CAP_Y0, CAP_Y1 = 1560, 1615        # caption line rows; the hand hitting them makes it shake
+CAP_C = (520, 1588)                # pivot for the small wobble rotation
+
+def draw_caption(out, amp, k):
+    """alpha-blend the caption layer, shaken by amp px (damped jitter)."""
+    dx = amp * np.sin(k * 2.4)
+    dy = amp * 0.35 * np.cos(k * 3.7)
+    M = cv2.getRotationMatrix2D(CAP_C, amp * 0.18 * np.sin(k * 1.9), 1.0)
+    M[:, 2] += (dx, dy)
+    c = cv2.warpAffine(cap, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+    a = c[..., 3:4].astype(np.float32) / 255
+    return out * (1 - a) + c[..., :3].astype(np.float32) * a
 
 def hand_mask(im):
     """float mask (source coords, full frame) of the arm below/around the edge."""
@@ -61,11 +74,13 @@ ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fm
     "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
 
 prev = None
+amp, hit_prev = 0.0, 0.0
 for k, f in enumerate(files):
     im = cv2.imread(f)
     out = bg.astype(np.float32)
     out[POST_Y:POST_Y + POST_H] = im[SRC_Y0:EDGE]
 
+    hit, mo = 0.0, None
     if POP_FROM <= k <= POP_TO:
         m, area = hand_mask(im)
         # soften temporal flicker a little
@@ -80,6 +95,12 @@ for k, f in enumerate(files):
         n = H - (EDGE + OFF)
         mo[EDGE + OFF:] = m[EDGE:EDGE + n]
         so[EDGE + OFF:] = im[EDGE:EDGE + n]
+        hit = float(mo[CAP_Y0:CAP_Y1].sum())
+    # shake envelope: kicked by how fast the hand pushes into the caption, then decays
+    amp = min(14.0, max(amp * 0.8, 0.045 * max(0.0, hit - hit_prev)))
+    hit_prev = hit
+    out = draw_caption(out, amp if amp > 0.3 else 0.0, k)
+    if mo is not None:
         # soft drop shadow on the UI for depth
         sh = cv2.GaussianBlur(np.roll(np.roll(mo, 18, 0), 10, 1), (0, 0), 14) * 0.28
         sh[:POST_Y + POST_H] = 0

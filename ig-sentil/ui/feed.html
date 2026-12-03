@@ -11,7 +11,9 @@
   body { font-family: Inter, sans-serif; color: var(--ink); background: #fff; position: relative; }
   body.top { background: transparent; }
   body.top .bg { display: none; }
-  body.bgonly .nav { display: none; }
+  body.bgonly .nav, body.bgonly .caption { visibility: hidden; }
+  body.caponly { background: transparent; }
+  body.caponly .nav, body.caponly .bg > :not(.caption) { visibility: hidden; }
   .abs { position: absolute; }
   svg { display: block; }
 
