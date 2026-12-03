@@ -88,3 +88,17 @@ npm install
 cp <original clip>.mp4 public/source.mp4    # not committed; trimmed to 0–73.5s is enough
 npm run render -- --browser-executable=<chrome-headless-shell>
 ```
+
+## IG sentil: tangan nembus post (Reels 1080×1920, 11.8s)
+
+`ig-sentil/ig-sentil.mp4` places a portrait clip inside an Instagram-style feed. The clip is cropped to a 16:9 landscape post. When the hand flicks down, only the hand and forearm break out past the post's bottom edge and over the like row and caption. The body stays inside the post.
+
+- `ui/feed.html` is the feed UI, rendered to PNG layers by `scripts/render_ui.mjs`. The nav pill sits on a separate top layer, so the hand passes under it.
+- `scripts/composite.py` builds the hand mask from skin colour. It keeps the single component that crosses the post edge and only uses it during the flick (frames 100–290). It also adds a soft drop shadow.
+
+```sh
+cd ig-sentil
+ffmpeg -i <clip>.mov frames/%04d.png && ffmpeg -i <clip>.mov -vn audio.wav   # clip not committed
+node scripts/render_ui.mjs            # set PLAYWRIGHT=<path to playwright> if not resolvable
+python3 scripts/composite.py frames audio.wav ig-sentil.mp4
+```
