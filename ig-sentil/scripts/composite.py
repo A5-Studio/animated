@@ -74,7 +74,7 @@ ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fm
     "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
 
 prev = None
-amp, hit_prev = 0.0, 0.0
+amp, touched = 0.0, False
 for k, f in enumerate(files):
     im = cv2.imread(f)
     out = bg.astype(np.float32)
@@ -96,9 +96,12 @@ for k, f in enumerate(files):
         mo[EDGE + OFF:] = m[EDGE:EDGE + n]
         so[EDGE + OFF:] = im[EDGE:EDGE + n]
         hit = float(mo[CAP_Y0:CAP_Y1].sum())
-    # shake envelope: kicked by how fast the hand pushes into the caption, then decays
-    amp = min(14.0, max(amp * 0.8, 0.045 * max(0.0, hit - hit_prev)))
-    hit_prev = hit
+    # shake once: the first frame the fingertip touches the caption kicks it, then it decays.
+    # later contacts do nothing.
+    if not touched and hit > 40:
+        touched, amp = True, 12.0
+    else:
+        amp *= 0.82
     out = draw_caption(out, amp if amp > 0.3 else 0.0, k)
     if mo is not None:
         # soft drop shadow on the UI for depth

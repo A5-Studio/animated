@@ -95,6 +95,7 @@ npm run render -- --browser-executable=<chrome-headless-shell>
 
 - `ui/feed.html` is the feed UI, rendered to PNG layers by `scripts/render_ui.mjs`. The nav pill sits on a separate top layer, so the hand passes under it.
 - `scripts/composite.py` builds the hand mask from skin colour. It keeps the single component that crosses the post edge and only uses it during the flick (frames 100–290). It also adds a soft drop shadow.
+- The caption line is its own layer (`build/ui_caption.png`). It shakes once, with a damped jitter, on the first frame the fingertip touches it (≈4.6s). Later contacts leave it still.
 
 ```sh
 cd ig-sentil
