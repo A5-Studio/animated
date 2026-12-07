@@ -88,3 +88,19 @@ npm install
 cp <original clip>.mp4 public/source.mp4    # not committed; trimmed to 0–73.5s is enough
 npm run render -- --browser-executable=<chrome-headless-shell>
 ```
+
+## False Expertise (opini, Remotion, Reels 1080×1920, 48.5s)
+
+`false-expertise/false-expertise.mp4` joins the 7 clips `01_…07_False Expertise.MOV` in file-name order. It follows the "Hari Guru" opinion style: red pill tags, white/yellow outlined headlines, and yellow caption boxes.
+
+- **Cut**: dead air is removed using silence detection at -35 dB, and the first take of "Sejajar sama…" in clip 01 is dropped. Speech is sped up to 1/0.7×. See `scripts/cut.py`; the result is in `scripts/edl.json`.
+- **Audio**: high-pass, light denoise, EQ and compression, then a two-pass loudnorm. The final mix is **-14 LUFS**, peaking at -3 dBTP. See `scripts/master.py`.
+- **Animations**: the footage stays behind a dark blur while the animation plays in front. Everything is inside the Reels/TikTok safe zone, x 80–940 and y 250–1480 (`SAFE` in `src/theme.ts`; set `SHOW_SAFE` in `src/Video.tsx` to draw it).
+
+```sh
+cd false-expertise
+npm install
+python3 scripts/cut.py && python3 scripts/master.py cut_raw.mov public/source.mp4 voice   # from a folder with src/01.mov…07.mov, wav/, words.json
+npm run render -- --browser-executable=<chrome-headless-shell>
+python3 scripts/master.py false-expertise.mp4 final.mp4                                  # final mix to -14 LUFS
+```
