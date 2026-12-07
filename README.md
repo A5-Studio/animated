@@ -102,5 +102,6 @@ cd false-expertise
 npm install
 python3 scripts/cut.py && python3 scripts/master.py cut_raw.mov public/source.mp4 voice   # from a folder with src/01.mov…07.mov, wav/, words.json
 npm run render -- --browser-executable=<chrome-headless-shell>
+npx remotion still Thumbnail thumbnail.jpg --image-format=jpeg --browser-executable=<chrome-headless-shell>   # cover, src/Thumbnail.tsx
 python3 scripts/master.py false-expertise.mp4 final.mp4                                  # final mix to -14 LUFS
 ```
