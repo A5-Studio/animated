@@ -1,5 +1,5 @@
 import json,subprocess,re
-SP=1/0.7
+SP=1.07
 PRE,POST=0.10,0.14
 words=json.load(open('words.json'))
 clips=['01','02','03','04','05','06','07']
