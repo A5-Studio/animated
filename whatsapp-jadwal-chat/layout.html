@@ -1,22 +1,46 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><style>
-/* Reels safe zone (1080x1920): keep content inside y 250–1570 (bottom 350px kept clear), x 120–960 */
-:root{--bg:#F5F0E8;--red:#C8461F;--ink:#141414}
+/* Reels safe zone (1080x1920): content inside y 250–1570, x 120–960.
+   Modes: (none)=background+text, #mask=screen mask, #frame=phone mockup+subtitle (transparent), #g=guide preview */
+:root{--bg:#F5F0E8;--red:#C8461F;--ink:#141414;--rim:#6E5A6C}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;background:var(--bg);font-family:'Inter Display','Inter',sans-serif;overflow:hidden;position:relative}
-body.mask{background:#000}
-body.mask .text,body.mask .guide{display:none}
-.t1{position:absolute;top:302px;left:0;right:0;text-align:center;font-weight:900;font-size:68px;letter-spacing:-1.5px;color:var(--ink);line-height:1;white-space:nowrap}
-.t2{position:absolute;top:380px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-weight:900;font-size:60px;letter-spacing:-1px;line-height:1;padding:14px 26px 16px;white-space:nowrap}
-.frame{position:absolute;left:314px;top:492px;width:452px;height:978px;border-radius:36px;background:#fff;box-shadow:0 20px 50px rgba(80,50,20,.22),0 0 0 8px #fff}
-body.mask .frame{box-shadow:none}
-.sub{position:absolute;top:1490px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:800;font-size:44px;letter-spacing:-.5px;line-height:1;padding:16px 36px 18px;border-radius:999px;white-space:nowrap}
-.handle{position:absolute;top:252px;left:0;right:0;text-align:center;font-weight:700;font-size:34px;color:#6b6460;letter-spacing:.2px}
-.guide{display:none;position:absolute;left:120px;top:250px;width:840px;height:1320px;outline:3px dashed #0a0}
-body.g .guide{display:block}
+.handle{position:absolute;top:250px;left:0;right:0;text-align:center;font-weight:700;font-size:32px;color:#6b6460}
+.t1{position:absolute;top:290px;left:0;right:0;text-align:center;font-weight:900;font-size:66px;letter-spacing:-1.5px;color:var(--ink);line-height:1;white-space:nowrap}
+.t2{position:absolute;top:364px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-weight:900;font-size:58px;letter-spacing:-1px;line-height:1;padding:13px 26px 15px;white-space:nowrap}
+/* phone: 522x1080 outer, screen 480x1038 at (300,487) */
+.phone{position:absolute;left:279px;top:466px;width:522px;height:1080px;border-radius:76px}
+.shadow{box-shadow:0 30px 60px rgba(60,40,30,.28)}
+.body{background:linear-gradient(90deg,#8a7388,#5d4a5b 8%,#6e5a6c 50%,#5d4a5b 92%,#8a7388);padding:5px}
+.bezel{width:100%;height:100%;border-radius:71px;background:#1d1b1c;padding:16px;
+  -webkit-mask:radial-gradient(#000,#000);}
+.hole{position:absolute;left:21px;top:21px;width:480px;height:1038px;border-radius:56px;box-shadow:0 0 0 400px #1d1b1c}
+.bezel{overflow:hidden;position:relative;background:transparent}
+.island{position:absolute;left:50%;top:36px;transform:translateX(-50%);width:128px;height:36px;border-radius:18px;background:#000}
+.island::after{content:'';position:absolute;right:16px;top:11px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#2b3a6a,#0b0d18)}
+.btn{position:absolute;width:6px;border-radius:3px;background:#5d4a5b}
+.screen{position:absolute;left:300px;top:487px;width:480px;height:1038px;border-radius:56px;background:#fff}
+.sub{position:absolute;top:1494px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:800;font-size:44px;letter-spacing:-.5px;line-height:1;padding:16px 36px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.guide{position:absolute;left:120px;top:250px;width:840px;height:1320px;outline:3px dashed #0a0}
+.m,.f,.g{display:none}
+body.mask{background:#000} body.mask>*{display:none} body.mask .screen{display:block}
+body.frame{background:transparent} body.frame>*{display:none} body.frame .f{display:block}
+body.g .f,body.g .g{display:block}
 </style></head><body>
-<div class="text"><div class="handle">@faqihpedia</div><div class="t1">WHATSAPP SEKARANG</div><div class="t2">BISA JADWALKAN CHAT</div>
-<div class="sub">Sudah Dapat Fiturnya?</div></div>
-<div class="frame"></div><div class="guide"></div>
-<script>if(location.hash=='#mask')document.body.classList.add('mask');if(location.hash=='#g')document.body.classList.add('g')</script>
+<div class="handle">@faqihpedia</div><div class="t1">WHATSAPP SEKARANG</div><div class="t2">BISA JADWALKAN CHAT</div>
+<div class="phone shadow" style="background:#1d1b1c"></div>
+<div class="screen m"></div>
+<svg class="f" style="position:absolute;left:279px;top:466px" width="522" height="1080" viewBox="0 0 522 1080">
+ <defs><linearGradient id="rim" x1="0" x2="1"><stop offset="0" stop-color="#8a7388"/><stop offset=".08" stop-color="#5d4a5b"/><stop offset=".5" stop-color="#6e5a6c"/><stop offset=".92" stop-color="#5d4a5b"/><stop offset="1" stop-color="#8a7388"/></linearGradient>
+ <mask id="cut"><rect width="522" height="1080" fill="#fff"/><rect x="21" y="21" width="480" height="1038" rx="56" fill="#000"/></mask></defs>
+ <g mask="url(#cut)"><rect width="522" height="1080" rx="76" fill="url(#rim)"/><rect x="5" y="5" width="512" height="1070" rx="71" fill="#1d1b1c"/></g>
+ <rect x="197" y="36" width="128" height="36" rx="18" fill="#000"/><circle cx="302" cy="54" r="7" fill="#1f2b52"/>
+</svg></div>
+<div class="f btn" style="left:274px;top:640px;height:44px"></div>
+<div class="f btn" style="left:274px;top:716px;height:84px"></div>
+<div class="f btn" style="left:274px;top:816px;height:84px"></div>
+<div class="f btn" style="left:800px;top:740px;height:130px"></div>
+<div class="f sub">Sudah Dapat Fiturnya?</div>
+<div class="g guide"></div>
+<script>const h=location.hash.slice(1);if(h){document.body.classList.add(h);document.documentElement.style.background=h=='frame'?'transparent':''}</script>
 </body></html>
