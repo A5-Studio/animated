@@ -11,7 +11,7 @@ import { BODY, BORDER, BUMPER_AT, C, CUTS, END_CARD, HEAD, LAYOUT, MORPH, Mode, 
 /* ------------------------------------------------------------------ */
 const SRC_W = 1080; // source video is 1080x1920
 const SRC_H = 1920;
-const FACE = { x: 540, y: 780 }; // head centre in the source (hair top ~540, chin ~1000)
+const FACE = { x: 540, y: 900 }; // head centre in the source (hair top ~480, chin ~1380)
 
 type G = {
   vx: number; vy: number; vw: number; vh: number; vr: number; vb: number; // video box
@@ -25,8 +25,8 @@ const GEOM: Record<Mode, G> = {
   full: { vx: 0, vy: 0, vw: 1080, vh: 1920, vr: 0, vb: 0, sy: 0, scx: SAFE_CX, scy: -640, ss: 0.72, full: 1, split: 0, anim: 0 },
   // split: stage and a head-and-shoulders card share one width (760px, centred); the card is always
   // filled with video, and the caption sits under the card (allowed to dip a little below SAFE.bottom)
-  split: { vx: 540 - 340, vy: 850, vw: 680, vh: 480, vr: 28, vb: BORDER, sy: 430, scx: 540, scy: 285 + 273, ss: 0.62, full: 0, split: 1, anim: 0 },
-  anim: { vx: 540 - 340, vy: 2080, vw: 680, vh: 480, vr: 28, vb: BORDER, sy: 430, scx: SAFE_CX, scy: 385 + 387, ss: 0.88, full: 0, split: 0, anim: 1 },
+  split: { vx: 540 - 240, vy: 808, vw: 480, vh: 540, vr: 28, vb: BORDER, sy: 360, scx: 540, scy: 285 + 255, ss: 0.58, full: 0, split: 1, anim: 0 },
+  anim: { vx: 540 - 240, vy: 2080, vw: 480, vh: 540, vr: 28, vb: BORDER, sy: 360, scx: SAFE_CX, scy: 385 + 387, ss: 0.88, full: 0, split: 0, anim: 1 },
 };
 
 const morphT = (f: number, start: number) =>
@@ -142,7 +142,7 @@ const Captions: React.FC<{ f: number; g: G }> = ({ f, g }) => {
   // same spot in every layout: just above SAFE.bottom (on the chest in split, below the chin)
   // full/anim: just above SAFE.bottom. split: right under the video card
   // every layout keeps the caption inside SAFE: on the chest in full, under the card in split
-  const y = g.full * (SAFE.bottom - 78) + g.anim * (SAFE.bottom - 78) + g.split * 1410;
+  const y = g.full * (SAFE.bottom - 78) + g.anim * (SAFE.bottom - 78) + g.split * 1426;
   const x = (g.full + g.anim) * SAFE_CX + g.split * 540;
   const w = SAFE.right - SAFE.left - 40;
   const fs = 44;
@@ -183,64 +183,64 @@ const FullStickers: React.FC<{ f: number; o: number }> = ({ f, o }) => {
   return (
     <div style={{ position: 'absolute', inset: 0, opacity: o }}>
       {/* TRIMS fixed opening line */}
-      {gone(0, 5.4) && (
-        <At x={SAFE_CX} y={402} s={P(0.1, 200) * out(5.4)} r={-1}>
+      {gone(0, 5.333) && (
+        <At x={SAFE_CX} y={402} s={P(0.1, 200) * out(5.333)} r={-1}>
           <Box bg={C.white} pad="10px 24px" radius={14} sh={7} style={{ fontFamily: BODY, fontWeight: 700, fontSize: 36, whiteSpace: 'nowrap' }}>
             Bahan obrolan makan siang hari ini…
           </Box>
         </At>
       )}
       {/* hook: error = bug? then the moth next to the face */}
-      {gone(2.9, 5.45) && (
-        <At x={SAFE_CX} y={515} s={P(3.0, 200) * out(5.45)} r={-3}>
+      {gone(2.9, 5.433) && (
+        <At x={SAFE_CX} y={515} s={P(3, 200) * out(5.433)} r={-3}>
           <Box bg={C.yellow} pad="8px 26px" style={{ fontFamily: HEAD, fontSize: 60, whiteSpace: 'nowrap' }}>ERROR = BUG?</Box>
         </At>
       )}
-      {gone(5.5, 7.8) && (
-        <At x={SAFE_CX} y={430} s={P(5.6, 200)} r={-3}>
+      {gone(5.483, 7.733) && (
+        <At x={SAFE_CX} y={430} s={P(5.583, 200)} r={-3}>
           <Sticker bg={C.orange} size={50}>Beneran ada serangga?</Sticker>
         </At>
       )}
-      {gone(6.3, 7.8) && (
-        <At x={850} y={740} s={P(6.4)} r={8}>
+      {gone(6.283, 7.733) && (
+        <At x={850} y={740} s={P(6.383)} r={8}>
           <Moth size={170} flap={f * 0.5} />
         </At>
       )}
       {/* after the bumper */}
-      {gone(8.4, 11.6) && (
-        <At x={330} y={440} s={P(8.5) * out(11.6)} r={-4}>
+      {gone(8.383, 11.597) && (
+        <At x={330} y={440} s={P(8.483) * out(11.597)} r={-4}>
           <Sticker bg={C.yellow} size={50}>Iya…</Sticker>
         </At>
       )}
-      {gone(9.3, 11.6) && (
-        <At x={680} y={530} s={P(9.4) * out(11.6)} r={4}>
+      {gone(9.283, 11.597) && (
+        <At x={680} y={530} s={P(9.383) * out(11.597)} r={4}>
           <Sticker bg={C.white} size={50}>Tapi juga nggak!</Sticker>
         </At>
       )}
       {/* the joke */}
-      {gone(118.6, 120.1) && (
-        <At x={SAFE_CX} y={440} s={P(118.7) * out(120.1)} r={-3}>
+      {gone(118.57, 120.067) && (
+        <At x={SAFE_CX} y={440} s={P(118.67) * out(120.067)} r={-3}>
           <Sticker bg={C.white} size={52}>Lagi bercanda 😄</Sticker>
         </At>
       )}
-      {gone(120.4, 123.7) && (
-        <At x={SAFE_CX} y={470} s={P(120.88, 200) * out(123.7)} r={-4}>
+      {gone(120.367, 123.657) && (
+        <At x={SAFE_CX} y={470} s={P(120.847, 200) * out(123.657)} r={-4}>
           <Burst size={360} color={C.yellow} rot={f * 0.6}>
             <span style={{ fontSize: 44, lineHeight: 1.1, textAlign: 'center' }}>BUG<br />BENERAN!</span>
           </Burst>
         </At>
       )}
       {/* outro: like, share, follow, trims */}
-      {gone(134.3, 137.8) && (
-        <At x={SAFE_CX} y={475} s={P(134.4) * out(137.8)} r={-2}>
+      {gone(134.253, 137.753) && (
+        <At x={SAFE_CX} y={475} s={P(134.353) * out(137.753)} r={-2}>
           <Box bg={C.white} pad="12px 30px" style={{ display: 'flex', alignItems: 'center', gap: 18, fontFamily: HEAD, fontSize: 46, whiteSpace: 'nowrap' }}>
-            <span style={{ transform: `scale(${1 + 0.15 * Math.max(0, Math.sin((f - s(134.6)) * 0.35))})`, display: 'flex' }}><Heart /></span>
+            <span style={{ transform: `scale(${1 + 0.15 * Math.max(0, Math.sin((f - s(134.553)) * 0.35))})`, display: 'flex' }}><Heart /></span>
             LIKE · SHARE · FOLLOW
           </Box>
         </At>
       )}
-      {f >= s(137.84) && (
-        <At x={SAFE_CX} y={520} s={P(137.9, 200)} r={-6}>
+      {f >= s(137.793) && (
+        <At x={SAFE_CX} y={520} s={P(137.853, 200)} r={-6}>
           <Burst size={460} color={C.yellow} rot={f * 0.8}>
             <span style={{ fontSize: 66 }}>TRIMS!</span>
           </Burst>
@@ -330,7 +330,7 @@ export const TrimsBug: React.FC = () => {
       <Stage g={g} f={f} />
       <Captions f={f} g={g} />
       <FullStickers f={f} o={g.full} />
-      <SegmentBadge f={f} o={(1 - g.split) * (1 - lin(f, s(137.8), s(137.8) + 6))} />
+      <SegmentBadge f={f} o={(1 - g.split) * (1 - lin(f, s(137.753), s(137.753) + 6))} />
       <Swipe f={f} />
       <EndCard f={f} />
       <Music />
