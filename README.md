@@ -88,3 +88,22 @@ npm install
 cp <original clip>.mp4 public/source.mp4    # not committed; trimmed to 0–73.5s is enough
 npm run render -- --browser-executable=<chrome-headless-shell>
 ```
+
+## Dictate setelah punya anak (Remotion, Reels 1080×1920, 51.8s)
+
+`dictate-anak/dictate-anak.mp4` is built from 12 phone clips (`IMG_5915…5930.MOV`). It uses the "Hari Guru" format from `false-expertise`: red pill tags, outlined headlines, and animations over blurred footage. The captions are CapCut style: 1–3 words at a time, white with a black outline, and the word being spoken turns yellow.
+
+- **Cut** (`scripts/cut.py`): the false starts and retakes are dropped (5915, 5916, 5917, 5918, 5923). Dead air is cut with a 50 ms loudness envelope, because the outdoor noise defeats `silencedetect`. Speech is sped up to 1.07×, as in `false-expertise`. 87s of clips become 51.8s.
+- **Baby censor** (`src/baby.ts`): a sticker covers the baby's face. Its position is hand-placed every 0.5s and checked against an overlay, and it never interpolates across a cut. While the baby stares at their dad ("dia suka bingung… ngapain sih?") the sticker switches to a confused face, with "?" marks.
+- **Mic / sound wave**: the mic button, dictation pill and wave bars move with the real voice level (`scripts/level.py` → `src/level.json`).
+
+```sh
+cd dictate-anak
+npm install
+# work/raw/IMG_*.MOV (clips), work/wav/IMG_*.wav (16 kHz mono), scripts/words.json (faster-whisper words)
+python3 scripts/cut.py && python3 scripts/master.py cut_raw.mov public/source.mp4 voice
+python3 scripts/level.py
+npm run render -- --browser-executable=<chrome-headless-shell>
+python3 scripts/master.py dictate-anak.mp4 final.mp4     # final mix to -14 LUFS
+npx remotion still Thumbnail thumbnail.jpg --image-format=jpeg --browser-executable=<chrome-headless-shell>
+```
