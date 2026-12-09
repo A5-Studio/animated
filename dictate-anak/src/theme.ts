@@ -3,12 +3,37 @@ import { staticFile } from 'remotion';
 
 export const FPS = 30;
 
-// public/source.mp4: 7 good takes (IMG_5919…5930), dead air cut, sped up 1.07x,
-// voice cleaned and normalized. All cue times are seconds on this cut
-// (scripts/edl.json has the cut and the word timings).
-export const s = (sec: number) => Math.round(sec * FPS);
+// public/source.mp4: 7 good takes (IMG_5919…5930), dead air cut, normal speed,
+// voice cleaned and normalized (scripts/edl.json has the cut and word timings).
+//
+// Cue times in this project are "script seconds": seconds on the first cut,
+// which was sped up 1.07x. s() maps them onto the current cut segment by
+// segment (same cuts, only the speed differs). Rows: [script second, current
+// second] where each cut segment starts.
+const SCRIPT_SPEED = 1.07;
+const SEGS: [number, number][] = [
+  [0, 0], [6.2333, 6.6667], [10.4333, 11.1667], [16.9333, 18.1333], [20.7333, 22.2],
+  [23.2333, 24.8667], [34.4, 36.8], [39.1667, 41.9], [46.3333, 49.5667], [49.4667, 52.9333],
+];
 
-export const TOTAL = 1553; // 51.77s
+/** script seconds -> seconds on the current cut */
+export const cur = (sec: number) => {
+  let i = 0;
+  while (i + 1 < SEGS.length && sec >= SEGS[i + 1][0]) i++;
+  return SEGS[i][1] + (sec - SEGS[i][0]) * SCRIPT_SPEED;
+};
+
+/** seconds on the current cut -> script seconds */
+export const script = (sec: number) => {
+  let i = 0;
+  while (i + 1 < SEGS.length && sec >= SEGS[i + 1][1]) i++;
+  return SEGS[i][0] + (sec - SEGS[i][1]) / SCRIPT_SPEED;
+};
+
+/** script seconds -> frames on the current cut */
+export const s = (sec: number) => Math.round(cur(sec) * FPS);
+
+export const TOTAL = 1662; // 55.4s
 
 // "Hari Guru" opinion style: heavy sans, white/yellow outlined headlines,
 // red pill tags, yellow boxes with black text.

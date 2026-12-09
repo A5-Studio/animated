@@ -14,7 +14,7 @@ const TITLE_Y = 320;
 /** pop in at t (seconds) */
 const P = (f: number, t: number, k = 200) => pop(f, s(t), k);
 
-const Title: React.FC<{ f: number; t: number; a: string; b?: string; size?: number }> = ({ f, t, a, b, size = 78 }) => (
+const Title: React.FC<{ f: number; t: number; a: string; b?: string; size?: number }> = ({ f, t, a, b, size = 62 }) => (
   <>
     <At x={CX} y={TITLE_Y} s={P(f, t)}>
       <Headline size={size}>{a}</Headline>
@@ -41,10 +41,10 @@ const SceneDictate: React.FC<F> = ({ f }) => {
   return (
     <>
       <At x={CX} y={TITLE_Y - 10} s={P(f, 4.25)} r={-2}>
-        <Tag size={40}>Fitur favoritku</Tag>
+        <Tag size={34}>Fitur favoritku</Tag>
       </At>
-      <At x={CX} y={TITLE_Y + 110} s={P(f, 4.65, 240)}>
-        <Headline size={120} color={C.yellow}>Dictate</Headline>
+      <At x={CX} y={TITLE_Y + 95} s={P(f, 4.65, 240)}>
+        <Headline size={96} color={C.yellow}>Dictate</Headline>
       </At>
       <At x={CX} y={680 - 60 * conv} s={P(f, 4.4) * (1 - 0.3 * conv)}>
         <MicButton f={f} size={230} />
@@ -107,7 +107,7 @@ const SceneScreenTime: React.FC<F> = ({ f }) => {
         </div>
       </At>
       <At x={CX + 230} y={1010} s={P(f, 9.2)} r={3}>
-        <Tag bg={C.white} color={C.ink} size={34}>Dekat anak</Tag>
+        <Tag bg={C.white} color={C.ink} size={30}>Dekat anak</Tag>
       </At>
     </>
   );
@@ -139,7 +139,7 @@ const SceneTyping: React.FC<F> = ({ f }) => {
         </div>
       </At>
       <At x={CX - 230} y={880} s={P(f, 19.42, 260)} r={-10}>
-        <Tag size={54}>Ribet</Tag>
+        <Tag size={46}>Ribet</Tag>
       </At>
       <At x={CX + 230} y={870} s={P(f, 19.95, 260)} r={6}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -148,7 +148,7 @@ const SceneTyping: React.FC<F> = ({ f }) => {
             <path d={`M50 50 L${50 + 28 * Math.sin(f / 4)} ${50 - 28 * Math.cos(f / 4)}`} stroke={C.red} strokeWidth="8" strokeLinecap="round" />
             <path d="M50 50 V28" stroke={C.ink} strokeWidth="8" strokeLinecap="round" />
           </svg>
-          <Tag bg={C.yellow} color={C.ink} size={42}>Makan waktu</Tag>
+          <Tag bg={C.yellow} color={C.ink} size={36}>Makan waktu</Tag>
         </div>
       </At>
     </>
@@ -190,7 +190,7 @@ const SceneClaude: React.FC<F> = ({ f }) => (
       </Card>
     </At>
     <At x={CX + 250} y={1020} s={P(f, 28.65, 260)} r={-6}>
-      <Tag bg={C.green} color={C.ink} size={46}>Makin cepat!</Tag>
+      <Tag bg={C.green} color={C.ink} size={38}>Makin cepat!</Tag>
     </At>
   </>
 );

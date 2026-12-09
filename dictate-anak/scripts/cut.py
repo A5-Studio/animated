@@ -1,4 +1,4 @@
-"""Pick the good takes, cut dead air, speed up 1.07x, write cut_raw.mov + scripts/edl.json.
+"""Pick the good takes, cut dead air (normal speed), write cut_raw.mov + scripts/edl.json.
 
 Run from dictate-anak/ with work/raw/IMG_*.MOV, work/wav/IMG_*.wav (16 kHz mono) and
 scripts/words.json (faster-whisper word timestamps per clip).
@@ -9,7 +9,7 @@ speech is found from a 50 ms RMS envelope instead (on = 6 dB above the clip's
 import json, os, subprocess, wave
 import numpy as np
 
-SP = 1.07
+SP = 1.0
 H, GAP, PRE, POST, MERGE = 0.05, 0.40, 0.10, 0.16, 0.25
 # Takes used, in order. Dropped: 5915/5917/5918 (false starts of the opening line),
 # 5916 (full opening take, 5919 is cleaner and ends on "Text."), 5923 ("Makanya fitur…", cut off).

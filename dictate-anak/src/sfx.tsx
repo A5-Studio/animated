@@ -11,7 +11,6 @@ type Kind = 'pop' | 'whoosh' | 'thud' | 'ding' | 'tick';
 const VOL: Record<Kind, number> = { pop: 0.06, whoosh: 0.08, thud: 0.1, ding: 0.06, tick: 0.03 };
 
 const POPS = [
-  0.07, 0.17, 0.3, // hook
   4.4, 4.65, 5.2, 5.84, // dictate, voice -> text
   6.7, 9.0, // phone, baby
   11.6, 14.06, 15.03, 16.4, // prompt tags

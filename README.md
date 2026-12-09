@@ -89,12 +89,13 @@ cp <original clip>.mp4 public/source.mp4    # not committed; trimmed to 0–73.5
 npm run render -- --browser-executable=<chrome-headless-shell>
 ```
 
-## Dictate setelah punya anak (Remotion, Reels 1080×1920, 51.8s)
+## Dictate setelah punya anak (Remotion, Reels 1080×1920, 55.4s)
 
-`dictate-anak/dictate-anak.mp4` is built from 12 phone clips (`IMG_5915…5930.MOV`). It uses the "Hari Guru" format from `false-expertise`: red pill tags, outlined headlines, and animations over blurred footage. The captions are CapCut style: 1–3 words at a time, white with a black outline, and the word being spoken turns yellow.
+`dictate-anak/dictate-anak.mp4` is built from 12 phone clips (`IMG_5915…5930.MOV`). It uses the "Hari Guru" format from `false-expertise`: red pill tags, outlined headlines, and animations over blurred footage. There is no title card at the start; the title is on the thumbnail only. The captions are CapCut style: 1–3 words at a time, white with a black outline, and the word being spoken turns yellow.
 
-- **Cut** (`scripts/cut.py`): the false starts and retakes are dropped (5915, 5916, 5917, 5918, 5923). Dead air is cut with a 50 ms loudness envelope, because the outdoor noise defeats `silencedetect`. Speech is sped up to 1.07×, as in `false-expertise`. 87s of clips become 51.8s.
+- **Cut** (`scripts/cut.py`): the false starts and retakes are dropped (5915, 5916, 5917, 5918, 5923). Dead air is cut with a 50 ms loudness envelope, because the outdoor noise defeats `silencedetect`. Speech plays at normal speed. 87s of clips become 55.4s. Cue times are written in "script seconds" (the first cut, at 1.07×) and remapped by `s()` in `src/theme.ts`.
 - **Baby censor** (`src/baby.ts`): a sticker covers the baby's face. Its position is hand-placed every 0.5s and checked against an overlay, and it never interpolates across a cut. While the baby stares at their dad ("dia suka bingung… ngapain sih?") the sticker switches to a confused face, with "?" marks.
+- **Captions dodge the sticker**: the caption line sits above the sticker when there is room (down to the dad's chin) and below it otherwise. It glides within one side and jumps when it switches, so it never slides across the sticker (`capY` in `src/Video.tsx`).
 - **Mic / sound wave**: the mic button, dictation pill and wave bars move with the real voice level (`scripts/level.py` → `src/level.json`).
 
 ```sh

@@ -5,7 +5,7 @@ import { CONFUSED, babyAt } from './baby';
 import { At, BabySticker, DictatePill, Headline, SoundWave, Tag, lin, pop } from './components';
 import { SCENES } from './scenes';
 import { Sfx } from './sfx';
-import { C, CAP_Y, CX, FONT, FPS, LAYOUT, MORPH, SAFE, TOTAL, s } from './theme';
+import { C, CAP_Y, CX, FONT, FPS, LAYOUT, MORPH, SAFE, TOTAL, s, script } from './theme';
 
 /** 0 = full footage, 1 = dark blurred footage behind an animation */
 const animWeight = (f: number) => {
@@ -28,7 +28,7 @@ const animWeight = (f: number) => {
 const BABY_SIZE = 500;
 const Baby: React.FC<{ f: number }> = ({ f }) => {
   const sec = f / FPS;
-  const { x, y } = babyAt(sec);
+  const { x, y } = babyAt(script(sec));
   const inC = f >= s(CONFUSED[0]) && f < s(CONFUSED[1]);
   // squash-and-swap when the mood changes
   const edge = Math.min(Math.abs(f - s(CONFUSED[0])), Math.abs(f - s(CONFUSED[1])));
@@ -44,9 +44,9 @@ const Baby: React.FC<{ f: number }> = ({ f }) => {
 /** "?" marks popping around the confused baby */
 const Huh: React.FC<{ f: number }> = ({ f }) => {
   if (f < s(CONFUSED[0]) || f >= s(CONFUSED[1])) return null;
-  const { x, y } = babyAt(f / FPS);
+  const { x, y } = babyAt(script(f / FPS));
   const marks: [number, number, number, number][] = [
-    [41.35, -200, -230, -14], [42.4, 30, -290, 8], [43.65, -250, -60, -20], [45.15, 10, -300, 12],
+    [41.35, -310, -60, -14], [42.4, 200, -200, 8], [43.65, -300, 140, -20], [45.15, 230, 60, 12],
   ];
   return (
     <>
@@ -56,7 +56,7 @@ const Huh: React.FC<{ f: number }> = ({ f }) => {
         const bob = Math.sin((f - s(t)) / 6 + i) * 6;
         return (
           <At key={i} x={Math.min(SAFE.right - 40, x + dx)} y={Math.max(SAFE.top + 40, y + dy + bob)} s={p} r={r}>
-            <Headline size={130} color={i % 2 ? C.white : C.yellow}>?</Headline>
+            <Headline size={100} color={i % 2 ? C.white : C.yellow}>?</Headline>
           </At>
         );
       })}
@@ -99,26 +99,8 @@ const Stage: React.FC<{ f: number; w: number }> = ({ f, w }) => (
 );
 
 /* ------------------------------------------------------------------ */
-/* hook title + stickers over the full-frame footage                   */
+/* stickers over the full-frame footage                                */
 /* ------------------------------------------------------------------ */
-const Hook: React.FC<{ f: number; o: number }> = ({ f, o }) => {
-  const out = lin(f, s(3.95), s(4.25));
-  if (out >= 1) return null;
-  return (
-    <AbsoluteFill style={{ opacity: o * (1 - out) }}>
-      <At x={CX} y={300} s={pop(f, 2)} r={-2}>
-        <Tag size={40}>Setelah punya anak</Tag>
-      </At>
-      <At x={CX} y={420} s={pop(f, 5)}>
-        <Headline size={104}>Fitur paling</Headline>
-      </At>
-      <At x={CX} y={535} s={pop(f, 9)}>
-        <Headline size={104} color={C.yellow}>aku cari?</Headline>
-      </At>
-    </AbsoluteFill>
-  );
-};
-
 const Eye: React.FC = () => (
   <svg width="60" height="40" viewBox="0 0 60 40" style={{ marginRight: 10, verticalAlign: 'middle' }}>
     <path d="M3 20 Q30 -6 57 20 Q30 46 3 20 Z" fill={C.white} stroke={C.ink} strokeWidth="5" />
@@ -129,21 +111,21 @@ const Eye: React.FC = () => (
 type Pop = { a: number; b: number; x: number; y: number; r: number; node: (f: number) => React.ReactNode };
 const POPS: Pop[] = [
   // prompt panjang, deskriptif, detail
-  { a: 11.6, b: 16.85, x: CX, y: 310, r: -3, node: () => <Tag size={44}>Prompt ke AI</Tag> },
-  { a: 14.06, b: 16.85, x: CX - 250, y: 440, r: -5, node: () => <Tag bg={C.white} color={C.ink} size={38}>Panjang</Tag> },
-  { a: 15.03, b: 16.85, x: CX + 10, y: 455, r: 3, node: () => <Tag bg={C.white} color={C.ink} size={38}>Deskriptif</Tag> },
-  { a: 16.4, b: 16.85, x: CX + 270, y: 440, r: -2, node: () => <Tag bg={C.white} color={C.ink} size={38}>Detail</Tag> },
+  { a: 11.6, b: 16.85, x: CX, y: 310, r: -3, node: () => <Tag size={36}>Prompt ke AI</Tag> },
+  { a: 14.06, b: 16.85, x: CX - 250, y: 440, r: -5, node: () => <Tag bg={C.white} color={C.ink} size={32}>Panjang</Tag> },
+  { a: 15.03, b: 16.85, x: CX + 10, y: 455, r: 3, node: () => <Tag bg={C.white} color={C.ink} size={32}>Deskriptif</Tag> },
+  { a: 16.4, b: 16.85, x: CX + 270, y: 440, r: -2, node: () => <Tag bg={C.white} color={C.ink} size={32}>Detail</Tag> },
   // takut keganggu fokus jagain anak
-  { a: 21.0, b: 23.2, x: CX, y: 320, r: 2, node: () => <Tag bg={C.yellow} color={C.ink} size={44}>Fokus jagain anak</Tag> },
+  { a: 21.0, b: 23.2, x: CX, y: 320, r: 2, node: () => <Tag bg={C.yellow} color={C.ink} size={36}>Fokus jagain anak</Tag> },
   // makanya dictate ngebantu banget
-  { a: 23.5, b: 25.0, x: CX, y: 320, r: 0, node: (f) => <DictatePill f={f} label="Dictate" /> },
-  { a: 24.5, b: 25.0, x: CX, y: 460, r: -3, node: () => <Tag bg={C.green} color={C.ink} size={44}>Ngebantu banget</Tag> },
+  { a: 23.5, b: 25.0, x: CX, y: 320, r: 0, node: (f) => <DictatePill f={f} scale={0.75} label="Dictate" /> },
+  { a: 24.5, b: 25.0, x: CX, y: 460, r: -3, node: () => <Tag bg={C.green} color={C.ink} size={36}>Ngebantu banget</Tag> },
   // menjelaskan semua tanpa teralihkan pandangan
-  { a: 29.3, b: 34.3, x: CX, y: 320, r: 0, node: (f) => <DictatePill f={f} scale={0.9} /> },
-  { a: 32.15, b: 34.3, x: CX, y: 460, r: -2, node: () => <Tag bg={C.yellow} color={C.ink} size={42}><Eye />Mata tetap ke anak</Tag> },
+  { a: 29.3, b: 34.3, x: CX, y: 320, r: 0, node: (f) => <DictatePill f={f} scale={0.7} /> },
+  { a: 32.15, b: 34.3, x: CX, y: 460, r: -2, node: () => <Tag bg={C.yellow} color={C.ink} size={34}><Eye />Mata tetap ke anak</Tag> },
   // tapi kalau aku lagi dictate…
-  { a: 39.25, b: 41.1, x: CX, y: 320, r: 0, node: (f) => <DictatePill f={f} label="Dictate" /> },
-  { a: 43.6, b: 46.25, x: CX, y: 320, r: -2, node: () => <Tag size={42}>Bapak ngomong sama siapa?</Tag> },
+  { a: 39.25, b: 41.1, x: CX, y: 320, r: 0, node: (f) => <DictatePill f={f} scale={0.75} label="Dictate" /> },
+  { a: 43.6, b: 46.25, x: CX, y: 320, r: -2, node: () => <Tag size={34}>Bapak ngomong sama siapa?</Tag> },
 ];
 
 const Pops: React.FC<{ f: number; o: number }> = ({ f, o }) => (
@@ -186,9 +168,9 @@ const Cta: React.FC<{ f: number }> = ({ f }) => {
   return (
     <At x={CX} y={380} s={p} r={-2}>
       <div style={{ position: 'relative' }}>
-        <div style={{ background: C.white, border: `6px solid ${C.ink}`, borderRadius: 34, padding: '24px 36px', boxShadow: `0 10px 0 ${C.ink}`, fontFamily: FONT, fontWeight: 900, fontSize: 50, textTransform: 'uppercase', textAlign: 'center', lineHeight: 1.08 }}>
+        <div style={{ background: C.white, border: `6px solid ${C.ink}`, borderRadius: 34, padding: '24px 36px', boxShadow: `0 10px 0 ${C.ink}`, fontFamily: FONT, fontWeight: 900, fontSize: 40, textTransform: 'uppercase', textAlign: 'center', lineHeight: 1.08 }}>
           Kebiasaan gadget kamu<br />berubah sejak punya bayi?
-          <div style={{ marginTop: 14, fontSize: 42, color: C.red, opacity: showB ? 1 : 0.0 }}>Tulis di komentar{'.'.repeat(dots)}<span style={{ opacity: 0 }}>{'.'.repeat(3 - dots)}</span></div>
+          <div style={{ marginTop: 12, fontSize: 34, color: C.red, opacity: showB ? 1 : 0.0 }}>Tulis di komentar{'.'.repeat(dots)}<span style={{ opacity: 0 }}>{'.'.repeat(3 - dots)}</span></div>
         </div>
         <svg width="80" height="60" viewBox="0 0 80 60" style={{ position: 'absolute', left: 90, bottom: -50 }}>
           <path d="M4 0 L76 0 L14 56 Z" fill={C.white} stroke={C.ink} strokeWidth="6" strokeLinejoin="round" />
@@ -220,7 +202,7 @@ const CHUNKS: W[][] = (() => {
   ws.forEach((w, i) => {
     const prev = cur[cur.length - 1];
     if (prev && (w.clip !== prev.clip || w.a - prev.b > 0.35 || /[,.?!]$/.test(prev.t) || cur.length >= 3 ||
-      cur.map((x) => x.t).join(' ').length + w.t.length > 17)) flush();
+      cur.map((x) => x.t).join(' ').length + w.t.length > 20)) flush();
     cur.push(w);
     if (i === ws.length - 1) flush();
   });
@@ -229,7 +211,32 @@ const CHUNKS: W[][] = (() => {
 
 const clean = (t: string) => t.replace(/[,.]$/, '').toUpperCase();
 
-const Captions: React.FC<{ f: number }> = ({ f }) => {
+/**
+ * Caption line that keeps clear of the baby sticker: above it when there is
+ * room (down to the dad's chin, y >= 820), otherwise
+ * below it. Averaged over +-6 frames so it glides.
+ */
+const R_STICK = BABY_SIZE / 2;
+const stickerY = (k: number) => babyAt(script(Math.max(0, k) / FPS)).y;
+const capMode = (k: number) => (stickerY(k) - R_STICK - 60 >= 820 ? 'above' : 'below');
+const capFor = (k: number, mode: string) => {
+  const y = stickerY(k);
+  return mode === 'above' ? Math.min(CAP_Y, y - R_STICK - 60) : Math.min(SAFE.bottom - 10, y + R_STICK + 60);
+};
+/** smoothed inside one mode; switching above <-> below jumps, so it never slides across the sticker */
+const capY = (f: number, w: number) => {
+  const mode = capMode(f);
+  let sum = 0;
+  let n = 0;
+  for (let k = -6; k <= 6; k++) {
+    if (capMode(f + k) !== mode) continue;
+    sum += capFor(f + k, mode); n++;
+  }
+  const y = sum / n;
+  return y + (CAP_Y - y) * w;
+};
+
+const Captions: React.FC<{ f: number; w: number }> = ({ f, w }) => {
   const sec = f / FPS;
   let i = -1;
   for (let k = 0; k < CHUNKS.length; k++) if (sec >= CHUNKS[k][0].a - 0.05) i = k;
@@ -237,17 +244,17 @@ const Captions: React.FC<{ f: number }> = ({ f }) => {
   const ch = CHUNKS[i];
   const end = Math.min(ch[ch.length - 1].b + 0.45, i + 1 < CHUNKS.length ? CHUNKS[i + 1][0].a - 0.05 : 99);
   if (sec > end) return null;
-  const p = pop(f, s(ch[0].a - 0.05), 380);
+  const p = pop(f, Math.round((ch[0].a - 0.05) * FPS), 380);
   return (
-    <At x={CX} y={CAP_Y} s={0.7 + 0.3 * p}>
-      <div style={{ display: 'flex', gap: 30, whiteSpace: 'nowrap', fontFamily: FONT, fontWeight: 900, fontSize: 84, letterSpacing: -1, lineHeight: 1 }}>
+    <At x={CX} y={capY(f, w)} s={0.7 + 0.3 * p}>
+      <div style={{ display: 'flex', gap: 18, whiteSpace: 'nowrap', fontFamily: FONT, fontWeight: 900, fontSize: 60, letterSpacing: -1, lineHeight: 1 }}>
         {ch.map((w, k) => {
           const on = sec >= w.a - 0.04 && (k === ch.length - 1 || sec < ch[k + 1].a - 0.04);
-          const wp = on ? pop(f, s(w.a - 0.04), 420) : 0;
+          const wp = on ? pop(f, Math.round((w.a - 0.04) * FPS), 420) : 0;
           return (
             <span key={k} style={{
-              color: on ? C.yellow : C.white, WebkitTextStroke: `16px ${C.ink}`, paintOrder: 'stroke fill',
-              textShadow: `0 7px 0 ${C.ink}`, display: 'inline-block', transform: `scale(${1 + 0.06 * wp}) rotate(${on ? -2 * wp : 0}deg)`,
+              color: on ? C.yellow : C.white, WebkitTextStroke: `11px ${C.ink}`, paintOrder: 'stroke fill',
+              textShadow: `0 5px 0 ${C.ink}`, display: 'inline-block', transform: `scale(${1 + 0.06 * wp}) rotate(${on ? -2 * wp : 0}deg)`,
             }}>{clean(w.t)}</span>
           );
         })}
@@ -269,11 +276,10 @@ export const DictateAnak: React.FC = () => {
         <Footage f={f} w={w} />
         <Huh f={f} />
         <Stage f={f} w={w} />
-        <Hook f={f} o={1 - w} />
         <Pops f={f} o={1 - w} />
         <VoiceWaves f={f} o={1 - w} />
         <Cta f={f} />
-        <Captions f={f} />
+        <Captions f={f} w={w} />
         {SHOW_SAFE && (
           <div style={{ position: 'absolute', left: SAFE.left, top: SAFE.top, width: SAFE.right - SAFE.left, height: SAFE.bottom - SAFE.top, border: '4px dashed #0f0', boxSizing: 'border-box' }} />
         )}
