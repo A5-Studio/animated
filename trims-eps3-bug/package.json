@@ -1,10 +1,10 @@
 {
-  "name": "trims-eps2-claude",
+  "name": "trims-asal-usul-bug",
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render TrimsEps2 trims-eps2-claude.mp4",
-    "still": "remotion still TrimsEps2",
+    "render": "remotion render TrimsBug trims-asal-usul-bug.mp4",
+    "still": "remotion still TrimsBug",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

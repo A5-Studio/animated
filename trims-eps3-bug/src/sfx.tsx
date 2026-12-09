@@ -10,25 +10,25 @@ type Kind = 'pop' | 'whoosh' | 'thud' | 'ding' | 'tick' | 'ting';
 const VOL: Record<Kind, number> = { pop: 0.05, whoosh: 0.07, thud: 0.08, ding: 0.05, tick: 0.025, ting: 0.06 };
 
 const POPS = [
-  0.4, 2.0, 3.9, // hook
-  5.5, 6.8, 7.4, 10.4, // no official statement
-  12.9, 13.4, 15.4, 17.4, // forums
-  19.4, 20.6, 21.5, 23.6, 24.4, // name
-  26.6, 27.4, 29.9, 30.4, 32.6, 33.8, 37.3, // bit
-  39.3, 41.8, 42.4, 45.3, 46.7, 47.8, 48.9, 50.4, // theseus
-  53.0, 54.0, 58.6, 60.6, 62.4, // maze brain
-  68.6, 69.9, 71.2, // on / off
-  76.6, 79.6, 80.4, 82.4, // look it up
-  84.1, 85.3, 86.0, 86.6, 89.6, // same era
-  92.4, 93.0, 95.1, 95.6, // film
-  97.933, 99.033, 99.633, 101.633, 103.333, 107.433, 111.933, 112.933, // bell labs
-  115.333, 116.933, 118.433, 119.633, 121.633, // versus
-  124.533, 126.833, // outro
+  0.1, 3.0, 5.6, 6.4, // hook
+  8.5, 9.4, // iya, tapi juga nggak
+  11.7, 14.0, 15.38, 17.16, 18.6, // date and place
+  21.4, 23.66, 28.4, 28.9, 29.0, 29.1, 29.2, 29.3, 29.4, 30.7, // Mark II, relays
+  32.4, 32.6, 34.3, 36.9, 41.44, 41.7, // jammed, the moth
+  43.38, 45.0, 48.92, 52.58, // log book
+  57.6, 58.4, 60.0, 62.56, 66.42, 68.58, 71.12, // Hopper
+  72.6, 73.88, 75.26, 77.12, 78.18, 78.62, 79.82, // not hers
+  82.8, 84.36, 86.22, 88.2, 90.62, // actual
+  93.44, 95.0, 99.66, 101.28, 104.88, 107.62, 109.12, // Edison
+  110.28, 112.22, 113.38, 114.52, // dictionary
+  118.7, 120.88, // the joke
+  123.7, 125.14, 129.28, 131.22, // origin
+  134.4, // outro
 ];
-const THUDS = [8.0, 112.433, 113.333, 129.933];
-const DINGS = [37.6, 75.1, 96.85];
+const THUDS = [33.6, 77.12, 124.38, 137.9];
+const DINGS = [17.16, 54.48, 91.0];
 // TRIMS rule: a spoon-on-plate "ting" whenever a fact lands
-const TINGS = [19.9, 30.6, 39.3, 46.7, 56.4, 86.0, 95.6, 103.333, 117.633];
+const TINGS = [15.38, 25.16, 40.88, 48.92, 58.62, 94.3, 101.28, 114.52, 129.28];
 
 const CUES: [number, Kind][] = [
   ...LAYOUT.slice(1).filter(([t]) => t !== BUMPER_AT).map(([t]) => [s(t) - 5, 'whoosh'] as [number, Kind]),
@@ -39,8 +39,8 @@ const CUES: [number, Kind][] = [
   // end card: whoosh in, then the closing ting
   [s(END_CARD) - 4, 'whoosh'],
   [s(END_CARD) + 14, 'ting'],
-  // binary typing (scenes.tsx Bit: 34.0s, one digit per 1.4 frames)
-  ...Array.from({ length: 10 }, (_, i) => [s(34.0) + i * 2, 'tick'] as [number, Kind]),
+  // envelope flight Edison -> Puskas
+  [s(97.94), 'whoosh'],
 ];
 
 export const Sfx: React.FC = () => (
