@@ -88,3 +88,20 @@ npm install
 cp <original clip>.mp4 public/source.mp4    # not committed; trimmed to 0–73.5s is enough
 npm run render -- --browser-executable=<chrome-headless-shell>
 ```
+
+## FamFest × Parent Circle: persiapan MPASI (Remotion, Reels 1080×1920, 49.3s)
+
+`famfest-mpasi/famfest-mpasi.mp4` is a 6-scene vlog edit cut to the voiceover. The VO takes are trimmed, their dead air is squeezed out, and the chatter after the last line is dropped (`scripts/build_vo.py`, which also writes word timings to `src/timing.json`). The edit list is `src/edit.json`.
+
+- Captions are CapCut style (`src/Captions.tsx`).
+- Transitions are zoom-blur, whip, flash and slide-up (`KIND` in `src/Video.tsx`).
+- A FamFest poster sits over the opening shot.
+- The screen recording runs only up to the linktree and highlights the top Parents Circle link. Other people's usernames on the IG profile are blurred: see `censor` in `edit.json`.
+
+```sh
+cd famfest-mpasi
+npm install
+python3 scripts/build_vo.py <dir with VO 33..39.m4a>      # needs faster-whisper
+python3 scripts/prep_clips.py <dir with raw footage>      # writes public/clips/ (not committed)
+npm run render -- --browser-executable=<chrome-headless-shell>
+```
