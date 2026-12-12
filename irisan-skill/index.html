@@ -24,8 +24,7 @@
   .top { display: flex; justify-content: space-between; align-items: center; font: 700 30px var(--body); margin-bottom: 56px; }
   .brand { background: var(--ink); color: var(--bg); padding: 10px 22px; border-radius: 999px; }
   .count { border: 5px solid var(--ink); background: var(--white); padding: 6px 20px; border-radius: 999px; }
-  .swipe { position: absolute; right: 88px; bottom: 80px; font: 700 32px var(--body); display: flex; align-items: center; gap: 14px; }
-  .swipe b { display: inline-grid; place-items: center; width: 64px; height: 64px; background: var(--yellow); border: 5px solid var(--ink); border-radius: 50%; box-shadow: 5px 5px 0 var(--ink); font-size: 34px; }
+  .ask { position: absolute; left: 88px; right: 88px; bottom: 72px; text-align: center; font: 400 58px var(--head); }
 
   h1 { font: 400 104px/1.02 var(--head); letter-spacing: -2px; }
   h2 { font: 400 80px/1.05 var(--head); letter-spacing: -1.5px; }
@@ -46,7 +45,7 @@
 
 <!-- 1. COVER -->
 <section class="slide" id="s1">
-  <div class="top"><span class="brand">Faqihpedia</span><span class="count">1/7</span></div>
+  <div class="top"><span class="brand">Faqihpedia</span></div>
   <h1 style="font-size:128px"><span class="hl">Irisan</span><br>Skill-ku</h1>
   <p class="lead" style="margin-top:28px;font-size:46px">Yang bikin skill unik bukan satu keahlian, tapi <b>irisannya</b>.</p>
   <svg class="venn" viewBox="0 0 900 660" width="760" style="margin:30px auto 0;display:block">
@@ -61,12 +60,12 @@
     <text x="660" y="200" text-anchor="middle" font-size="36">Marketing</text>
     <text x="450" y="540" text-anchor="middle" font-size="40">Pendidikan</text>
   </svg>
-  <div class="swipe">geser <b>→</b></div>
+  <div class="ask"><span class="hl pink">Gimana irisanmu?</span></div>
 </section>
 
 <!-- 2. EACH ALONE = CROWDED -->
 <section class="slide" id="s2">
-  <div class="top"><span class="brand">Faqihpedia</span><span class="count">2/7</span></div>
+  <div class="top"><span class="brand">Faqihpedia</span></div>
   <h2>Satu skill aja?<br>Antreannya panjang.</h2>
   <div style="display:flex;flex-direction:column;gap:34px;margin-top:64px">
     <div class="card" style="background:var(--blue);display:flex;justify-content:space-between;align-items:center">
@@ -81,7 +80,7 @@
 
 <!-- 3. TWO-WAY INTERSECTIONS -->
 <section class="slide" id="s3">
-  <div class="top"><span class="brand">Faqihpedia</span><span class="count">3/7</span></div>
+  <div class="top"><span class="brand">Faqihpedia</span></div>
   <h2>Gabung dua,<br><span class="hl">orangnya mulai jarang.</span></h2>
   <div style="display:flex;flex-direction:column;gap:28px;margin-top:48px">
     <div class="card" style="display:grid;grid-template-columns:200px 1fr;gap:26px;padding:28px 36px;align-items:center">
@@ -101,7 +100,7 @@
 
 <!-- 4. THE CENTER -->
 <section class="slide" id="s4">
-  <div class="top"><span class="brand">Faqihpedia</span><span class="count">4/7</span></div>
+  <div class="top"><span class="brand">Faqihpedia</span></div>
   <h2>Gabung tiga?<br>Di situ <span class="hl pink">kamu sendirian.</span></h2>
   <svg class="venn" viewBox="0 0 900 760" width="900" style="margin:30px auto 0;display:block">
     <g class="mix">
@@ -122,7 +121,7 @@
 
 <!-- 5. WHY IT WORKS -->
 <section class="slide" id="s5">
-  <div class="top"><span class="brand">Faqihpedia</span><span class="count">5/7</span></div>
+  <div class="top"><span class="brand">Faqihpedia</span></div>
   <h2>Kenapa irisan<br>itu <span class="hl blue">mahal?</span></h2>
   <div style="display:flex;flex-direction:column;gap:30px;margin-top:60px">
     <div class="card" style="display:flex;gap:30px;align-items:center"><span style="font:400 84px var(--head);color:var(--orange);-webkit-text-stroke:3px #111">1</span>
@@ -136,7 +135,7 @@
 
 <!-- 6. HOW TO FIND YOURS -->
 <section class="slide" id="s6">
-  <div class="top"><span class="brand">Faqihpedia</span><span class="count">6/7</span></div>
+  <div class="top"><span class="brand">Faqihpedia</span></div>
   <h2>Cara nemu<br><span class="hl green">irisanmu</span></h2>
   <div style="display:flex;flex-direction:column;gap:28px;margin-top:60px">
     <div class="card" style="background:var(--blue)"><div style="font:700 30px var(--body)">LANGKAH 1</div><div style="font:400 48px/1.15 var(--head);margin-top:8px">Tulis 3 hal yang kamu bisa (atau suka)</div></div>
@@ -147,7 +146,7 @@
 
 <!-- 7. CTA -->
 <section class="slide" id="s7" style="justify-content:space-between">
-  <div class="top" style="margin-bottom:0"><span class="brand">Faqihpedia</span><span class="count">7/7</span></div>
+  <div class="top" style="margin-bottom:0"><span class="brand">Faqihpedia</span></div>
   <div>
     <h1>Irisan kamu<br><span class="hl">apa?</span></h1>
     <div class="card" style="margin-top:56px;font:500 44px/1.4 var(--body)">
