@@ -3,27 +3,27 @@
  "clips": [
   {
    "id": "s1",
-   "src": "0177.mov",
+   "src": "0233.mov",
    "in": 0.0,
    "from": 0.0,
    "to": 5.97,
    "scene": 1,
-   "note": "venue (ICE BSD) + FamFest poster overlay"
+   "note": "stage with the FamFest graphic on screen"
   },
   {
    "id": "s2a",
    "src": "0179.mov",
    "in": 1.5,
    "from": 5.97,
-   "to": 9.4,
+   "to": 11.0,
    "scene": 2,
-   "note": "walking in, FamFest standees"
+   "note": "walking in, FamFest standees + FamFest poster overlay"
   },
   {
    "id": "s2b",
    "src": "0178.mov",
    "in": 0.0,
-   "from": 9.4,
+   "from": 11.0,
    "to": 13.77,
    "scene": 2,
    "note": "registration desk + gift coupon (access)"
@@ -141,5 +141,6 @@
    ]
   }
  ],
- "highlightFrom": 43.75
+ "highlightFrom": 43.75,
+ "posterFrom": 8.35
 }

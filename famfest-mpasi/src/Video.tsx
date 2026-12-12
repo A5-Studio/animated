@@ -169,7 +169,8 @@ const Highlight: React.FC<{ t: number }> = ({ t }) => {
 const Poster: React.FC = () => {
   const f = useCurrentFrame();
   const inP = spring({ frame: f - 6, fps: 30, config: { damping: 13, stiffness: 120 } });
-  const out = interpolate(f, [s(edit.clips[1].from) - 14, s(edit.clips[1].from) - 2], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
+  const len = s(edit.clips[2].from) - s(edit.posterFrom);
+  const out = interpolate(f, [len - 12, len], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
   const bob = Math.sin(f / 22) * 6;
   const W = 960;
   const H = (W * 547) / 828;
@@ -216,14 +217,15 @@ export const FamfestMpasi: React.FC = () => (
         </Sequence>
       );
     })}
-    <Sequence from={0} durationInFrames={s(edit.clips[1].from)}>
+    {/* poster pops in on "...datang ke FamFest" and leaves before the registration shot */}
+    <Sequence from={s(edit.posterFrom)} durationInFrames={s(edit.clips[2].from) - s(edit.posterFrom)}>
       <Poster />
     </Sequence>
     <Flash />
     <Captions y={captionY} />
     <Audio src={staticFile('vo.wav')} />
     {/* sound effects */}
-    <Sequence from={4}><Audio src={staticFile('sfx/pop.wav')} volume={0.5} /></Sequence>
+    <Sequence from={s(edit.posterFrom) + 4}><Audio src={staticFile('sfx/pop.wav')} volume={0.5} /></Sequence>
     {clips.slice(1).map((c) =>
       KIND[c.id] === 'fade' ? null : (
         <Sequence key={c.id} from={s(c.from) - T / 2 - 2}>
