@@ -13,12 +13,12 @@ const glass: React.CSSProperties = {
   borderRadius: 44, boxShadow: '0 20px 50px rgba(0,0,0,0.35)',
 };
 
-/** Reels/TikTok cover. Text stays inside the centre 1080x1440 so the 3:4 grid crop keeps it. */
+/** Reels/TikTok cover from the video's first frame; the text panel sits over the person on stage. */
 export const Thumbnail: React.FC = () => (
   <AbsoluteFill style={{ background: '#000', fontFamily: CAP_FONT, fontWeight: 900 }}>
-    <Img src={staticFile('thumb_bg.jpg')} style={{ width: 1080, height: 1920, objectFit: 'cover', transform: 'scale(1.06)' }} />
+    <Img src={staticFile('thumb_bg.jpg')} style={{ width: 1080, height: 1920, objectFit: 'cover', transform: 'none' }} />
 
-    <div style={{ position: 'absolute', top: 215, left: 70, right: 70, padding: '34px 20px 44px', textAlign: 'center', ...glass }}>
+    <div style={{ position: 'absolute', top: 990, left: 60, right: 60, padding: '34px 20px 44px', textAlign: 'center', ...glass }}>
       <div
         style={{
           display: 'inline-block', background: '#fff', color: '#111', fontSize: 38, padding: '10px 26px',
@@ -34,18 +34,5 @@ export const Thumbnail: React.FC = () => (
       </div>
     </div>
 
-    <div style={{ position: 'absolute', bottom: 260, left: 110, right: 110, padding: '30px 24px', textAlign: 'center', ...glass }}>
-      <div style={{ fontSize: 46, lineHeight: 1.2, color: '#fff', ...stroke(9) }}>
-        Belajar jadwal makan, tekstur &amp; solusi GTM
-      </div>
-      <div
-        style={{
-          display: 'inline-block', marginTop: 22, background: YELLOW, color: '#111', fontSize: 36, padding: '12px 26px',
-          borderRadius: 999, border: '5px solid #111', boxShadow: '0 7px 0 #111',
-        }}
-      >
-        Mom&apos;s Corner FamFest · ICE BSD
-      </div>
-    </div>
   </AbsoluteFill>
 );
