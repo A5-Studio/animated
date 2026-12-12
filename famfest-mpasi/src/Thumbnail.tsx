@@ -3,43 +3,49 @@ import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { CAP_FONT, GREEN, YELLOW } from './theme';
 
 const stroke = (w: number): React.CSSProperties => ({
-  WebkitTextStroke: `${w}px #000`, paintOrder: 'stroke fill', textShadow: '0 10px 0 rgba(0,0,0,0.85)',
+  WebkitTextStroke: `${w}px #000`, paintOrder: 'stroke fill', textShadow: '0 8px 0 rgba(0,0,0,0.85)',
 });
+
+/** frosted-glass panel behind text */
+const glass: React.CSSProperties = {
+  background: 'rgba(20,20,30,0.28)', backdropFilter: 'blur(22px) saturate(1.2)',
+  WebkitBackdropFilter: 'blur(22px) saturate(1.2)', border: '3px solid rgba(255,255,255,0.35)',
+  borderRadius: 44, boxShadow: '0 20px 50px rgba(0,0,0,0.35)',
+};
 
 /** Reels/TikTok cover. Text stays inside the centre 1080x1440 so the 3:4 grid crop keeps it. */
 export const Thumbnail: React.FC = () => (
   <AbsoluteFill style={{ background: '#000', fontFamily: CAP_FONT, fontWeight: 900 }}>
     <Img src={staticFile('thumb_bg.jpg')} style={{ width: 1080, height: 1920, objectFit: 'cover', transform: 'scale(1.06)' }} />
-    <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.35) 32%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.55) 72%, rgba(0,0,0,0.85) 100%)' }} />
 
-    <div style={{ position: 'absolute', top: 200, left: 40, right: 40, textAlign: 'center' }}>
+    <div style={{ position: 'absolute', top: 215, left: 70, right: 70, padding: '34px 20px 44px', textAlign: 'center', ...glass }}>
       <div
         style={{
-          display: 'inline-block', background: '#fff', color: '#111', fontSize: 40, padding: '12px 28px',
-          borderRadius: 999, border: '5px solid #111', boxShadow: '0 8px 0 #111', transform: 'rotate(-2deg)',
+          display: 'inline-block', background: '#fff', color: '#111', fontSize: 38, padding: '10px 26px',
+          borderRadius: 999, border: '5px solid #111', boxShadow: '0 7px 0 #111', transform: 'rotate(-2deg)',
         }}
       >
-        Persiapan MPASI Migu
+        Bulan depan Migu MPASI!
       </div>
-      <div style={{ fontSize: 124, lineHeight: 1.0, color: '#fff', marginTop: 36, ...stroke(18) }}>
-        SIAP-SIAP <span style={{ color: GREEN }}>MPASI</span>
+      <div style={{ fontSize: 112, lineHeight: 1.02, color: '#fff', marginTop: 26, ...stroke(16) }}>
+        PERSIAPAN <span style={{ color: GREEN }}>MPASI</span>
         <br />
-        <span style={{ color: YELLOW }}>DI FAMFEST!</span>
+        <span style={{ color: YELLOW }}>DI FAMFEST</span>
       </div>
     </div>
 
-    <div style={{ position: 'absolute', bottom: 280, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22 }}>
+    <div style={{ position: 'absolute', bottom: 260, left: 110, right: 110, padding: '30px 24px', textAlign: 'center', ...glass }}>
+      <div style={{ fontSize: 46, lineHeight: 1.2, color: '#fff', ...stroke(9) }}>
+        Belajar jadwal makan, tekstur &amp; solusi GTM
+      </div>
       <div
         style={{
-          background: YELLOW, color: '#111', fontSize: 46, padding: '18px 34px', borderRadius: 40,
-          border: '6px solid #111', boxShadow: '0 10px 0 #111', textAlign: 'center', lineHeight: 1.15,
+          display: 'inline-block', marginTop: 22, background: YELLOW, color: '#111', fontSize: 36, padding: '12px 26px',
+          borderRadius: 999, border: '5px solid #111', boxShadow: '0 7px 0 #111',
         }}
       >
-        Kelas “Nutrisi Anak &amp;
-        <br />
-        Solusi GTM”
+        Mom&apos;s Corner FamFest · ICE BSD
       </div>
-      <div style={{ fontSize: 44, color: '#fff', ...stroke(10) }}>bareng dr. Dimple Nagrani, Sp.A</div>
     </div>
   </AbsoluteFill>
 );
