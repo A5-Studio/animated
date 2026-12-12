@@ -10,9 +10,9 @@ const stroke = (w: number): React.CSSProperties => ({
 export const Thumbnail: React.FC = () => (
   <AbsoluteFill style={{ background: '#000', fontFamily: CAP_FONT, fontWeight: 900 }}>
     <Img src={staticFile('thumb_bg.jpg')} style={{ width: 1080, height: 1920, objectFit: 'cover', transform: 'scale(1.06)' }} />
-    <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.25) 38%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.35) 75%, rgba(0,0,0,0.8) 100%)' }} />
+    <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 36%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 72%, rgba(0,0,0,0.85) 100%)' }} />
 
-    <div style={{ position: 'absolute', top: 290, left: 50, right: 50, textAlign: 'center' }}>
+    <div style={{ position: 'absolute', top: 260, left: 40, right: 40, textAlign: 'center' }}>
       <div
         style={{
           display: 'inline-block', background: '#fff', color: '#111', fontSize: 40, padding: '12px 28px',
@@ -21,23 +21,23 @@ export const Thumbnail: React.FC = () => (
       >
         Persiapan MPASI Migu
       </div>
-      <div style={{ fontSize: 150, lineHeight: 0.98, color: '#fff', marginTop: 40, ...stroke(18) }}>
-        MAU MULAI <span style={{ color: YELLOW }}>MPASI?</span>
-      </div>
-      <div style={{ fontSize: 66, lineHeight: 1.1, color: '#fff', marginTop: 30, ...stroke(12) }}>
-        Pahami <span style={{ color: GREEN }}>jadwal</span> & <span style={{ color: GREEN }}>tekstur</span> dulu!
+      <div style={{ fontSize: 124, lineHeight: 1.0, color: '#fff', marginTop: 36, ...stroke(18) }}>
+        SIAP-SIAP <span style={{ color: GREEN }}>MPASI</span>
+        <br />
+        <span style={{ color: YELLOW }}>DI FAMFEST!</span>
       </div>
     </div>
 
-    <div style={{ position: 'absolute', bottom: 300, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
+    <div style={{ position: 'absolute', bottom: 290, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22 }}>
       <div
         style={{
-          background: YELLOW, color: '#111', fontSize: 44, padding: '18px 34px', borderRadius: 999,
-          border: '6px solid #111', boxShadow: '0 10px 0 #111', textAlign: 'center', lineHeight: 1.15,
+          background: YELLOW, color: '#111', fontSize: 50, padding: '18px 36px', borderRadius: 999,
+          border: '6px solid #111', boxShadow: '0 10px 0 #111',
         }}
       >
-        Kelas dr. Dimple @ FamFest
+        Kelas MPASI dr. Dimple
       </div>
+      <div style={{ fontSize: 40, color: '#fff', ...stroke(10) }}>ICE BSD · 11–13 Des 2026</div>
     </div>
   </AbsoluteFill>
 );
