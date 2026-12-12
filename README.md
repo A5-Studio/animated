@@ -88,3 +88,14 @@ npm install
 cp <original clip>.mp4 public/source.mp4    # not committed; trimmed to 0–73.5s is enough
 npm run render -- --browser-executable=<chrome-headless-shell>
 ```
+
+## Irisan Skill: carousel Threads (7 slide, 1080×1350)
+
+`irisan-skill/png/slide-1.png` … `slide-7.png`: carousel tentang "yang bikin skill unik itu irisannya" (IT × Pendidikan × Marketing), gaya neobrutal yang sama.
+
+Template: edit teks di `irisan-skill/index.html` (satu `<section class="slide">` per slide), lalu render ulang:
+
+```sh
+npm install
+CHROME=/opt/pw-browsers/chromium node scripts/carousel.mjs irisan-skill/index.html irisan-skill/png   # CHROME optional
+```

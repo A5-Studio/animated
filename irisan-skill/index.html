@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Irisan Skill: carousel</title>
+<style>
+  @font-face { font-family: 'Archivo Black'; src: url(fonts/ArchivoBlack.woff2) format('woff2'); }
+  @font-face { font-family: 'Space Grotesk'; src: url(fonts/SpaceGrotesk.woff2) format('woff2'); font-weight: 300 700; }
+  :root {
+    --bg: #FFF1C9; --ink: #111; --white: #fff; --yellow: #FFD600; --pink: #FF7AC6;
+    --blue: #5AC8FF; --green: #7CF29A; --orange: #FF8A3D; --purple: #B69CFF;
+    --head: 'Archivo Black', sans-serif; --body: 'Space Grotesk', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #ddd; font-family: var(--body); color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 0; }
+
+  /* One slide = 1080×1350 (4:5, fits Threads / IG carousel) */
+  .slide { width: 1080px; height: 1350px; background: var(--bg); position: relative; overflow: hidden; padding: 96px 88px; display: flex; flex-direction: column; }
+  .slide::before { /* dot grid */
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(17,17,17,.12) 2.5px, transparent 2.5px); background-size: 36px 36px;
+  }
+  .slide > * { position: relative; }
+  .top { display: flex; justify-content: space-between; align-items: center; font: 700 30px var(--body); margin-bottom: 56px; }
+  .brand { background: var(--ink); color: var(--bg); padding: 10px 22px; border-radius: 999px; }
+  .count { border: 5px solid var(--ink); background: var(--white); padding: 6px 20px; border-radius: 999px; }
+  .swipe { position: absolute; right: 88px; bottom: 80px; font: 700 32px var(--body); display: flex; align-items: center; gap: 14px; }
+  .swipe b { display: inline-grid; place-items: center; width: 64px; height: 64px; background: var(--yellow); border: 5px solid var(--ink); border-radius: 50%; box-shadow: 5px 5px 0 var(--ink); font-size: 34px; }
+
+  h1 { font: 400 104px/1.02 var(--head); letter-spacing: -2px; }
+  h2 { font: 400 80px/1.05 var(--head); letter-spacing: -1.5px; }
+  p.lead { font: 500 44px/1.3 var(--body); margin-top: 36px; }
+  .hl { background: var(--yellow); padding: 0 12px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .hl.pink { background: var(--pink); } .hl.blue { background: var(--blue); } .hl.green { background: var(--green); }
+  .strike { text-decoration: line-through; text-decoration-thickness: 10px; }
+
+  .card { background: var(--white); border: 6px solid var(--ink); border-radius: 28px; box-shadow: 12px 12px 0 var(--ink); padding: 34px 40px; }
+  .chip { display: inline-block; border: 5px solid var(--ink); border-radius: 999px; padding: 6px 22px; font: 700 30px var(--body); background: var(--white); }
+
+  svg text { font-family: var(--head); }
+  .venn circle { stroke: var(--ink); stroke-width: 7; }
+  svg g.mix > circle { mix-blend-mode: multiply; }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="slide" id="s1">
+  <div class="top"><span class="brand">Faqihpedia</span><span class="count">1/7</span></div>
+  <h1>Skill kamu<br><span class="strike">nggak unik.</span></h1>
+  <h1 style="margin-top:22px"><span class="hl">Irisan</span>-mu<br>yang unik.</h1>
+  <svg class="venn" viewBox="0 0 900 640" width="860" style="margin:46px auto 0;display:block">
+    <g class="mix">
+      <circle cx="330" cy="250" r="200" fill="var(--blue)"/>
+      <circle cx="570" cy="250" r="200" fill="var(--pink)"/>
+      <circle cx="450" cy="440" r="200" fill="var(--yellow)"/>
+    </g>
+    <circle cx="450" cy="315" r="46" fill="var(--ink)"/>
+    <text x="450" y="331" text-anchor="middle" font-size="46" fill="var(--bg)">★</text>
+    <text x="260" y="220" text-anchor="middle" font-size="44">IT</text>
+    <text x="640" y="220" text-anchor="middle" font-size="40">Marketing</text>
+    <text x="450" y="540" text-anchor="middle" font-size="40">Pendidikan</text>
+  </svg>
+  <div class="swipe">geser <b>→</b></div>
+</section>
+
+<!-- 2. EACH ALONE = CROWDED -->
+<section class="slide" id="s2">
+  <div class="top"><span class="brand">Faqihpedia</span><span class="count">2/7</span></div>
+  <h2>Satu skill aja?<br>Antreannya panjang.</h2>
+  <div style="display:flex;flex-direction:column;gap:34px;margin-top:64px">
+    <div class="card" style="background:var(--blue);display:flex;justify-content:space-between;align-items:center">
+      <span style="font:400 58px var(--head)">Jago IT</span><span class="chip">jutaan orang</span></div>
+    <div class="card" style="background:var(--yellow);display:flex;justify-content:space-between;align-items:center">
+      <span style="font:400 58px var(--head)">Jago ngajar</span><span class="chip">jutaan orang</span></div>
+    <div class="card" style="background:var(--pink);display:flex;justify-content:space-between;align-items:center">
+      <span style="font:400 58px var(--head)">Jago jualan</span><span class="chip">jutaan orang</span></div>
+  </div>
+  <p class="lead">Di satu lingkaran, kamu cuma <b>satu dari sekian banyak</b>. Gampang dibandingin, gampang diganti.</p>
+</section>
+
+<!-- 3. TWO-WAY INTERSECTIONS -->
+<section class="slide" id="s3">
+  <div class="top"><span class="brand">Faqihpedia</span><span class="count">3/7</span></div>
+  <h2>Gabung dua,<br><span class="hl">orangnya mulai jarang.</span></h2>
+  <div style="display:flex;flex-direction:column;gap:28px;margin-top:48px">
+    <div class="card" style="display:grid;grid-template-columns:200px 1fr;gap:26px;padding:28px 36px;align-items:center">
+      <svg viewBox="0 0 230 140" width="200"><g class="mix"><circle cx="80" cy="70" r="62" fill="var(--blue)" stroke="#111" stroke-width="6"/><circle cx="150" cy="70" r="62" fill="var(--yellow)" stroke="#111" stroke-width="6"/></g></svg>
+      <div><div style="font:700 30px var(--body)">IT + Pendidikan</div><div style="font:400 38px/1.12 var(--head);margin-top:6px">Bikin aplikasi belajar yang beneran ngerti cara orang belajar</div></div>
+    </div>
+    <div class="card" style="display:grid;grid-template-columns:200px 1fr;gap:26px;padding:28px 36px;align-items:center">
+      <svg viewBox="0 0 230 140" width="200"><g class="mix"><circle cx="80" cy="70" r="62" fill="var(--blue)" stroke="#111" stroke-width="6"/><circle cx="150" cy="70" r="62" fill="var(--pink)" stroke="#111" stroke-width="6"/></g></svg>
+      <div><div style="font:700 30px var(--body)">IT + Marketing</div><div style="font:400 38px/1.12 var(--head);margin-top:6px">Ngoding yang langsung ngedorong angka penjualan</div></div>
+    </div>
+    <div class="card" style="display:grid;grid-template-columns:200px 1fr;gap:26px;padding:28px 36px;align-items:center">
+      <svg viewBox="0 0 230 140" width="200"><g class="mix"><circle cx="80" cy="70" r="62" fill="var(--yellow)" stroke="#111" stroke-width="6"/><circle cx="150" cy="70" r="62" fill="var(--pink)" stroke="#111" stroke-width="6"/></g></svg>
+      <div><div style="font:700 30px var(--body)">Pendidikan + Marketing</div><div style="font:400 38px/1.12 var(--head);margin-top:6px">Konten edukasi yang orang mau tonton sampai habis</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. THE CENTER -->
+<section class="slide" id="s4">
+  <div class="top"><span class="brand">Faqihpedia</span><span class="count">4/7</span></div>
+  <h2>Gabung tiga?<br>Di situ <span class="hl pink">kamu sendirian.</span></h2>
+  <svg class="venn" viewBox="0 0 900 760" width="900" style="margin:30px auto 0;display:block">
+    <g class="mix">
+      <circle cx="330" cy="270" r="215" fill="var(--blue)"/>
+      <circle cx="570" cy="270" r="215" fill="var(--pink)"/>
+      <circle cx="450" cy="475" r="215" fill="var(--yellow)"/>
+    </g>
+    <text x="260" y="200" text-anchor="middle" font-size="46">IT</text>
+    <text x="640" y="200" text-anchor="middle" font-size="40">Marketing</text>
+    <text x="450" y="620" text-anchor="middle" font-size="40">Pendidikan</text>
+    <g transform="translate(450 345)">
+      <rect x="-118" y="-46" width="236" height="92" rx="46" fill="var(--white)" stroke="#111" stroke-width="6"/>
+      <text y="16" text-anchor="middle" font-size="44">KAMU</text>
+    </g>
+  </svg>
+  <p class="lead" style="margin-top:6px">Bisa <b>bikin</b> produknya, bisa <b>ngajarin</b>, bisa <b>jualin</b>. Saingannya tinggal sedikit.</p>
+</section>
+
+<!-- 5. WHY IT WORKS -->
+<section class="slide" id="s5">
+  <div class="top"><span class="brand">Faqihpedia</span><span class="count">5/7</span></div>
+  <h2>Kenapa irisan<br>itu <span class="hl blue">mahal?</span></h2>
+  <div style="display:flex;flex-direction:column;gap:30px;margin-top:60px">
+    <div class="card" style="display:flex;gap:30px;align-items:center"><span style="font:400 84px var(--head);color:var(--orange);-webkit-text-stroke:3px #111">1</span>
+      <span style="font:500 42px/1.25 var(--body)">Nggak bisa dibandingin <b>apple to apple</b>. Kamu bikin kategorimu sendiri.</span></div>
+    <div class="card" style="display:flex;gap:30px;align-items:center"><span style="font:400 84px var(--head);color:var(--purple);-webkit-text-stroke:3px #111">2</span>
+      <span style="font:500 42px/1.25 var(--body)">Kamu jadi <b>penerjemah</b> antar tim yang biasanya nggak nyambung.</span></div>
+    <div class="card" style="display:flex;gap:30px;align-items:center"><span style="font:400 84px var(--head);color:var(--green);-webkit-text-stroke:3px #111">3</span>
+      <span style="font:500 42px/1.25 var(--body)">Nggak perlu jadi <b>nomor 1</b> di tiap bidang. Cukup lumayan di tiga-tiganya.</span></div>
+  </div>
+</section>
+
+<!-- 6. HOW TO FIND YOURS -->
+<section class="slide" id="s6">
+  <div class="top"><span class="brand">Faqihpedia</span><span class="count">6/7</span></div>
+  <h2>Cara nemu<br><span class="hl green">irisanmu</span></h2>
+  <div style="display:flex;flex-direction:column;gap:28px;margin-top:60px">
+    <div class="card" style="background:var(--blue)"><div style="font:700 30px var(--body)">LANGKAH 1</div><div style="font:400 48px/1.15 var(--head);margin-top:8px">Tulis 3 hal yang kamu bisa (atau suka)</div></div>
+    <div class="card" style="background:var(--yellow)"><div style="font:700 30px var(--body)">LANGKAH 2</div><div style="font:400 48px/1.15 var(--head);margin-top:8px">Cari masalah yang butuh dua-tiganya sekaligus</div></div>
+    <div class="card" style="background:var(--pink)"><div style="font:700 30px var(--body)">LANGKAH 3</div><div style="font:400 48px/1.15 var(--head);margin-top:8px">Bikin satu karya kecil di titik temunya, terus share</div></div>
+  </div>
+</section>
+
+<!-- 7. CTA -->
+<section class="slide" id="s7" style="justify-content:space-between">
+  <div class="top" style="margin-bottom:0"><span class="brand">Faqihpedia</span><span class="count">7/7</span></div>
+  <div>
+    <h1>Irisan kamu<br><span class="hl">apa?</span></h1>
+    <div class="card" style="margin-top:56px;font:500 44px/1.4 var(--body)">
+      Aku: <b>IT</b> × <b>Pendidikan</b> × <b>Marketing</b>.<br>
+      Kamu? Tulis 3 lingkaranmu di <span class="hl pink">reply</span> 👇
+    </div>
+  </div>
+  <svg viewBox="0 0 420 300" width="420" style="align-self:flex-end;margin-top:-40px"><g class="mix">
+    <circle cx="150" cy="115" r="95" fill="var(--blue)" stroke="#111" stroke-width="6"/>
+    <circle cx="270" cy="115" r="95" fill="var(--pink)" stroke="#111" stroke-width="6"/>
+    <circle cx="210" cy="200" r="95" fill="var(--yellow)" stroke="#111" stroke-width="6"/></g>
+    <text x="210" y="160" text-anchor="middle" font-size="34" fill="#111">?</text></svg>
+  <div style="font:700 36px var(--body)">Follow buat konten skill &amp; karier lainnya.</div>
+</section>
+
+</body>
+</html>
