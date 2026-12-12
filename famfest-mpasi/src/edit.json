@@ -111,12 +111,12 @@
   },
   {
    "id": "s6a",
-   "src": "0178.mov",
+   "src": "0178_blur.mp4",
    "in": 0.0,
    "from": 37.09,
    "to": 40.3,
    "scene": 6,
-   "note": "registration desk + gift coupon (access via Parent Circle)"
+   "note": "registration desk + gift coupon; faces blurred with scripts/blur_faces.py"
   },
   {
    "id": "s6b",
