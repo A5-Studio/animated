@@ -47,8 +47,8 @@ export const Captions: React.FC<{ y: (t: number) => number }> = ({ y }) => {
     <div
       style={{
         position: 'absolute', left: 60, right: 60, top: y(t), transform: `translateY(-50%) scale(${pop})`,
-        opacity: op, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 20, rowGap: 6,
-        fontFamily: CAP_FONT, fontWeight: 900, fontSize: page.words.some((w) => w.w.length >= 14) ? 56 : 66, lineHeight: 1.12, textAlign: 'center',
+        opacity: op, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 18, rowGap: 6,
+        fontFamily: CAP_FONT, fontWeight: 900, fontSize: page.words.some((w) => w.w.length >= 14) ? 50 : 58, lineHeight: 1.12, textAlign: 'center',
       }}
     >
       {page.words.map((w, i) => {
@@ -61,8 +61,8 @@ export const Captions: React.FC<{ y: (t: number) => number }> = ({ y }) => {
             key={i}
             style={{
               display: 'inline-block', transform: `scale(${k})`, color, opacity: spoken ? 1 : 0.92,
-              WebkitTextStroke: '8px #000', margin: '0 4px', paintOrder: 'stroke fill',
-              textShadow: '0 6px 0 rgba(0,0,0,0.85), 0 0 24px rgba(0,0,0,0.45)',
+              WebkitTextStroke: '7px #000', margin: '0 4px', paintOrder: 'stroke fill',
+              textShadow: '0 5px 0 rgba(0,0,0,0.85), 0 0 24px rgba(0,0,0,0.45)',
             }}
           >
             {w.w}
