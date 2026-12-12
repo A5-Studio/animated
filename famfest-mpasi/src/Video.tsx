@@ -16,7 +16,7 @@ type Kind = 'zoom' | 'whip' | 'flash' | 'slideUp' | 'fade';
 /** transition INTO clip i (i >= 1). Scene changes get the big ones. */
 const KIND: Record<string, Kind> = {
   s2a: 'zoom', s2b: 'fade', s3a: 'whip', s3b: 'fade', s4a: 'flash', s4b: 'fade', s4c: 'fade', s4d: 'fade',
-  s5a: 'zoom', s5b: 'fade', s5c: 'fade', s6a: 'whip', s6b: 'slideUp',
+  s5a: 'zoom', s5b: 'fade', s5c: 'fade', s6a: 'whip', s6b: 'fade', s6c: 'slideUp',
 };
 
 const ease = Easing.inOut(Easing.cubic);
@@ -95,7 +95,7 @@ const Screen: React.FC<{ offset: number }> = ({ offset }) => {
     <AbsoluteFill style={{ background: 'radial-gradient(120% 80% at 50% 30%, #2b3290 0%, #10143f 60%, #080a24 100%)' }}>
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: `${BTN_CX}px ${BTN_CY}px` }}>
         <div style={{ position: 'absolute', left: PX, top: 0, width: 888, height: 1920, boxShadow: '0 0 80px rgba(0,0,0,0.6)' }}>
-          <OffthreadVideo muted src={staticFile('clips/s6b.mp4')} startFrom={s(HANDLE) - T / 2} style={{ width: 888, height: 1920 }} />
+          <OffthreadVideo muted src={staticFile(`clips/${clips[clips.length - 1].id}.mp4`)} startFrom={s(HANDLE) - T / 2} style={{ width: 888, height: 1920 }} />
         </div>
         {g >= h0 - 2 && <Highlight t={g - h0} />}
       </AbsoluteFill>
@@ -169,7 +169,7 @@ const Highlight: React.FC<{ t: number }> = ({ t }) => {
 const Poster: React.FC = () => {
   const f = useCurrentFrame();
   const inP = spring({ frame: f - 6, fps: 30, config: { damping: 13, stiffness: 120 } });
-  const len = s(edit.clips[2].from) - s(edit.posterFrom);
+  const len = s(edit.igFrom) - s(edit.posterFrom);
   const out = interpolate(f, [len - 12, len], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
   const bob = Math.sin(f / 22) * 6;
   const W = 960;
@@ -187,6 +187,43 @@ const Poster: React.FC = () => {
         }}
       >
         <Img src={staticFile('poster.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/* @momscorner.nwip (the organiser) profile screenshot, usernames already blurred */
+const IgCard: React.FC = () => {
+  const f = useCurrentFrame();
+  const len = s(edit.clips[3].from) - s(edit.igFrom);
+  const inP = spring({ frame: f, fps: 30, config: { damping: 14, stiffness: 120 } });
+  const out = interpolate(f, [len - 10, len], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
+  const W = 780;
+  const k = W / 1170;
+  const H = 1545 * k;
+  const ring = interpolate(f, [8, 18], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.6)) });
+  const pulse = 0.5 + 0.5 * Math.sin((f / 30) * Math.PI * 2 * 1.3);
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ background: 'rgba(0,0,0,0.35)', opacity: inP * (1 - out) }} />
+      <div
+        style={{
+          position: 'absolute', left: (1080 - W) / 2, top: 170, width: W, height: H,
+          transform: `translateY(${(1 - inP) * 900 + out * 900}px) rotate(${1.5 * (1 - inP) + 1.5}deg)`,
+          borderRadius: 34, overflow: 'hidden', border: '8px solid #fff', boxSizing: 'border-box',
+          boxShadow: '0 30px 70px rgba(0,0,0,0.6)', background: '#fff',
+        }}
+      >
+        <Img src={staticFile('momscorner.png')} style={{ width: '100%', height: '100%' }} />
+        {/* ring around the handle */}
+        <div
+          style={{
+            position: 'absolute', left: 200 * k - 14, top: 165 * k - 8, width: 640 * k, height: 115 * k,
+            borderRadius: 999, border: `6px solid ${YELLOW}`, opacity: ring,
+            transform: `scale(${0.8 + 0.2 * ring + 0.02 * pulse})`,
+            boxShadow: `0 0 ${18 + 16 * pulse}px ${YELLOW}`,
+          }}
+        />
       </div>
     </AbsoluteFill>
   );
@@ -217,9 +254,12 @@ export const FamfestMpasi: React.FC = () => (
         </Sequence>
       );
     })}
-    {/* poster pops in on "...datang ke FamFest" and leaves before the registration shot */}
-    <Sequence from={s(edit.posterFrom)} durationInFrames={s(edit.clips[2].from) - s(edit.posterFrom)}>
+    {/* poster pops in on "...datang ke FamFest", then the organiser's IG on "dari @momscorner.nwip" */}
+    <Sequence from={s(edit.posterFrom)} durationInFrames={s(edit.igFrom) - s(edit.posterFrom)}>
       <Poster />
+    </Sequence>
+    <Sequence from={s(edit.igFrom)} durationInFrames={s(edit.clips[3].from) - s(edit.igFrom)}>
+      <IgCard />
     </Sequence>
     <Flash />
     <Captions y={captionY} />
@@ -233,6 +273,7 @@ export const FamfestMpasi: React.FC = () => (
         </Sequence>
       ),
     )}
+    <Sequence from={s(edit.igFrom) + 3}><Audio src={staticFile('sfx/pop.wav')} volume={0.5} /></Sequence>
     <Sequence from={s(edit.highlightFrom)}><Audio src={staticFile('sfx/ding.wav')} volume={0.45} /></Sequence>
   </AbsoluteFill>
 );

@@ -48,7 +48,7 @@ export const Captions: React.FC<{ y: (t: number) => number }> = ({ y }) => {
       style={{
         position: 'absolute', left: 60, right: 60, top: y(t), transform: `translateY(-50%) scale(${pop})`,
         opacity: op, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 30, rowGap: 6,
-        fontFamily: CAP_FONT, fontWeight: 900, fontSize: 92, lineHeight: 1.12, textAlign: 'center',
+        fontFamily: CAP_FONT, fontWeight: 900, fontSize: page.words.some((w) => w.w.length >= 14) ? 76 : 92, lineHeight: 1.12, textAlign: 'center',
       }}
     >
       {page.words.map((w, i) => {

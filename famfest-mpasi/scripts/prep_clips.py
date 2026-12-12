@@ -24,7 +24,9 @@ def job(c):
             f"[a{i}][c{i}]overlay={r['x']}:{r['y']}:enable='between(t,{r['from']},{r['to']})'[v{i+1}];"
             for i, r in enumerate(c.get("censor", [])))
         n = len(c.get("censor", []))
-        vf = (f"[0:v]null[v0];{blur}[v{n}]trim=0:{c['srcEnd']},setpts=PTS-STARTPTS,fps=30,scale=888:1920:flags=lanczos,"
+        sk = c.get("skip")  # [from, to] of the recording to drop (blank loading page)
+        skip = f"select='not(between(t,{sk[0]},{sk[1]}))',setpts=N/FRAME_RATE/TB," if sk else ""
+        vf = (f"[0:v]null[v0];{blur}[v{n}]trim=0:{c['srcEnd']},setpts=PTS-STARTPTS,{skip}fps=30,scale=888:1920:flags=lanczos,"
               f"tpad=start_duration={HANDLE}:start_mode=clone:stop_duration={dur}:stop_mode=clone")
         args = ["-i", f"{RAW}/{c['src']}"]
     else:
