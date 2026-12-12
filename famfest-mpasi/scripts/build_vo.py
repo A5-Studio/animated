@@ -11,11 +11,11 @@ VO = sys.argv[1]
 
 # take -> (trim start, trim end) in source seconds: speech only, outro chatter dropped
 TAKES = [
-    (33, 0.80, 6.66), (41, 1.15, 10.25), (35, 0.66, 7.30), (36, 0.85, 8.20),
+    (33, 0.80, 6.66), (41, 1.15, 10.25), (40, 1.02, 12.05), (36, 0.85, 8.20),
     (37, 0.95, 8.42), (42, 0.88, 6.50), (43, 0.38, 9.85),
 ]
 # scene index for each take (scene 6 = takes 42 + 43)
-SCENE_OF = {33: 1, 41: 2, 35: 3, 36: 4, 37: 5, 42: 6, 43: 6}
+SCENE_OF = {33: 1, 41: 2, 40: 3, 36: 4, 37: 5, 42: 6, 43: 6}
 GAP_BETWEEN = 0.22   # pause kept between takes
 MAX_PAUSE = 0.16     # internal pauses longer than this are squeezed to it
 SIL_DB, SIL_MIN = -40.0, 0.28
@@ -24,7 +24,7 @@ SIL_DB, SIL_MIN = -40.0, 0.28
 WORDS = {
     33: "Bulan depan Migu udah mulai MPASI, dan jujur masih banyak banget yang belum aku tahu.",
     41: "Makanya hari ini aku datang ke FamFest dari @momscorner.nwip Cek IG-nya ya, karena event-nya masih ada sampai besok.",
-    35: "Di sini aku ikut kelasnya dr. Dimple, biar persiapan MPASI nanti lebih matang.",
+    40: "Di sini aku ikut kelas “Nutrisi Anak dan Solusi GTM” dari dr. Dimple, spesialis anak, biar persiapan MPASI nanti lebih matang.",
     36: "Banyak banget insight baru soal jadwal makan, tekstur, sampai berbagai masalah seputar MPASI.",
     37: "Ternyata, detail-detail kayak gini tuh penting banget dipahami dari awal sebelum mulai MPASI.",
     42: "Aku ikut event ini karena dapet akses dari Parent Circle Nutriclub.",
