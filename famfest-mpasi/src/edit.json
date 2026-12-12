@@ -1,5 +1,5 @@
 {
- "end": 49.3,
+ "end": 53.85,
  "clips": [
   {
    "id": "s1",
@@ -29,20 +29,29 @@
    "note": "registration desk + gift coupon (access)"
   },
   {
-   "id": "s3",
+   "id": "s3a",
    "src": "0182.mov",
    "in": 0.8,
    "from": 13.77,
-   "to": 20.47,
+   "to": 21.4,
    "scene": 3,
    "note": "dr. Dimple on stage"
+  },
+  {
+   "id": "s3b",
+   "src": "0188.mov",
+   "in": 0.4,
+   "from": 21.4,
+   "to": 25.02,
+   "scene": 3,
+   "note": "slide: growth chart (nutrisi anak)"
   },
   {
    "id": "s4a",
    "src": "0195.mov",
    "in": 3.2,
-   "from": 20.47,
-   "to": 23.55,
+   "from": 25.02,
+   "to": 28.1,
    "scene": 4,
    "note": "slide: Jadwal Makan"
   },
@@ -50,8 +59,8 @@
    "id": "s4b",
    "src": "0204.mov",
    "in": 1.6,
-   "from": 23.55,
-   "to": 24.6,
+   "from": 28.1,
+   "to": 29.15,
    "scene": 4,
    "note": "stage, slide: Tekstur Pertama MPASI"
   },
@@ -59,8 +68,8 @@
    "id": "s4c",
    "src": "0229.mov",
    "in": 5.0,
-   "from": 24.6,
-   "to": 25.95,
+   "from": 29.15,
+   "to": 30.5,
    "scene": 4,
    "note": "MPASI samples in several textures"
   },
@@ -68,8 +77,8 @@
    "id": "s4d",
    "src": "0217.mov",
    "in": 2.6,
-   "from": 25.95,
-   "to": 28.04,
+   "from": 30.5,
+   "to": 32.59,
    "scene": 4,
    "note": "slide: Lingkungan makan (masalah)"
   },
@@ -77,26 +86,26 @@
    "id": "s5a",
    "src": "0226.mov",
    "in": 0.3,
-   "from": 28.04,
-   "to": 30.2,
+   "from": 32.59,
+   "to": 34.75,
    "scene": 5,
    "note": "MPASI texture close-up"
   },
   {
    "id": "s5b",
-   "src": "0188.mov",
-   "in": 0.4,
-   "from": 30.2,
-   "to": 32.9,
+   "src": "0205.mov",
+   "in": 3.0,
+   "from": 34.75,
+   "to": 37.45,
    "scene": 5,
-   "note": "slide: growth chart"
+   "note": "slide: Langkah Naik Tekstur"
   },
   {
    "id": "s5c",
    "src": "0220.mov",
    "in": 6.45,
-   "from": 32.9,
-   "to": 35.57,
+   "from": 37.45,
+   "to": 40.12,
    "scene": 5,
    "note": "slide: Rangkuman"
   },
@@ -104,8 +113,8 @@
    "id": "s6a",
    "src": "0233.mov",
    "in": 14.6,
-   "from": 35.57,
-   "to": 38.15,
+   "from": 40.12,
+   "to": 42.7,
    "scene": 6,
    "note": "event floor"
   },
@@ -113,8 +122,8 @@
    "id": "s6b",
    "src": "screenrec.mp4",
    "in": 0.0,
-   "from": 38.15,
-   "to": 49.3,
+   "from": 42.7,
+   "to": 53.85,
    "scene": 6,
    "note": "follow @nutriclub_id -> bio -> linktree (cut before WhatsApp)",
    "screen": true,
@@ -141,6 +150,6 @@
    ]
   }
  ],
- "highlightFrom": 43.75,
+ "highlightFrom": 48.3,
  "posterFrom": 8.35
 }

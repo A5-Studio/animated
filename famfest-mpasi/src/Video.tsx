@@ -15,7 +15,7 @@ const clips = edit.clips as (Clip & { screen?: boolean })[];
 type Kind = 'zoom' | 'whip' | 'flash' | 'slideUp' | 'fade';
 /** transition INTO clip i (i >= 1). Scene changes get the big ones. */
 const KIND: Record<string, Kind> = {
-  s2a: 'zoom', s2b: 'fade', s3: 'whip', s4a: 'flash', s4b: 'fade', s4c: 'fade', s4d: 'fade',
+  s2a: 'zoom', s2b: 'fade', s3a: 'whip', s3b: 'fade', s4a: 'flash', s4b: 'fade', s4c: 'fade', s4d: 'fade',
   s5a: 'zoom', s5b: 'fade', s5c: 'fade', s6a: 'whip', s6b: 'slideUp',
 };
 
