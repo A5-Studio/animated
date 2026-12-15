@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>AI · An Info — Website itu kayak bangunan (carousel)</title>
+<style>
+  @font-face { font-family: "Newsreader"; src: url(fonts/newsreader-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Newsreader"; src: url(fonts/newsreader-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Inter"; src: url(fonts/InterVariable.woff2) format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "JetBrains Mono"; src: url(fonts/JetBrainsMono-700.woff2) format("woff2"); font-weight: 700; }
+
+  :root {
+    --bg: #F4F1EA; --paper: #FBFAF6; --card: #FFFFFF; --ink: #1F1E1C; --sub: #6F6B63; --faint: #A9A49A;
+    --line: #E7E2D8; --tag: #ECE8DF; --blue: #1A73E8; --blueSoft: #E8F0FD; --red: #EA4335; --redSoft: #FDECEA;
+    --green: #1E8E3E; --greenSoft: #E9F5EC; --amber: #F5B400; --orange: #D9774B; --orangeSoft: #FBEDE5; --land: #DCE8C8;
+    --serif: "Newsreader", Georgia, serif; --sans: "Inter", system-ui, sans-serif; --mono: "JetBrains Mono", monospace;
+    --soft: 0 2px 6px rgba(31,30,28,0.06), 0 18px 48px rgba(31,30,28,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d8d4cb; font-family: var(--sans); color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 0; }
+
+  /* one slide = 1080 x 1350 (IG 4:5) */
+  .slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: radial-gradient(1200px 900px at 45% 30%, var(--paper), var(--bg)); padding: 0 90px; }
+  .top { position: absolute; left: 90px; right: 90px; top: 70px; display: flex; justify-content: space-between; align-items: center; }
+  .count { font-size: 26px; font-weight: 600; color: var(--faint); letter-spacing: 1px; }
+  .swipe { position: absolute; right: 90px; bottom: 70px; font-size: 26px; font-weight: 600; color: var(--sub); display: flex; align-items: center; gap: 10px; }
+  .swipe svg { width: 30px; height: 30px; }
+
+  /* segment tag */
+  .seg { display: inline-flex; align-items: center; gap: 11px; font-size: 26px; font-weight: 500; color: var(--sub); background: var(--tag); border-radius: 16px; padding: 6px 16px 6px 6px; white-space: nowrap; }
+  .seg b { color: var(--ink); font-weight: 700; }
+  .seg svg { width: 38px; height: 38px; display: block; }
+
+  h1, h2 { font-family: var(--serif); font-weight: 500; color: var(--ink); text-wrap: balance; }
+  h1 { font-size: 150px; line-height: 0.95; letter-spacing: -5px; }
+  h2 { font-size: 92px; line-height: 1.0; letter-spacing: -3px; }
+  .o { color: var(--orange); } .b { color: var(--blue); }
+  .lead { font-size: 36px; line-height: 1.4; color: var(--sub); text-wrap: pretty; }
+  .lead strong { color: var(--ink); font-weight: 650; }
+
+  .card { background: var(--card); border-radius: 34px; box-shadow: var(--soft); }
+  .pill { display: inline-flex; align-items: center; border-radius: 60px; font-weight: 650; white-space: nowrap; font-size: 32px; padding: 11px 25px; }
+  .pill.blue { background: var(--blue); color: #fff; box-shadow: 0 10px 28px rgba(26,115,232,0.28); }
+  .pill.orange { background: var(--orange); color: #fff; box-shadow: 0 10px 28px rgba(217,119,75,0.28); }
+  .pill.grey { background: var(--tag); color: var(--sub); }
+  .pill.red { background: var(--redSoft); color: var(--red); }
+  .pill.green { background: var(--greenSoft); color: var(--green); }
+
+  /* "Analogi = Aslinya" header strip used on slides 2–6 */
+  .eq { display: flex; align-items: center; gap: 22px; }
+  .eq .is { font-family: var(--serif); font-size: 52px; color: var(--faint); }
+  .eq .pill { font-size: 40px; padding: 14px 32px; }
+
+  .icon { stroke: var(--ink); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .mono { font-family: var(--mono); font-weight: 700; }
+  .small { font-size: 26px; color: var(--sub); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<!-- reusable icons -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="ai" viewBox="0 0 40 40">
+      <rect width="40" height="40" rx="11" fill="#1A73E8"/>
+      <text x="17.5" y="29" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="25" font-weight="500" fill="#fff" letter-spacing="-0.5">Ai</text>
+      <path d="M31 6.5c.3 2.6 2.3 4.6 4.9 4.9-2.6.3-4.6 2.3-4.9 4.9-.3-2.6-2.3-4.6-4.9-4.9 2.6-.3 4.6-2.3 4.9-4.9z" fill="#fff"/>
+    </symbol>
+    <symbol id="house" viewBox="0 0 48 48"><path d="M9 22v19h30V22" fill="#FBEDE5"/><path d="M5 24L24 8l19 16"/><path d="M20 41V30h8v11"/></symbol>
+    <symbol id="hotel" viewBox="0 0 48 48"><rect x="11" y="6" width="26" height="36" rx="2" fill="#E8F0FD"/><path d="M17 13h4M27 13h4M17 20h4M27 20h4M17 27h4M27 27h4M21 42v-7h6v7M7 42h34"/></symbol>
+    <symbol id="office" viewBox="0 0 48 48"><rect x="7" y="16" width="16" height="26" rx="2" fill="#ECE8DF"/><rect x="23" y="6" width="18" height="36" rx="2" fill="#ECE8DF"/><path d="M12 23h6M12 30h6M28 13h8M28 20h8M28 27h8M28 34h8M5 42h38"/></symbol>
+    <symbol id="booth" viewBox="0 0 48 48"><path d="M14 20v22h20V20" fill="#E9F5EC"/><path d="M10 20l14-10 14 10z"/><rect x="18" y="24" width="12" height="7" rx="1"/><path d="M10 42h28"/></symbol>
+    <symbol id="server" viewBox="0 0 48 48">
+      <rect x="8" y="8" width="32" height="9" rx="2.5" fill="#E8F0FD"/><path d="M13 12.5h1M30 12.5h5"/>
+      <rect x="8" y="20" width="32" height="9" rx="2.5" fill="#E8F0FD"/><path d="M13 24.5h1M30 24.5h5"/>
+      <rect x="8" y="32" width="32" height="9" rx="2.5" fill="#E8F0FD"/><path d="M13 36.5h1M30 36.5h5"/>
+    </symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="#fff"/><path d="M14 3v4h4"/></symbol>
+    <symbol id="pin" viewBox="0 0 40 52"><path d="M20 51C20 51 4 31 4 19a16 16 0 1 1 32 0c0 12-16 32-16 32z" fill="#EA4335" stroke="none"/><circle cx="20" cy="19" r="7" fill="#fff" stroke="none"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1. COVER ============ -->
+<section class="slide">
+  <div class="top">
+    <span class="seg"><svg><use href="#ai"/></svg><b>AI · An Info</b><span>— Istilah Web</span></span>
+    <span class="count">1/8</span>
+  </div>
+
+  <div style="position:absolute; left:90px; right:90px; top:230px; text-align:center;">
+    <h1>Website itu kayak <span class="o">bangunan</span></h1>
+    <p class="lead" style="margin-top:36px;">Server, hosting, IP address, domain —<br>dijelasin pakai satu analogi.</p>
+  </div>
+
+  <!-- little street: four buildings standing on land -->
+  <div class="card" style="position:absolute; left:150px; right:150px; top:850px; height:330px; overflow:hidden;">
+    <div style="position:absolute; left:0; right:0; bottom:0; height:78px; background:var(--land);"></div>
+    <div style="position:absolute; left:0; right:0; bottom:74px; display:flex; justify-content:space-around; align-items:flex-end; padding:0 30px;">
+      <svg class="icon" width="150" height="150"><use href="#house"/></svg>
+      <svg class="icon" width="200" height="200"><use href="#hotel"/></svg>
+      <svg class="icon" width="190" height="190"><use href="#office"/></svg>
+      <svg class="icon" width="110" height="110"><use href="#booth"/></svg>
+    </div>
+  </div>
+
+  <div class="swipe">Geser <svg><use href="#arrow"/></svg></div>
+</section>
+
+<!-- ============ 2. WEBSITE = BANGUNAN ============ -->
+<section class="slide">
+  <div class="top">
+    <span class="seg"><svg><use href="#ai"/></svg><b>AI · An Info</b></span>
+    <span class="count">2/8</span>
+  </div>
+
+  <div style="position:absolute; left:90px; top:190px;" class="eq">
+    <span class="pill blue">Website</span><span class="is">=</span><span class="pill orange">Bangunan</span>
+  </div>
+  <h2 style="position:absolute; left:90px; right:90px; top:320px;">Jenisnya <span class="o">macam-macam</span></h2>
+  <p class="lead" style="position:absolute; left:90px; right:120px; top:540px;">Bangunan ada yang besar, ada yang kecil. Website juga begitu — dari blog pribadi sampai toko online.</p>
+
+  <div style="position:absolute; left:90px; right:90px; top:740px; display:grid; grid-template-columns:1fr 1fr; gap:28px;">
+    <div class="card" style="height:225px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;">
+      <svg class="icon" width="120" height="120"><use href="#house"/></svg><b style="font-size:34px;">Rumah</b>
+    </div>
+    <div class="card" style="height:225px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;">
+      <svg class="icon" width="120" height="120"><use href="#hotel"/></svg><b style="font-size:34px;">Hotel</b>
+    </div>
+    <div class="card" style="height:225px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;">
+      <svg class="icon" width="120" height="120"><use href="#office"/></svg><b style="font-size:34px;">Perkantoran</b>
+    </div>
+    <div class="card" style="height:225px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;">
+      <svg class="icon" width="120" height="120"><use href="#booth"/></svg><b style="font-size:34px;">Pos satpam</b>
+    </div>
+  </div>
+
+  <div class="swipe">Geser <svg><use href="#arrow"/></svg></div>
+</section>
+
+<!-- ============ 3. SERVER = TANAH ============ -->
+<section class="slide">
+  <div class="top">
+    <span class="seg"><svg><use href="#ai"/></svg><b>AI · An Info</b></span>
+    <span class="count">3/8</span>
+  </div>
+
+  <div style="position:absolute; left:90px; top:190px;" class="eq">
+    <span class="pill blue">Server</span><span class="is">=</span><span class="pill orange">Tanah</span>
+  </div>
+  <h2 style="position:absolute; left:90px; right:90px; top:320px;">Bangunan butuh <span class="o">tanah</span></h2>
+  <p class="lead" style="position:absolute; left:90px; right:120px; top:440px;">Website juga harus “berdiri” di suatu tempat: <strong>server</strong>, yaitu komputer tempat kita naruh semua bahan website.</p>
+
+  <div class="card" style="position:absolute; left:90px; right:90px; top:680px; height:520px; overflow:hidden;">
+    <!-- files sitting on the server -->
+    <div style="position:absolute; left:0; right:0; top:60px; display:flex; justify-content:center; gap:26px;">
+      <span class="pill grey" style="gap:10px;"><svg class="icon" width="34" height="34"><use href="#file"/></svg>Kode</span>
+      <span class="pill grey" style="gap:10px;"><svg class="icon" width="34" height="34"><use href="#file"/></svg>Gambar</span>
+      <span class="pill grey" style="gap:10px;"><svg class="icon" width="34" height="34"><use href="#file"/></svg>Dll.</span>
+    </div>
+    <svg style="position:absolute; left:50%; top:150px; transform:translateX(-50%);" width="40" height="60" viewBox="0 0 40 60"><path d="M20 4v46M8 38l12 12 12-12" fill="none" stroke="#A9A49A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div style="position:absolute; left:50%; top:225px; transform:translateX(-50%);">
+      <svg class="icon" width="190" height="190"><use href="#server"/></svg>
+    </div>
+    <div style="position:absolute; left:0; right:0; bottom:0; height:110px; background:var(--land); display:flex; align-items:center; justify-content:center;">
+      <span style="font-size:30px; font-weight:650; color:#4f6b2c;">tanah = server</span>
+    </div>
+  </div>
+
+  <div class="swipe">Geser <svg><use href="#arrow"/></svg></div>
+</section>
+
+<!-- ============ 4. HOSTING = DEVELOPER PERUMAHAN ============ -->
+<section class="slide">
+  <div class="top">
+    <span class="seg"><svg><use href="#ai"/></svg><b>AI · An Info</b></span>
+    <span class="count">4/8</span>
+  </div>
+
+  <div style="position:absolute; left:90px; top:190px;" class="eq">
+    <span class="pill blue">Hosting</span><span class="is">=</span><span class="pill orange">Developer perumahan</span>
+  </div>
+  <h2 style="position:absolute; left:90px; right:90px; top:320px;">Tanahnya siapa yang <span class="o">nyediain?</span></h2>
+  <p class="lead" style="position:absolute; left:90px; right:120px; top:540px;">Developer perumahan membagi tanah luas jadi kavling kecil. <strong>Hosting</strong> juga begitu: membagi server ke banyak orang yang butuh.</p>
+
+  <!-- land split into plots, one server each -->
+  <div class="card" style="position:absolute; left:90px; right:90px; top:790px; height:410px; padding:36px;">
+    <div style="height:100%; background:var(--land); border-radius:20px; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:1fr 1fr; gap:10px; padding:10px;">
+      <div style="background:#e8f0d9; border-radius:12px; display:flex; align-items:center; justify-content:center;"><svg class="icon" width="100" height="100"><use href="#server"/></svg></div>
+      <div style="background:#e8f0d9; border-radius:12px; display:flex; align-items:center; justify-content:center;"><svg class="icon" width="100" height="100"><use href="#server"/></svg></div>
+      <div style="background:#e8f0d9; border-radius:12px; display:flex; align-items:center; justify-content:center;"><svg class="icon" width="100" height="100"><use href="#server"/></svg></div>
+      <div style="background:#e8f0d9; border-radius:12px; display:flex; align-items:center; justify-content:center;"><svg class="icon" width="100" height="100"><use href="#server"/></svg></div>
+      <div style="background:#e8f0d9; border-radius:12px; display:flex; align-items:center; justify-content:center;"><svg class="icon" width="100" height="100"><use href="#server"/></svg></div>
+      <div style="background:#fff; border:3px dashed var(--orange); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:650; color:var(--orange);">punyamu</div>
+    </div>
+  </div>
+
+  <div class="swipe">Geser <svg><use href="#arrow"/></svg></div>
+</section>
+
+<!-- ============ 5. IP ADDRESS = KOORDINAT ============ -->
+<section class="slide">
+  <div class="top">
+    <span class="seg"><svg><use href="#ai"/></svg><b>AI · An Info</b></span>
+    <span class="count">5/8</span>
+  </div>
+
+  <div style="position:absolute; left:90px; top:190px;" class="eq">
+    <span class="pill blue">IP address</span><span class="is">=</span><span class="pill orange">Koordinat</span>
+  </div>
+  <h2 style="position:absolute; left:90px; right:90px; top:320px;">Lokasinya pakai <span class="o">angka</span></h2>
+  <p class="lead" style="position:absolute; left:90px; right:120px; top:440px;">Tanah punya koordinat: lintang &amp; bujur. Server punya <strong>IP address</strong> (Internet Protocol). Dua-duanya susah dihafal.</p>
+
+  <div style="position:absolute; left:90px; right:90px; top:690px; display:flex; flex-direction:column; gap:28px;">
+    <div class="card" style="height:220px; display:flex; align-items:center; gap:36px; padding:0 44px;">
+      <svg width="80" height="104"><use href="#pin"/></svg>
+      <div>
+        <div class="small">Koordinat tanah</div>
+        <div class="mono" style="font-size:46px; margin-top:8px;">6°12′ LS, 106°49′ BT</div>
+      </div>
+    </div>
+    <div class="card" style="height:220px; display:flex; align-items:center; gap:36px; padding:0 44px;">
+      <svg class="icon" width="96" height="96"><use href="#server"/></svg>
+      <div>
+        <div class="small">IP address server</div>
+        <div class="mono" style="font-size:54px; margin-top:8px;">192.0.2.147</div>
+      </div>
+    </div>
+    <div style="text-align:center;"><span class="pill red" style="font-size:30px;">Susah diingat 😵</span></div>
+  </div>
+
+  <div class="swipe">Geser <svg><use href="#arrow"/></svg></div>
+</section>
+
+<!-- ============ 6. DOMAIN = ALAMAT ============ -->
+<section class="slide">
+  <div class="top">
+    <span class="seg"><svg><use href="#ai"/></svg><b>AI · An Info</b></span>
+    <span class="count">6/8</span>
+  </div>
+
+  <div style="position:absolute; left:90px; top:190px;" class="eq">
+    <span class="pill blue">Domain</span><span class="is">=</span><span class="pill orange">Alamat</span>
+  </div>
+  <h2 style="position:absolute; left:90px; right:90px; top:320px;">Biar gampang, <span class="o">dibungkus nama</span></h2>
+  <p class="lead" style="position:absolute; left:90px; right:120px; top:540px;">Rumah punya alamat, bukan cuma koordinat. Website punya <strong>domain</strong> yang “membungkus” IP address.</p>
+
+  <div style="position:absolute; left:90px; right:90px; top:780px; display:flex; flex-direction:column; gap:28px;">
+    <div class="card" style="padding:34px 44px;">
+      <div class="small">Rumah</div>
+      <div style="display:flex; align-items:center; gap:22px; margin-top:12px;">
+        <span class="mono" style="font-size:30px; color:var(--faint); text-decoration:line-through;">6°12′ LS, 106°49′ BT</span>
+        <svg width="34" height="34" style="color:var(--faint)"><use href="#arrow"/></svg>
+        <span style="font-family:var(--serif); font-weight:500; font-size:44px; letter-spacing:-1px;">Jl. Sudirman No. 1</span>
+      </div>
+    </div>
+    <div class="card" style="padding:34px 44px;">
+      <div class="small">Website</div>
+      <div style="display:flex; align-items:center; gap:22px; margin-top:12px;">
+        <span class="mono" style="font-size:30px; color:var(--faint); text-decoration:line-through;">192.0.2.147</span>
+        <svg width="34" height="34" style="color:var(--faint)"><use href="#arrow"/></svg>
+        <span class="pill green" style="font-size:38px;">www.tokoku.com</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="swipe">Geser <svg><use href="#arrow"/></svg></div>
+</section>
+
+<!-- ============ 7. RINGKASNYA ============ -->
+<section class="slide">
+  <div class="top">
+    <span class="seg"><svg><use href="#ai"/></svg><b>AI · An Info</b></span>
+    <span class="count">7/8</span>
+  </div>
+
+  <h2 style="position:absolute; left:90px; right:90px; top:190px; font-size:110px;" class="b">Ringkasnya</h2>
+  <p class="lead" style="position:absolute; left:90px; right:90px; top:330px;">Simpan slide ini biar nggak lupa.</p>
+
+  <div class="card" style="position:absolute; left:90px; right:90px; top:440px; height:760px; padding:20px 50px;">
+    <div style="display:flex; align-items:center; height:144px; border-bottom:2px solid var(--line);"><div style="width:330px;"><span class="pill blue" style="font-size:36px;">Website</span></div><span class="is" style="font-family:var(--serif); font-size:48px; color:var(--faint); margin-right:26px;">=</span><span style="font-family:var(--serif); font-weight:500; font-size:54px; letter-spacing:-1.5px;">Bangunan</span></div>
+    <div style="display:flex; align-items:center; height:144px; border-bottom:2px solid var(--line);"><div style="width:330px;"><span class="pill blue" style="font-size:36px;">Server</span></div><span style="font-family:var(--serif); font-size:48px; color:var(--faint); margin-right:26px;">=</span><span style="font-family:var(--serif); font-weight:500; font-size:54px; letter-spacing:-1.5px;">Tanah</span></div>
+    <div style="display:flex; align-items:center; height:144px; border-bottom:2px solid var(--line);"><div style="width:330px;"><span class="pill blue" style="font-size:36px;">Hosting</span></div><span style="font-family:var(--serif); font-size:48px; color:var(--faint); margin-right:26px;">=</span><span style="font-family:var(--serif); font-weight:500; font-size:46px; letter-spacing:-1.5px;">Developer perumahan</span></div>
+    <div style="display:flex; align-items:center; height:144px; border-bottom:2px solid var(--line);"><div style="width:330px;"><span class="pill blue" style="font-size:36px;">IP address</span></div><span style="font-family:var(--serif); font-size:48px; color:var(--faint); margin-right:26px;">=</span><span style="font-family:var(--serif); font-weight:500; font-size:54px; letter-spacing:-1.5px;">Koordinat</span></div>
+    <div style="display:flex; align-items:center; height:144px;"><div style="width:330px;"><span class="pill blue" style="font-size:36px;">Domain</span></div><span style="font-family:var(--serif); font-size:48px; color:var(--faint); margin-right:26px;">=</span><span style="font-family:var(--serif); font-weight:500; font-size:54px; letter-spacing:-1.5px;">Alamat</span></div>
+  </div>
+
+  <div class="swipe">Geser <svg><use href="#arrow"/></svg></div>
+</section>
+
+<!-- ============ 8. CTA ============ -->
+<section class="slide">
+  <div class="top">
+    <span class="seg"><svg><use href="#ai"/></svg><b>AI · An Info</b></span>
+    <span class="count">8/8</span>
+  </div>
+
+  <div style="position:absolute; left:90px; right:90px; top:300px; text-align:center;">
+    <h2 style="font-size:120px; letter-spacing:-4px;">Giliran <span class="o">kamu</span></h2>
+    <p class="lead" style="margin-top:30px;">Dengan analogi tadi, kamu makin ngerti konsep website?</p>
+  </div>
+
+  <!-- comment box -->
+  <div class="card" style="position:absolute; left:150px; right:150px; top:700px; height:150px; display:flex; align-items:center; gap:24px; padding:0 36px;">
+    <div style="width:70px; height:70px; border-radius:50%; background:var(--tag); flex:none;"></div>
+    <span style="font-size:36px; color:var(--faint);">Jawab di komentar ya…</span>
+    <span style="width:3px; height:44px; background:var(--blue); margin-left:-14px;"></span>
+  </div>
+
+  <div style="position:absolute; left:90px; right:90px; top:960px; display:flex; justify-content:center; gap:24px;">
+    <span class="pill white" style="background:#fff; box-shadow:var(--soft); color:var(--ink); font-size:36px; padding:18px 38px; gap:12px;">
+      <svg width="38" height="38" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="#EA4335"/></svg>Like
+    </span>
+    <span class="pill white" style="background:#fff; box-shadow:var(--soft); color:var(--ink); font-size:36px; padding:18px 38px; gap:12px;">
+      <svg width="38" height="38" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z" fill="#1A73E8"/></svg>Simpan
+    </span>
+    <span class="pill blue" style="font-size:36px; padding:18px 38px;">+ Follow</span>
+  </div>
+
+  <p class="small" style="position:absolute; left:0; right:0; top:1150px; text-align:center; font-size:30px;">Follow buat istilah teknologi lain,<br>dijelasin pakai bahasa sehari-hari.</p>
+</section>
+
+</body>
+</html>

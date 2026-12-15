@@ -88,3 +88,22 @@ npm install
 cp <original clip>.mp4 public/source.mp4    # not committed; trimmed to 0–73.5s is enough
 npm run render -- --browser-executable=<chrome-headless-shell>
 ```
+
+## aninfo-website-carousel
+
+An 8-slide IG carousel (1080×1350, 4:5) made from the `aninfo-website` video on `claude/optimistic-gates-pd39t3`: a website explained as a building. It uses the same AI · An Info look (cream paper, Newsreader headlines, Inter pills, the video's line icons) and has no photo.
+
+1. Cover: "Website itu kayak bangunan"
+2. Website = Bangunan
+3. Server = Tanah
+4. Hosting = Developer perumahan
+5. IP address = Koordinat
+6. Domain = Alamat
+7. Ringkasnya (all five)
+8. CTA: comment, like, save, follow
+
+The PNGs are in `aninfo-website-carousel/slides/` and the post text is in `caption.md`. The IP shown (192.0.2.147) is from a documentation range, so it belongs to no real server.
+
+```sh
+node aninfo-website-carousel/export.mjs   # rewrites slides/01.png … 08.png
+```
