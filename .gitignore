@@ -1,2 +1,7 @@
 node_modules/
 */public/source.mp4
+# hari-ibu: foto, lagu, teks pribadi, dan hasil render tidak di-commit
+hari-ibu/public/m/
+hari-ibu/public/song.wav
+hari-ibu/src/copy.ts
+hari-ibu/*.mp4
